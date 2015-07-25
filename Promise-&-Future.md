@@ -4,6 +4,6 @@ ECMAScript 6 提供了一套 [`Promise`](https://developer.mozilla.org/docs/Web/
 
 为了能够有一套统一的 `Promise` 实现，并且不依赖第三方库，hprose 自己实现了一套完全兼容 [Promise/A+ 规范](https://promisesaplus.com/)的 API。
 
-hprose 2.0 之前版本提供了一组 `Future`/`Completer` 的 API，它也提供了 `then` 方法，但并不完全兼容 [Promise/A+ 规范](https://promisesaplus.com/)。它最初是参照 Dart 语言中的 `Future`/`Completer` 设计的。
+hprose 2.0 之前的版本提供了一组 `Future`/`Completer` 的 API，其中 `Future` 对象上也提供了 `then` 方法，但并不完全兼容 [Promise/A+ 规范](https://promisesaplus.com/)。它最初是参照 Dart 语言中的 `Future`/`Completer` 设计的。
 
-而在 hprose 2.0 版本中，我们对 `Future` 的实现做了比较大的修改，现在它不但已经完全兼容 [Promise/A+ 规范](https://promisesaplus.com/)，而且还增加了许多非常实用的方法。下面我们就来对这些方法做一个全面的介绍。
+而在 hprose 2.0 版本中，我们对 `Future` 的实现做了比较大的改进，现在它既兼容 Dart 的 `Future`/`Completer` 使用方式，又完全兼容 [Promise/A+ 规范](https://promisesaplus.com/)，而且还增加了许多非常实用的方法。下面我们就来对这些方法做一个全面的介绍。
