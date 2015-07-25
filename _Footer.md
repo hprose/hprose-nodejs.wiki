@@ -1,0 +1,1 @@
+_<div align="right">Hprose for Node.js 用户手册</div>_
