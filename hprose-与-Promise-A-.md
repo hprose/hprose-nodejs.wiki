@@ -1,0 +1,1 @@
+JavaScript 层层回调的异步编程让人望而生畏。而 Promise 的诞生就是为了解决这个问题，它提供了一种 Future 模式，大大简化了异步编程的复杂性。而 [Promise/A+](https://promisesaplus.com/)([中文版](http://www.ituring.com.cn/article/66566))是一个通用的、标准化的规范，它提供了一个可互操作的 then 方法的实现定义。[Promise/A+ 规范的实现](https://promisesaplus.com/implementations)有很多，它们的共同点就是都有一个标准的 then 方法，而其它的 API 则各不相同。
