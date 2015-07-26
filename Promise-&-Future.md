@@ -21,7 +21,7 @@ hprose 中提供了多种方法来创建 Future/Promise 对象。为了方便讲
 #### 创建一个待定（pending）状态 promise 对象
 
 ```javascript
-var hprose = require("hprose");
+var hprose = require('hprose');
 var Future =  hprose.Future;
 var promise = new Future();
 ```
@@ -31,9 +31,9 @@ var promise = new Future();
 #### 创建一个成功（fulfilled）状态的 promise 对象
 
 ```javascript
-var hprose = require("hprose");
+var hprose = require('hprose');
 var Future =  hprose.Future;
-var promise = new Future(function() { return "hprose"; });
+var promise = new Future(function() { return 'hprose'; });
 promise.then(console.log);
 ```
 
@@ -42,9 +42,9 @@ promise.then(console.log);
 #### 创建一个失败（rejected）状态的 promise 对象
 
 ```javascript
-var hprose = require("hprose");
+var hprose = require('hprose');
 var Future =  hprose.Future;
-var promise = new Future(function() { throw "hprose"; });
+var promise = new Future(function() { throw 'hprose'; });
 promise.catch(console.log);
 ```
 
@@ -66,9 +66,9 @@ promise.catch(console.log);
 #### 创建一个成功（fulfilled）状态的 promise 对象
 
 ```javascript
-var hprose = require("hprose");
+var hprose = require('hprose');
 var Future =  hprose.Future;
-var promise = Future.value("hprose"); // 换成 Future.resolve("hprose") 效果一样
+var promise = Future.value('hprose'); // 换成 Future.resolve('hprose') 效果一样
 promise.then(console.log);
 ```
 
@@ -77,9 +77,9 @@ promise.then(console.log);
 #### 创建一个失败（rejected）状态的 promise 对象
 
 ```javascript
-var hprose = require("hprose");
+var hprose = require('hprose');
 var Future =  hprose.Future;
-var promise = Future.error("hprose"); // 换成 Future.reject("hprose") 效果一样
+var promise = Future.error('hprose'); // 换成 Future.reject('hprose') 效果一样
 promise.catch(console.log);
 ```
 
@@ -98,14 +98,14 @@ Future.sync(computation)
 这里“同步”的意思是指 `computation` 的执行是同步执行的。而通过 `Future` 构造器创建 `promise` 对象时，`computation` 是异步执行的。为了可以更好的理解这一点，我们来看一个具体的例子：
 
 ```javascript
-var hprose = require("hprose");
+var hprose = require('hprose');
 var Future =  hprose.Future;
 
 function async() {
     console.log('before Future constructor');
     var promise = new Future(function() {
         console.log('running Future constructor');
-        return "promise from Future constructor";
+        return 'promise from Future constructor';
     });
     promise.then(console.log);
     console.log('after Future constructor');
@@ -115,7 +115,7 @@ function sync() {
     console.log('before Future.sync');
     var promise = Future.sync(function() {
         console.log('running Future.sync');
-        return "promise from Future.sync";
+        return 'promise from Future.sync';
     });
     promise.then(console.log);
     console.log('after by Future.sync');
