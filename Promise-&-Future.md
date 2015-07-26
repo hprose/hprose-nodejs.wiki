@@ -53,9 +53,9 @@ promise.catch(console.log);
 
 该 `promise` 对象中已经包含了失败值，可以使用 `catch` 方法来得到它。
 
-## 使用 Future 上的静态方法
+## 使用 Future 上的工厂方法
 
-`Future` 上提供了 6 个构造方法，它们分别是：
+`Future` 上提供了 6 个工厂方法，它们分别是：
 
 * `value`
 * `resolve`
@@ -429,7 +429,7 @@ reject protobuf
 ```
 >
 
-# Future 上的静态辅助方法
+# Future 上的辅助方法
 
 ## isFuture 方法
 
