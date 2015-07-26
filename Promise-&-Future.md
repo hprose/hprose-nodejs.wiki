@@ -302,7 +302,7 @@ promisesAplusTests(hprose, function (err) {
 
 `then` 方法是 `Promise` 的核心和精髓所在。它有两个参数：`onFulfilled`, `onRejected`。这两个参数皆为 `function` 类型。当它们不是 `function` 类型时，它们将会被忽略。当 `promise` 对象状态为待定（pending）时，这两个回调方法都不会执行，直到 `promise` 对象的状态变为成功（fulfilled）或失败（rejected）。当 `promise` 对象状态为成功（fulfilled）时，`onFulfilled` 函数会被回调，参数值为成功值。当 `promise` 对象状态为失败（rejected）时，`onRejected` 函数会被回调，参数值为失败原因。
 
-`then` 方法的返回值是一个新的 `promise` 对象，它的值由 `onFulfilled` 或 `onRejected` 的返回值或抛出的异常来决定。如果`onFulfilled` 或 `onRejected` 再执行过程中没有发生异常，那么新的 `promise` 对象的状态为成功（fulfilled），其值为 `onFulfilled` 或 `onRejected` 的返回值。如果这两个回调中抛出了异常，那么新的 `promise` 对象的状态将被设置为失败（rejected），抛出的异常作为新的 `promise` 对象的失败原因。
+`then` 方法的返回值是一个新的 `promise` 对象，它的值由 `onFulfilled` 或 `onRejected` 的返回值或抛出的异常来决定。如果`onFulfilled` 或 `onRejected` 在执行过程中没有抛出异常，那么新的 `promise` 对象的状态为成功（fulfilled），其值为 `onFulfilled` 或 `onRejected` 的返回值。如果这两个回调中抛出了异常，那么新的 `promise` 对象的状态将被设置为失败（rejected），抛出的异常作为新的 `promise` 对象的失败原因。
 
 `then` 方法的 `onFulfilled`, `onRejected` 这两个回调函数是异步执行的，即使当前的 `promise` 对象的状态为已完成（fulfilled 或 rejected）。
 
@@ -310,6 +310,35 @@ promisesAplusTests(hprose, function (err) {
 
 因为 `then` 方法的返回值还是一个 `promise` 对象，因此可以使用链式调用的方式实现异步编程串行化。
 
-当 `promise` 的成功值被设置为另一个 `promise` 对象（为了区分，将其命名为 `promise2`)时，`then` 方法中的两个回调方法得到的参数是 `promise2` 对象的最终展开值，而不是 `promise2` 对象本身。当 `promise2` 的最终展开值为成功值时，`onFulfilled` 函数会被调用，当 `promise2` 的最终展开值为失败原因时，`onRejected` 函数会被调用。
+当 `promise` 的成功值被设置为另一个 `promise` 对象（为了区分，将其命名为 `promise2`)时，`then` 方法中的两个回调函数得到的参数是 `promise2` 对象的最终展开值，而不是 `promise2` 对象本身。当 `promise2` 的最终展开值为成功值时，`onFulfilled` 函数会被调用，当 `promise2` 的最终展开值为失败原因时，`onRejected` 函数会被调用。
 
 当 `promise` 的失败原因被设置为另一个 `promise` 对象时，该对象会直接作为失败原因传给 `then` 方法的 `onRejected` 回调函数。
+
+因为 `then` 方法是 [Promise/A+](https://promisesaplus.com/) 规范的完整实现，网上到处都可以找到其用法的例子，这里就不在举例说明其用法了。
+
+## catch 方法
+
+该方法是 `then(null, onRejected)` 的简化写法。例如：
+
+```javascript
+var hprose = require('hprose');
+var Future = hprose.Future;
+
+var p1 = Future.resolve("Success");
+
+p1.then(function(value) {
+  console.log(value); // "Success!"
+  throw "oh, no!";
+}).catch(function(e) {
+  console.log(e); // "oh, no!"
+});
+```
+
+输出结果为：
+
+>
+```
+Success
+oh, no!
+```
+>
