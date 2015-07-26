@@ -267,12 +267,12 @@ require('hprose');
 
 [Promises/A+ Compliance Test Suite](https://github.com/promises-aplus/promises-tests) 上提供了一套用于测试是否符合 Promises/A+ 规范的最小适配器接口。hprose 对象上已经实现了这套接口，即：
 
-* hprose.resolved(value)
-* hprose.rejected(reason)
-* hprose.deferred()
-  * promise
-  * resolve(value)
-  * reject(reason)
+* `hprose.resolved(value)`
+* `hprose.rejected(reason)`
+* `hprose.deferred()`
+  * `promise`
+  * `resolve(value)`
+  * `reject(reason)`
 
 因此你可以直接使用以下方式来进行测试：
 
