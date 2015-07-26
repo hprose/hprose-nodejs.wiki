@@ -204,13 +204,15 @@ delayed();
 
 >
 ```
-1437889253109: before Future constructor
-1437889253112: after Future constructor
-1437889253112: before Future.delayed
-1437889253113: after Future.delayed
-1437889253113: running Future constructor
-1437889253114: promise from Future constructor
-1437889253418: running Future.delayed
-1437889253418: promise from Future.delayed
+1437889453869: before Future constructor
+1437889453871: after Future constructor
+1437889453872: before Future.delayed
+1437889453872: after Future.delayed
+1437889453873: running Future constructor
+1437889453873: promise from Future constructor
+1437889454173: running Future.delayed
+1437889454173: promise from Future.delayed
 ```
 >
+
+这个结果一目了然，就不需要多做解释了。
