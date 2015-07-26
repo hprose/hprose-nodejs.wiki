@@ -14,7 +14,7 @@ hprose 2.0 之前的版本提供了一组 `Future`/`Completer` 的 API，其中 
 
 ## 创建 Future/Promise 对象
 
-hprose 中提供了多种方法来创建 Future/Promise 对象。
+hprose 中提供了多种方法来创建 Future/Promise 对象。为了方便讲解，在后面我们不在详细区分 Future 对象和 Promise 对象实例的差别，统一称为 `promise` 对象。
 
 ### 使用 Future 构造器
 
