@@ -146,9 +146,9 @@ promise from Future constructor
 
 另外，前面所说的 `Future.value`、`Future.resolve`、`Future.error`、`Future.reject` 这四个静态方法在创建 `promise` 对象时，跟使用 `Future` 构造器也存在同样的差别，但通常你可能不会注意到。
 
-#### 延迟创建一个 promise 对象
+#### 创建一个延迟 promise 对象
 
-虽然通过 `Future` 构造器来创建一个 `promise` 对象跟使用 `Future.sync` 方法来比是异步的，但只是在执行顺序上能看出差别来，但是它并不会让你感到有明显的延时。如果你需要一个明确的延时来创建一个 `promise` 对象，那么你可以使用
+虽然通过 `Future` 构造器来创建一个 `promise` 对象跟使用 `Future.sync` 方法来比是异步的，但只是在执行顺序上能看出差别来，但是它并不会让你感到有明显的延时。如果你需要创建一个 `promise` 对象并且延迟一段时间后再执行 `computation` 函数，那么你可以使用
 
 ```javascript
 Future.delayed(duration, value)
