@@ -450,8 +450,23 @@ reject protobuf
 # Future 上的静态辅助方法
 
 ## isFuture 方法
+
+用来判断是否是 `Future` 的实例对象。
+
 ## isPromise 方法
+
+用来判断是否是 `Future` 或 ECMAScript 6 的 `Promise` 实例对象。
+
+注意，该方法对其它符合 Promise/A+ 规范实现的 `thenable` 对象进行判断的返回值是 `false`。
+
+如果你需要一个 `promise` 对象，保险的做法是用 `Future.value()` 方法包装一下。
+
 ## all 方法
+
+该方法完全兼容 ECMAScript 6 的 `Promise` 对象上的 `all` 方法。具体使用方法参见：
+
+https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise/all
+
 ## race 方法
 ## join 方法
 ## any 方法
