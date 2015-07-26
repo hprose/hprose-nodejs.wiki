@@ -87,7 +87,7 @@ promise.catch(console.log);
 
 #### 同步创建一个 promise 对象
 
-`Future` 类提供了一个：
+`Future` 上提供了一个：
 
 ```javascript
 Future.sync(computation)
@@ -148,4 +148,20 @@ promise from Future constructor
 
 #### 延迟创建一个 promise 对象
 
-虽然通过 `Future` 构造器来创建一个 `promise` 对象跟使用 `Future.sync` 方法来比是异步的，但只是在执行顺序上能看出差别来，但是它并不会让你感到有明显的延时。如果你需要一个明确的延时来创建一个 `promise` 对象，那么你可以使用 `Future.delayed` 方法。
+虽然通过 `Future` 构造器来创建一个 `promise` 对象跟使用 `Future.sync` 方法来比是异步的，但只是在执行顺序上能看出差别来，但是它并不会让你感到有明显的延时。如果你需要一个明确的延时来创建一个 `promise` 对象，那么你可以使用
+
+```javascript
+Future.delayed(duration, value)
+```
+
+这个方法。
+
+`delayed` 方法的第一个参数 `duration` 是一个毫秒值，第二个参数 `value` 既可以是一个 `computation` 函数，也可以是一个其它类型的值（包括 `promise` 对象）。当 `value` 不是函数时，相当于传入了一个：
+
+```javascript
+function() { return value; };
+```
+
+这样的 `computation` 函数。
+
+这个 `computation` 函数会在延迟 `duration` 毫秒后执行，并将结果或失败原因充填入 `promise` 对象。
