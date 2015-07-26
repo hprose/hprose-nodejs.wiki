@@ -216,3 +216,31 @@ delayed();
 >
 
 这个结果一目了然，就不需要多做解释了。
+
+### 通过 Completer 来创建 promise 对象
+
+```javascript
+var hprose = require('hprose');
+var Completer =  hprose.Completer;
+
+var completer = new Completer();
+var promise = completer.future;
+promise.then(console.log);
+console.log('isComplete: ' + completer.isCompleted);
+completer.complete('hprose')
+console.log('isComplete: ' + completer.isCompleted);
+```
+
+运行结果：
+
+>
+```
+isComplete: false
+isComplete: true
+hprose
+```
+>
+
+`Future/Completer` 这套 API 来自 Dart 语言，首先通过 `Completer` 构造器创建一个 `completer` 对象，然后这个 `completer` 对象上的 `future` 属性就是一个 `promise` 对象。通过 `completer` 的 `complete` 方法可以设置成功值。通过 `completeError` 方法可以设置失败原因。通过 `isCompleted` 属性，可以查看当前状态是否为已完成（在这里，成功（fulfilled）或失败（rejected）都算完成状态）。
+
+在 hprose 2.0 之前的版本中，这是唯一可用的方法。但在 hprose 2.0 中，该方式已经被其他方式所代替。仅为兼容旧版本而保留。
