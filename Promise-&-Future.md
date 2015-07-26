@@ -368,3 +368,41 @@ p
 this is a type error
 ```
 >
+
+## resolve 方法
+
+该方法可以将状态为待定（pending）的 `promise` 对象变为成功（fulfilled）状态。
+
+该方法的参数值可以为任意类型。
+
+该方法已绑定到它所在的 `promise` 对象，因此可以安全的作为回调函数进行传递。
+
+## reject 方法
+
+该方法可以将状态为待定（pending）的 `promise` 对象变为失败（rejected）状态。
+
+该方法的参数值可以为任意类型。
+
+该方法已绑定到它所在的 `promise` 对象，因此可以安全的作为回调函数进行传递。
+
+## inspect 方法
+
+该方法返回当前 `promise` 对象的状态。
+
+如果当前状态为待定（pending），返回值为：
+
+```javascript
+{ state: 'pending' }
+```
+
+如果当前状态为成功（fulfilled），返回值为：
+
+```javascript
+{ state: 'fulfilled', value: value };
+```
+
+如果当前状态为失败（rejected），返回值为：
+
+```javascript
+{ state: 'rejected', reason: reason };
+```
