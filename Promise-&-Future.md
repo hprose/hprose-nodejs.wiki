@@ -18,37 +18,37 @@ hprose 中提供了多种方法来创建 Future/Promise 对象。
 
 ### 使用 Future 构造器
 
-#### 创建一个待定（pending）状态 Future 对象
+#### 创建一个待定（pending）状态 promise 对象
 
 ```javascript
 var hprose = require("hprose");
 var Future =  hprose.Future;
-var future = new Future();
+var promise = new Future();
 ```
 
-该 future 对象的结果尚未确定，可以在将来通过 `resolve` 方法来设定其成功值，或通过 `reject` 方法来设定其失败原因。
+该 `promise` 对象的结果尚未确定，可以在将来通过 `resolve` 方法来设定其成功值，或通过 `reject` 方法来设定其失败原因。
 
-#### 创建一个成功（fulfilled）状态的 Future 对象
+#### 创建一个成功（fulfilled）状态的 promise 对象
 
 ```javascript
 var hprose = require("hprose");
 var Future =  hprose.Future;
-var future = new Future(function() { return "hprose"; });
-future.then(console.log);
+var promise = new Future(function() { return "hprose"; });
+promise.then(console.log);
 ```
 
-该 `future` 对象中已经包含了成功值，可以使用 `then` 方法来得到它。
+该 `promise` 对象中已经包含了成功值，可以使用 `then` 方法来得到它。
 
-#### 创建一个失败（rejected）状态的 Future 对象
+#### 创建一个失败（rejected）状态的 promise 对象
 
 ```javascript
 var hprose = require("hprose");
 var Future =  hprose.Future;
-var future = new Future(function() { throw "hprose"; });
-future.catch(console.log);
+var promise = new Future(function() { throw "hprose"; });
+promise.catch(console.log);
 ```
 
-该 `future` 对象中已经包含了失败值，可以使用 `catch` 方法来得到它。
+该 `promise` 对象中已经包含了失败值，可以使用 `catch` 方法来得到它。
 
 ### 使用 Future 上的静态方法
 
@@ -63,29 +63,29 @@ future.catch(console.log);
 
 其中 `value` 和 `resolve` 功能完全相同，`error` 和 `reject` 功能完全相同。`value` 和 `error` 这俩方法名来自 Dart 语言的 `Future` 类。而 `resolve` 和 `reject` 这俩方法名则来自 ECMAScript 6 的 Promise 对象。因为最初是按照 Dart 语言的 API 设计的，因此，这里保留了 `value` 和 `error` 这俩方法名。
 
-#### 创建一个成功（fulfilled）状态的 Future 对象
+#### 创建一个成功（fulfilled）状态的 promise 对象
 
 ```javascript
 var hprose = require("hprose");
 var Future =  hprose.Future;
-var future = Future.value("hprose"); // 换成 Future.resolve("hprose") 效果一样
-future.then(console.log);
+var promise = Future.value("hprose"); // 换成 Future.resolve("hprose") 效果一样
+promise.then(console.log);
 ```
 
-使用 `value` 或 `resolve` 来创建一个成功（fulfilled）状态的 Future 对象效果跟前面用 Future 构造器创建的效果一样，但是写起来更加简单，不再需要把结果放入一个函数中作为返回值返回了。
+使用 `value` 或 `resolve` 来创建一个成功（fulfilled）状态的 `promise` 对象效果跟前面用 `Future` 构造器创建的效果一样，但是写起来更加简单，不再需要把结果放入一个函数中作为返回值返回了。
 
-#### 创建一个失败（rejected）状态的 Future 对象
+#### 创建一个失败（rejected）状态的 promise 对象
 
 ```javascript
 var hprose = require("hprose");
 var Future =  hprose.Future;
-var future = Future.error("hprose"); // 换成 Future.reject("hprose") 效果一样
-future.catch(console.log);
+var promise = Future.error("hprose"); // 换成 Future.reject("hprose") 效果一样
+promise.catch(console.log);
 ```
 
-使用 `error` 或 `reject` 来创建一个失败（rejected）状态的 Future 对象效果跟前面用 Future 构造器创建的效果也一样，但是写起来也更加简单，不再需要把失败原因放入一个函数中作为异常抛出了。
+使用 `error` 或 `reject` 来创建一个失败（rejected）状态的 `promise` 对象效果跟前面用 `Future` 构造器创建的效果也一样，但是写起来也更加简单，不再需要把失败原因放入一个函数中作为异常抛出了。
 
-#### 同步创建一个 Future 对象
+#### 同步创建一个 promise 对象
 
 `Future` 类提供了一个：
 
@@ -93,9 +93,9 @@ future.catch(console.log);
 Future.sync(computation)
 ```
 
-方法可以让我们同步的创建一个 future 对象。
+方法可以让我们同步的创建一个 `promise` 对象。
 
-这里“同步”的意思是指 computation 的执行是同步执行的。而通过 `Future` 构造器创建 future 对象时，computation 是异步执行的。为了可以更好的理解这一点，我们来看一个具体的例子：
+这里“同步”的意思是指 `computation` 的执行是同步执行的。而通过 `Future` 构造器创建 `promise` 对象时，`computation` 是异步执行的。为了可以更好的理解这一点，我们来看一个具体的例子：
 
 ```javascript
 var hprose = require("hprose");
@@ -103,21 +103,21 @@ var Future =  hprose.Future;
 
 function async() {
     console.log('before Future constructor');
-    var future = new Future(function() {
+    var promise = new Future(function() {
         console.log('running Future constructor');
         return "promise from Future constructor";
     });
-    future.then(console.log);
+    promise.then(console.log);
     console.log('after Future constructor');
 }
 
 function sync() {
     console.log('before Future.sync');
-    var future = Future.sync(function() {
+    var promise = Future.sync(function() {
         console.log('running Future.sync');
         return "promise from Future.sync";
     });
-    future.then(console.log);
+    promise.then(console.log);
     console.log('after by Future.sync');
 }
 
@@ -144,4 +144,8 @@ promise from Future constructor
 
 仔细观察结果，你也许会发现另一个有趣的区别，这里就不在细说了，留给读者自己研究。
 
-另外，前面所说的 `Future.value`、`Future.resolve`、`Future.error`、`Future.reject` 这四个静态方法在创建 future 对象时，跟使用 Future 构造器也存在同样的差别，但通常你可能不会注意到。
+另外，前面所说的 `Future.value`、`Future.resolve`、`Future.error`、`Future.reject` 这四个静态方法在创建 `promise` 对象时，跟使用 `Future` 构造器也存在同样的差别，但通常你可能不会注意到。
+
+#### 延迟创建一个 promise 对象
+
+虽然通过 `Future` 构造器来创建一个 `promise` 对象跟使用 `Future.sync` 方法来比是异步的，但只是在执行顺序上能看出差别来，但是它并不会让你感到有明显的延时。如果你需要一个明确的延时来创建一个 `promise` 对象，那么你可以使用 `Future.delayed` 方法。
