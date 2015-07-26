@@ -165,3 +165,52 @@ function() { return value; };
 这样的 `computation` 函数。
 
 这个 `computation` 函数会在延迟 `duration` 毫秒后执行，并将结果或失败原因充填入 `promise` 对象。
+
+我们来看下面这个例子：
+
+```javascript
+var hprose = require('hprose');
+var Future =  hprose.Future;
+
+function normal() {
+    console.log(Date.now() + ': before Future constructor');
+    var promise = new Future(function() {
+        console.log(Date.now() + ': running Future constructor');
+        return "promise from Future constructor";
+    });
+    promise.then(function(value) {
+        console.log(Date.now() + ': ' + value);
+    });
+    console.log(Date.now() + ': after Future constructor');
+}
+
+function delayed() {
+    console.log(Date.now() + ': before Future.delayed');
+    var promise = Future.delayed(300, function() {
+        console.log(Date.now() + ': running Future.delayed');
+        return "promise from Future.delayed";
+    });
+    promise.then(function(value) {
+        console.log(Date.now() + ': ' + value);
+    });
+    console.log(Date.now() + ': after Future.delayed');
+}
+
+normal();
+delayed();
+```
+
+该程序的执行结果是：
+
+>
+```
+1437889253109: before Future constructor
+1437889253112: after Future constructor
+1437889253112: before Future.delayed
+1437889253113: after Future.delayed
+1437889253113: running Future constructor
+1437889253114: promise from Future constructor
+1437889253418: running Future.delayed
+1437889253418: promise from Future.delayed
+```
+>
