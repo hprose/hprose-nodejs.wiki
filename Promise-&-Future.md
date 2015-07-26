@@ -11,3 +11,49 @@ ECMAScript 6 提供了一套 [`Promise`](https://developer.mozilla.org/docs/Web/
 hprose 2.0 之前的版本提供了一组 `Future`/`Completer` 的 API，其中 `Future` 对象上也提供了 `then` 方法，但并不完全兼容 [Promise/A+ 规范](https://promisesaplus.com/)。它最初是参照 Dart 语言中的 `Future`/`Completer` 设计的。
 
 而在 hprose 2.0 版本中，我们对 `Future` 的实现做了比较大的改进，现在它既兼容 Dart 的 `Future`/`Completer` 使用方式，又完全兼容 [Promise/A+ 规范](https://promisesaplus.com/)，而且还增加了许多非常实用的方法。下面我们就来对这些方法做一个全面的介绍。
+
+## 创建 Future/Promise 对象
+
+hprose 中提供了多种方法来创建 Future/Promise 对象。
+
+### 使用 Future 构造器
+
+#### 创建一个待定（pending）状态 Future 对象
+
+```javascript
+var hprose = require("hprose");
+var Future =  hprose.Future;
+var future = new Future();
+```
+
+#### 创建一个待定（pending）状态 Future 对象
+
+```javascript
+var hprose = require("hprose");
+var Future =  hprose.Future;
+var future = new Future();
+```
+
+该 future 对象的结果尚未确定，可以在将来通过 `resolve` 方法来设定其成功值，或通过 `reject` 方法来设定其失败原因。
+
+#### 创建一个成功(fulfilled)状态的 Future 对象
+
+```javascript
+var hprose = require("hprose");
+var Future =  hprose.Future;
+var future = new Future(function() { return "hprose"; });
+future.then(console.log);
+```
+
+该 `future` 对象中已经包含了成功值，可以使用 `then` 方法来得到它。
+
+#### 创建一个失败(rejected)状态的 Future 对象
+
+```javascript
+var hprose = require("hprose");
+var Future =  hprose.Future;
+var future = new Future(function() { throw "hprose"; });
+future.catch(console.log);
+```
+
+该 `future` 对象中已经包含了失败值，可以使用 `catch` 方法来得到它。
