@@ -342,3 +342,29 @@ Success
 oh, no!
 ```
 >
+
+## catchError 方法
+
+该方法是 `catch` 的增强版，它具有两个参数，第一个参数 `onRejected` 跟 `catch` 方法相同，第二个参数为是一个测试函数。当该测试函数省略时，它的效果跟 `catch` 方法相同。例如：
+
+```
+var hprose = require('hprose');
+var Future = hprose.Future;
+
+var p = Future.reject(new TypeError('typeError'));
+
+p
+ .catchError(function(reason) { return 'this is a syntax error'; },
+             function(reason) { return reason instanceof SyntaxError; })
+ .catchError(function(reason) { return 'this is a type error'; },
+             function(reason) { return reason instanceof TypeError; })
+ .then(function(value) { console.log(value);  });
+```
+
+输出结果为：
+
+>
+```
+this is a type error
+```
+>
