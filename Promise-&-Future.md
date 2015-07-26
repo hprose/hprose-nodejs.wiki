@@ -14,7 +14,7 @@ hprose 2.0 之前的版本提供了一组 `Future`/`Completer` 的 API，其中 
 
 ## 创建 Future/Promise 对象
 
-hprose 中提供了多种方法来创建 Future/Promise 对象。为了方便讲解，在后面我们不在详细区分 Future 对象和 Promise 对象实例的差别，统一称为 `promise` 对象。
+hprose 中提供了多种方法来创建 Future/Promise 对象。为了方便讲解，在后面我们不再详细区分 Future 对象和 Promise 对象实例的差别，统一称为 `promise` 对象。
 
 ### 使用 Future 构造器
 
@@ -61,7 +61,7 @@ promise.catch(console.log);
 * `sync`
 * `delayed`
 
-其中 `value` 和 `resolve` 功能完全相同，`error` 和 `reject` 功能完全相同。`value` 和 `error` 这俩方法名来自 Dart 语言的 `Future` 类。而 `resolve` 和 `reject` 这俩方法名则来自 ECMAScript 6 的 Promise 对象。因为最初是按照 Dart 语言的 API 设计的，因此，这里保留了 `value` 和 `error` 这俩方法名。
+其中 `value` 和 `resolve` 功能完全相同，`error` 和 `reject` 功能完全相同。`value` 和 `error` 这两个方法名来自 Dart 语言的 `Future` 类。而 `resolve` 和 `reject` 这两个方法名则来自 ECMAScript 6 的 Promise 对象。因为最初是按照 Dart 语言的 API 设计的，因此，这里保留了 `value` 和 `error` 这两个方法名。
 
 #### 创建一个成功（fulfilled）状态的 promise 对象
 
@@ -95,7 +95,7 @@ Future.sync(computation)
 
 方法可以让我们同步的创建一个 `promise` 对象。
 
-这里“同步”的意思是指 `computation` 的执行是同步执行的。而通过 `Future` 构造器创建 `promise` 对象时，`computation` 是异步执行的。为了可以更好的理解这一点，我们来看一个具体的例子：
+这里“同步”的意思是指 `computation` 的执行是同步执行的。而通过 `Future` 构造器创建 `promise` 对象时，`computation` 是异步执行的。为了可以更好地理解这一点，我们来看一个具体的例子：
 
 ```javascript
 var hprose = require('hprose');
@@ -142,7 +142,7 @@ promise from Future constructor
 
 从这里我们可以看出，`Future.sync` 方法中的 `computation` 确实是同步执行的，而 `Future` 构造器中的 `computation` 也确实是异步执行的。但是对于 `then` 中回调的执行，却都是异步的。
 
-仔细观察结果，你也许会发现另一个有趣的区别，这里就不在细说了，留给读者自己研究。
+仔细观察结果，你也许会发现另一个有趣的区别，这里就不再细说了，留给读者自己研究。
 
 另外，前面所说的 `Future.value`、`Future.resolve`、`Future.error`、`Future.reject` 这四个静态方法在创建 `promise` 对象时，跟使用 `Future` 构造器也存在同样的差别，但通常你可能不会注意到。
 
@@ -251,7 +251,7 @@ hprose 提供了 ECMAScript 6 的 [`Promise`](https://developer.mozilla.org/docs
 
 https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise
 
-这里就不在重复了。唯一需要注意的是，如果需要在所有平台上都能使用，需要包含一下 hprose 的包：
+这里就不再重复了。唯一需要注意的是，如果需要在所有平台上都能使用，需要包含一下 hprose 的包：
 
 ```javascript
 require('hprose');
