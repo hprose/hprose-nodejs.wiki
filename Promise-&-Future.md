@@ -308,7 +308,7 @@ promisesAplusTests(hprose, function (err) {
 
 同一个 `promise` 对象的 `then` 方法可以被多次调用，其值不会因为调用 `then` 方法而改变。当 `then` 方法被多次调用时，所有的 `onFulfilled`, `onRejected` 将按照原始的调用顺序被执行。
 
-因为 `then` 方法的返回值还是一个 `promise` 对象，因此可以使用联调的方式实现异步编程串行化。
+因为 `then` 方法的返回值还是一个 `promise` 对象，因此可以使用链式调用的方式实现异步编程串行化。
 
 当 `promise` 的成功值被设置为另一个 `promise` 对象（为了区分，将其命名为 `promise2`)时，`then` 方法中的两个回调方法得到的参数是 `promise2` 对象的最终展开值，而不是 `promise2` 对象本身。当 `promise2` 的最终展开值为成功值时，`onFulfilled` 函数会被调用，当 `promise2` 的最终展开值为失败原因时，`onRejected` 函数会被调用。
 
