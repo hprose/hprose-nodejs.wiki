@@ -429,7 +429,8 @@ p2.whenComplete(function() { console.log('p2 complete'); })
 
 var p3 = Future.resolve('resolve protobuf');
 
-p3.whenComplete(function() { console.log('p3 complete'); throw 'reject protobuf'; })
+p3.whenComplete(function() { console.log('p3 complete');
+                             throw 'reject protobuf'; })
   .catch(function(reason) { console.log(reason);  });
 ```
 
