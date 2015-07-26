@@ -347,7 +347,7 @@ oh, no!
 
 该方法是 `catch` 的增强版，它具有两个参数，第一个参数 `onRejected` 跟 `catch` 方法相同，第二个参数为是一个测试函数。当该测试函数省略时，它的效果跟 `catch` 方法相同。例如：
 
-```
+```javascript
 var hprose = require('hprose');
 var Future = hprose.Future;
 
