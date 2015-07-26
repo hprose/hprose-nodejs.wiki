@@ -316,34 +316,12 @@ promisesAplusTests(hprose, function (err) {
 
 当 `promise` 的失败原因被设置为另一个 `promise` 对象时，该对象会直接作为失败原因传给 `then` 方法的 `onRejected` 回调函数。
 
-因为 `then` 方法是 [Promise/A+](https://promisesaplus.com/) 规范的完整实现，网上到处都可以找到其用法的例子，这里就不在举例说明其用法了。
+因为 `then` 方法是 [Promise/A+](https://promisesaplus.com/) 规范的完整实现，具体使用方法可以参见：[MDN: Promise.prototype.then()](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise/then)
 
 ## catch 方法
 
-该方法是 `then(null, onRejected)` 的简化写法。例如：
+该方法是 `then(null, onRejected)` 的简化写法。具体使用方法可以参见：[MDN: Promise.prototype.catch()](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise/catch)
 
-```javascript
-var hprose = require('hprose');
-var Future = hprose.Future;
-
-var p1 = Future.resolve("Success");
-
-p1.then(function(value) {
-  console.log(value); // "Success!"
-  throw "oh, no!";
-}).catch(function(e) {
-  console.log(e); // "oh, no!"
-});
-```
-
-输出结果为：
-
->
-```
-Success
-oh, no!
-```
->
 
 ## catchError 方法
 
@@ -463,11 +441,16 @@ reject protobuf
 
 ## all 方法
 
-该方法完全兼容 ECMAScript 6 的 `Promise` 对象上的 `all` 方法。具体使用方法参见：
+该方法返回一个 `promise` 对象，该 `promise` 对象会在数组参数内的所有 `promise` 都被解决后被解决。
 
-https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise/all
+具体使用方法可参见：[MDN: Promise.all()](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise/all)
 
 ## race 方法
+
+该方法返回一个 `promise` 对象，这个 `promise` 在数组参数中的任意一个 `promise` 被解决或拒绝后，立刻以相同的解决值被解决或以相同的拒绝原因被拒绝。
+
+具体使用方法可参见：[MDN: Promise.race()](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise/race)
+
 ## join 方法
 ## any 方法
 ## settle 方法
