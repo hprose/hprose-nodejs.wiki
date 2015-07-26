@@ -446,3 +446,41 @@ reject thrift
 reject protobuf
 ```
 >
+
+# Future 上的静态辅助方法
+
+## isFuture 方法
+## isPromise 方法
+## all 方法
+## race 方法
+## join 方法
+## any 方法
+## settle 方法
+## attempt 方法
+## run 方法
+## wrap 方法
+## forEach 方法
+## every 方法
+## some 方法
+## filter 方法
+## map 方法
+## reduce 方法
+## reduceRight 方法
+
+# Future.prototype 上的辅助方法
+## timeout 方法
+## delay 方法
+## tap 方法
+## spread 方法
+## get 方法
+## set 方法
+## apply 方法
+## call 方法
+## bind 方法
+## forEach 方法
+## every 方法
+## some 方法
+## filter 方法
+## map 方法
+## reduce 方法
+## reduceRight 方法
