@@ -139,3 +139,7 @@ promise from Future.sync
 promise from Future constructor
 ```
 >
+
+从这里我们可以看出，`Future.sync` 方法中的 `computation` 确实是同步执行的，而 `Future` 构造器中的 `computation` 也确实是异步执行的。但是对于 `then` 中回调的执行，却都是异步的。
+
+仔细观察结果，你也许会发现另一个有趣的区别，这里就不在细说了，留给读者自己研究。
