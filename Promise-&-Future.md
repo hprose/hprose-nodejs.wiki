@@ -259,3 +259,9 @@ require('hprose');
 
 该包里面已经自动创建了全局的 `Promise` 实现，如果检测已有内置实现或者其它第三方实现的话，将不会替换成 hprose 版本的。
 
+### 通过 Future.promise 方法来创建 promise 对象
+
+该方法的参数跟 ECMAScript 6 的 [`Promise`] 构造器的参数相同，不同的是，使用该方法创建 `promise` 对象时，不需要使用 `new` 关键字。另外一点不同是，该方法创建的 `promise` 对象一定是 `Future` 的实例对象，而通过 `Promise` 构造器创建的 `promise` 对象可能会是内置或第三方的 `Promise` 实例对象。
+
+### 通过 hprose 上的方法来创建 promise 对象
+
