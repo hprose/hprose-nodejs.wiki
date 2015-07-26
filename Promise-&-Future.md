@@ -316,11 +316,15 @@ promisesAplusTests(hprose, function (err) {
 
 当 `promise` 的失败原因被设置为另一个 `promise` 对象时，该对象会直接作为失败原因传给 `then` 方法的 `onRejected` 回调函数。
 
-因为 `then` 方法是 [Promise/A+](https://promisesaplus.com/) 规范的完整实现，具体使用方法可以参见：[MDN: Promise.prototype.then()](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise/then)
+`then` 方法是 [Promise/A+](https://promisesaplus.com/) 规范的完整实现。
+
+具体使用方法可参见：[MDN: Promise.prototype.then()](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise/then)
 
 ## catch 方法
 
-该方法是 `then(null, onRejected)` 的简化写法。具体使用方法可以参见：[MDN: Promise.prototype.catch()](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise/catch)
+该方法是 `then(null, onRejected)` 的简化写法。
+
+具体使用方法可参见：[MDN: Promise.prototype.catch()](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise/catch)
 
 
 ## catchError 方法
