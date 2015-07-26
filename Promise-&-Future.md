@@ -296,7 +296,7 @@ promisesAplusTests(hprose, function (err) {
 
 这里也不再重复举例。
 
-# 基本方法
+# Future.prototype 上的基本方法
 
 ## then 方法
 
