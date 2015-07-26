@@ -28,7 +28,7 @@ var future = new Future();
 
 该 future 对象的结果尚未确定，可以在将来通过 `resolve` 方法来设定其成功值，或通过 `reject` 方法来设定其失败原因。
 
-#### 创建一个成功(fulfilled)状态的 Future 对象
+#### 创建一个成功（fulfilled）状态的 Future 对象
 
 ```javascript
 var hprose = require("hprose");
@@ -39,7 +39,7 @@ future.then(console.log);
 
 该 `future` 对象中已经包含了成功值，可以使用 `then` 方法来得到它。
 
-#### 创建一个失败(rejected)状态的 Future 对象
+#### 创建一个失败（rejected）状态的 Future 对象
 
 ```javascript
 var hprose = require("hprose");
