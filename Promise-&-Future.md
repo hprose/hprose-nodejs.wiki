@@ -244,3 +244,18 @@ hprose
 `Future/Completer` 这套 API 来自 Dart 语言，首先通过 `Completer` 构造器创建一个 `completer` 对象，然后这个 `completer` 对象上的 `future` 属性就是一个 `promise` 对象。通过 `completer` 的 `complete` 方法可以设置成功值。通过 `completeError` 方法可以设置失败原因。通过 `isCompleted` 属性，可以查看当前状态是否为已完成（在这里，成功（fulfilled）或失败（rejected）都算完成状态）。
 
 在 hprose 2.0 之前的版本中，这是唯一可用的方法。但在 hprose 2.0 中，该方式已经被其他方式所代替。仅为兼容旧版本而保留。
+
+### 通过 ECMAScript 6 方式来创建 promise 对象
+
+hprose 提供了 ECMAScript 6 的 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise) 对象的兼容实现，具体使用方式可以直接参见该文档：
+
+https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise
+
+这里就不在重复了。唯一需要注意的是，如果需要在所有平台上都能使用，需要包含一下 hprose 的包：
+
+```javascript
+require('hprose');
+```
+
+该包里面已经自动创建了全局的 `Promise` 实现，如果检测已有内置实现或者其它第三方实现的话，将不会替换成 hprose 版本的。
+
