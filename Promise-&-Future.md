@@ -118,7 +118,7 @@ function sync() {
         return 'promise from Future.sync';
     });
     promise.then(console.log);
-    console.log('after by Future.sync');
+    console.log('after Future.sync');
 }
 
 async();
@@ -133,7 +133,7 @@ before Future constructor
 after Future constructor
 before Future.sync
 running Future.sync
-after by Future.sync
+after Future.sync
 running Future constructor
 promise from Future.sync
 promise from Future constructor
