@@ -1,6 +1,6 @@
 首先让我们从 Hello World 开始。
 
-服务器：
+## 服务器
 
 ```javascript
 var hprose = require("hprose");
@@ -16,7 +16,7 @@ server.start();
 
     node --harmony server.js
 
-客户端：
+## 客户端
 
 ```javascript
 var hprose = require("hprose");
