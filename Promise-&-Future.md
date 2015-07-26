@@ -266,6 +266,8 @@ require('hprose');
 
 该方法的参数跟 ECMAScript 6 的 [`Promise`] 构造器的参数相同，不同的是，使用该方法创建 `promise` 对象时，不需要使用 `new` 关键字。另外一点不同是，该方法创建的 `promise` 对象一定是 `Future` 的实例对象，而通过 `Promise` 构造器创建的 `promise` 对象可能会是内置或第三方的 `Promise` 实例对象。
 
+使用该方式创建的 `promise` 对象，你应该只使用 ECMAScript 6 文档中记载的 API，而不能使用本文档中的大部分 API。因此，在使用 hprose 时，并不推荐使用此方式创建 `promise` 对象。
+
 ### 通过 hprose 上的方法来创建 promise 对象
 
 [Promises/A+ Compliance Test Suite](https://github.com/promises-aplus/promises-tests) 上提供了一套用于测试是否符合 Promises/A+ 规范的最小适配器接口。hprose 对象上已经实现了这套接口，即：
@@ -406,3 +408,40 @@ this is a type error
 ```javascript
 { state: 'rejected', reason: reason };
 ```
+
+## whenComplete 方法
+
+有时候，你不但想要在成功（fulfilled）时执行某段代码，而且在失败（rejected）时也想执行这段代码，那你可以使用 `whenComplete` 方法。该方法的参数为一个无参回调函数。该方法执行后会返回一个新的 `promise` 对象，除非在回调函数中抛出异常，否则返回的 `promise` 对象的值跟原 `promise` 对象的值相同。
+
+```javascript
+var hprose = require('hprose');
+var Future = hprose.Future;
+
+var p1 = Future.resolve('resolve hprose');
+
+p1.whenComplete(function() { console.log('p1 complete'); })
+  .then(function(value) { console.log(value);  });
+
+var p2 = Future.reject('reject thrift');
+
+p2.whenComplete(function() { console.log('p2 complete'); })
+  .catch(function(reason) { console.log(reason);  });
+
+var p3 = Future.resolve('resolve protobuf');
+
+p3.whenComplete(function() { console.log('p3 complete'); throw 'reject protobuf'; })
+  .catch(function(reason) { console.log(reason);  });
+```
+
+运行结果如下：
+
+>
+```
+p1 complete
+p2 complete
+p3 complete
+resolve hprose
+reject thrift
+reject protobuf
+```
+>
