@@ -265,3 +265,30 @@ require('hprose');
 
 ### 通过 hprose 上的方法来创建 promise 对象
 
+[Promises/A+ Compliance Test Suite](https://github.com/promises-aplus/promises-tests) 上提供了一套用于测试是否符合 Promises/A+ 规范的测试适配器接口。hprose 对象上已经实现了这套接口，即：
+
+* hprose.resolved(value)
+* hprose.rejected(reason)
+* hprose.deferred()
+  * promise
+  * resolve(value)
+  * reject(reason)
+
+因此你可以直接使用以下方式来进行测试：
+
+```javascript
+var hprose = require("hprose");
+var promisesAplusTests = require("promises-aplus-tests");
+
+promisesAplusTests(hprose, function (err) {
+    // All done; output is in the console. Or check `err` for number of failures.
+});
+```
+
+当然，这套接口不仅仅可以用来测试。你也可以用于实际用途。
+
+其中，`hprose.resolved` 方法跟 `hprose.Future.value`、`hprose.Future.resolve` 功能相同。`hprose.rejected` 方法跟 `hprose.Future.error`、`hprose.Future.reject` 功能相同。
+
+而 `hprose.deferred()` 跟 `new Completer()` 的作用类似。其中 `promise` 属性跟 `completer` 的 `future` 属性作用相同。`resolve` 方法跟 `completer` 的 `complete` 方法作用相同。`reject` 方法跟 `completer` 的 `completeError` 方法作用相同。
+
+这里也不再重复举例。
