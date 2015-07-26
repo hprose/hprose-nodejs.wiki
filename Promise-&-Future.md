@@ -2,6 +2,9 @@
     <img src="https://promisesaplus.com/assets/logo-small.png" alt="Promises/A+ logo"
          title="Promises/A+ 1.1 compliant" align="right" />
 </a>
+
+# 概述
+
 JavaScript 层层回调的异步编程让人望而生畏。而 Promise 的诞生就是为了解决这个问题，它提供了一种 Future 模式，大大简化了异步编程的复杂性。而 [Promise/A+](https://promisesaplus.com/)([中文版](http://www.ituring.com.cn/article/66566))是一个通用的、标准化的规范，它提供了一个可互操作的 then 方法的实现定义。[Promise/A+ 规范的实现](https://promisesaplus.com/implementations)有很多，它们的共同点就是都有一个标准的 `then` 方法，而其它的 API 则各不相同。
 
 ECMAScript 6 提供了一套 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise) 的标准实现，目前大部分浏览器和较新版本的 Node.js 也都已经支持，但老旧的浏览器和旧版本的 Node.js 上是没有内置 `Promise` 实现的。另外，ECMAScript 6 这套 `Promise` 实现，所提供的 API 也是极其有限，只能满足基本需求。
@@ -12,13 +15,13 @@ hprose 2.0 之前的版本提供了一组 `Future`/`Completer` 的 API，其中 
 
 而在 hprose 2.0 版本中，我们对 `Future` 的实现做了比较大的改进，现在它既兼容 Dart 的 `Future`/`Completer` 使用方式，又完全兼容 [Promise/A+ 规范](https://promisesaplus.com/)，而且还增加了许多非常实用的方法。下面我们就来对这些方法做一个全面的介绍。
 
-## 创建 Future/Promise 对象
+# 创建 Future/Promise 对象
 
 hprose 中提供了多种方法来创建 Future/Promise 对象。为了方便讲解，在后面我们不再详细区分 Future 对象和 Promise 对象实例的差别，统一称为 `promise` 对象。
 
-### 使用 Future 构造器
+## 使用 Future 构造器
 
-#### 创建一个待定（pending）状态 promise 对象
+### 创建一个待定（pending）状态 promise 对象
 
 ```javascript
 var hprose = require('hprose');
@@ -28,7 +31,7 @@ var promise = new Future();
 
 该 `promise` 对象的结果尚未确定，可以在将来通过 `resolve` 方法来设定其成功值，或通过 `reject` 方法来设定其失败原因。
 
-#### 创建一个成功（fulfilled）状态的 promise 对象
+### 创建一个成功（fulfilled）状态的 promise 对象
 
 ```javascript
 var hprose = require('hprose');
@@ -39,7 +42,7 @@ promise.then(console.log);
 
 该 `promise` 对象中已经包含了成功值，可以使用 `then` 方法来得到它。
 
-#### 创建一个失败（rejected）状态的 promise 对象
+### 创建一个失败（rejected）状态的 promise 对象
 
 ```javascript
 var hprose = require('hprose');
@@ -50,7 +53,7 @@ promise.catch(console.log);
 
 该 `promise` 对象中已经包含了失败值，可以使用 `catch` 方法来得到它。
 
-### 使用 Future 上的静态方法
+## 使用 Future 上的静态方法
 
 `Future` 上提供了 6 个构造方法，它们分别是：
 
@@ -63,7 +66,7 @@ promise.catch(console.log);
 
 其中 `value` 和 `resolve` 功能完全相同，`error` 和 `reject` 功能完全相同。`value` 和 `error` 这两个方法名来自 Dart 语言的 `Future` 类。而 `resolve` 和 `reject` 这两个方法名则来自 ECMAScript 6 的 Promise 对象。因为最初是按照 Dart 语言的 API 设计的，因此，这里保留了 `value` 和 `error` 这两个方法名。
 
-#### 创建一个成功（fulfilled）状态的 promise 对象
+### 创建一个成功（fulfilled）状态的 promise 对象
 
 ```javascript
 var hprose = require('hprose');
@@ -74,7 +77,7 @@ promise.then(console.log);
 
 使用 `value` 或 `resolve` 来创建一个成功（fulfilled）状态的 `promise` 对象效果跟前面用 `Future` 构造器创建的效果一样，但是写起来更加简单，不再需要把结果放入一个函数中作为返回值返回了。
 
-#### 创建一个失败（rejected）状态的 promise 对象
+### 创建一个失败（rejected）状态的 promise 对象
 
 ```javascript
 var hprose = require('hprose');
@@ -85,7 +88,7 @@ promise.catch(console.log);
 
 使用 `error` 或 `reject` 来创建一个失败（rejected）状态的 `promise` 对象效果跟前面用 `Future` 构造器创建的效果也一样，但是写起来也更加简单，不再需要把失败原因放入一个函数中作为异常抛出了。
 
-#### 同步创建一个 promise 对象
+### 同步创建一个 promise 对象
 
 `Future` 上提供了一个：
 
@@ -146,7 +149,7 @@ promise from Future constructor
 
 另外，前面所说的 `Future.value`、`Future.resolve`、`Future.error`、`Future.reject` 这四个静态方法在创建 `promise` 对象时，跟使用 `Future` 构造器也存在同样的差别，但通常你可能不会注意到。
 
-#### 创建一个延迟 promise 对象
+### 创建一个延迟 promise 对象
 
 虽然通过 `Future` 构造器来创建一个 `promise` 对象跟使用 `Future.sync` 方法来比是异步的，但只是在执行顺序上能看出差别来，但是它并不会让你感到有明显的延时。如果你需要创建一个 `promise` 对象并且延迟一段时间后再执行 `computation` 函数，那么你可以使用
 
@@ -217,7 +220,7 @@ delayed();
 
 这个结果一目了然，就不需要多做解释了。
 
-### 通过 Completer 来创建 promise 对象
+## 通过 Completer 来创建 promise 对象
 
 ```javascript
 var hprose = require('hprose');
@@ -245,7 +248,7 @@ hprose
 
 在 hprose 2.0 之前的版本中，这是唯一可用的方法。但在 hprose 2.0 中，该方式已经被其他方式所代替。仅为兼容旧版本而保留。
 
-### 通过 ECMAScript 6 方式来创建 promise 对象
+## 通过 ECMAScript 6 方式来创建 promise 对象
 
 hprose 提供了 ECMAScript 6 的 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise) 对象的兼容实现，具体使用方式可以直接参见该文档：
 
@@ -259,7 +262,7 @@ require('hprose');
 
 该包里面已经自动创建了全局的 `Promise` 实现，如果检测已有内置实现或者其它第三方实现的话，将不会替换成 hprose 版本的。
 
-### 通过 Future.promise 方法来创建 promise 对象
+## 通过 Future.promise 方法来创建 promise 对象
 
 该方法的参数跟 ECMAScript 6 的 [`Promise`] 构造器的参数相同，不同的是，使用该方法创建 `promise` 对象时，不需要使用 `new` 关键字。另外一点不同是，该方法创建的 `promise` 对象一定是 `Future` 的实例对象，而通过 `Promise` 构造器创建的 `promise` 对象可能会是内置或第三方的 `Promise` 实例对象。
 
