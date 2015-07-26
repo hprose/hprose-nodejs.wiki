@@ -250,9 +250,9 @@ hprose
 
 ## 通过 ECMAScript 6 方式来创建 promise 对象
 
-hprose 提供了 ECMAScript 6 的 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise) 对象的兼容实现，具体使用方式可以直接参见该文档：
+hprose 提供了 ECMAScript 6 的 `Promise`对象的兼容实现。
 
-https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise
+具体使用方式可以直接参见该文档：[MDN: Promise](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)
 
 这里就不再重复了。唯一需要注意的是，如果需要在所有平台上都能使用，需要包含一下 hprose 的包：
 
