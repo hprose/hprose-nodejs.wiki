@@ -265,7 +265,7 @@ require('hprose');
 
 ### 通过 hprose 上的方法来创建 promise 对象
 
-[Promises/A+ Compliance Test Suite](https://github.com/promises-aplus/promises-tests) 上提供了一套用于测试是否符合 Promises/A+ 规范的测试适配器接口。hprose 对象上已经实现了这套接口，即：
+[Promises/A+ Compliance Test Suite](https://github.com/promises-aplus/promises-tests) 上提供了一套用于测试是否符合 Promises/A+ 规范的最小适配器接口。hprose 对象上已经实现了这套接口，即：
 
 * hprose.resolved(value)
 * hprose.rejected(reason)
