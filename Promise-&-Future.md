@@ -85,3 +85,57 @@ future.catch(console.log);
 
 使用 `error` 或 `reject` 来创建一个失败（rejected）状态的 Future 对象效果跟前面用 Future 构造器创建的效果也一样，但是写起来也更加简单，不再需要把失败原因放入一个函数中作为异常抛出了。
 
+#### 同步创建一个 Future 对象
+
+`Future` 类提供了一个：
+
+```javascript
+Future.sync(computation)
+```
+
+方法可以让我们同步的创建一个 future 对象。
+
+这里“同步”的意思是指 computation 的执行是同步执行的。而通过 `Future` 构造器创建 future 对象时，computation 是异步执行的。为了可以更好的理解这一点，我们来看一个具体的例子：
+
+```javascript
+var hprose = require("hprose");
+var Future =  hprose.Future;
+
+function async() {
+    console.log('before Future constructor');
+    var future = new Future(function() {
+        console.log('running Future constructor');
+        return "promise from Future constructor";
+    });
+    future.then(console.log);
+    console.log('after Future constructor');
+}
+
+function sync() {
+    console.log('before Future.sync');
+    var future = Future.sync(function() {
+        console.log('running Future.sync');
+        return "promise from Future.sync";
+    });
+    future.then(console.log);
+    console.log('after by Future.sync');
+}
+
+async();
+sync();
+```
+
+这个程序的执行结果是：
+
+>
+```
+before Future constructor
+after Future constructor
+before Future.sync
+running Future.sync
+after by Future.sync
+running Future constructor
+promise from Future.sync
+promise from Future constructor
+```
+>
