@@ -295,3 +295,15 @@ promisesAplusTests(hprose, function (err) {
 而 `hprose.deferred()` 跟 `new Completer()` 的作用类似。其中 `promise` 属性跟 `completer` 的 `future` 属性作用相同。`resolve` 方法跟 `completer` 的 `complete` 方法作用相同。`reject` 方法跟 `completer` 的 `completeError` 方法作用相同。
 
 这里也不再重复举例。
+
+# 基本方法
+
+## then 方法
+
+`then` 方法是 `Promise` 的核心和精髓所在。它有两个参数：`onFulfilled`, `onRejected`。这两个参数皆为 `function` 类型。当它们不是 `function` 类型时，它们将会被忽略。当 `promise` 对象状态为待定（pending）时，这两个回调方法都不会执行，直到 `promise` 对象的状态变为成功（fulfilled）或失败（rejected）。当 `promise` 对象状态为成功（fulfilled）时，`onFulfilled` 函数会被回调，参数值为成功值。当 `promise` 对象状态为失败（rejected）时，`onRejected` 函数会被回调，参数值为失败原因。
+
+`then` 方法的返回值是一个新的 `promise` 对象，它的值由 `onFulfilled` 或 `onRejected` 的返回值或抛出的异常来决定。如果`onFulfilled` 或 `onRejected` 再执行过程中没有发生异常，那么新的 `promise` 对象的状态为成功（fulfilled），其值为 `onFulfilled` 或 `onRejected` 的返回值。如果这两个回调中抛出了异常，那么新的 `promise` 对象的状态将被设置为失败（rejected），抛出的异常作为新的 `promise` 对象的失败原因。
+
+同一个 `promise` 对象的 `then` 方法可以被多次调用，其值不会因为调用 `then` 方法而改变。
+
+`then` 方法的 `onFulfilled`, `onRejected` 这两个回调函数是异步执行的，即使当前的 `promise` 对象的状态为已完成（fulfilled 或 rejected）。
