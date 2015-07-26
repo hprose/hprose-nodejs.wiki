@@ -49,3 +49,26 @@ future.catch(console.log);
 ```
 
 该 `future` 对象中已经包含了失败值，可以使用 `catch` 方法来得到它。
+
+### 使用 Future 上的静态方法
+
+`Future` 上提供了 6 个构造方法，它们分别是：
+
+* `delayed`
+* `value`
+* `error`
+* `sync`
+* `resolve`
+* `reject`
+
+其中 `value` 和 `resolve` 功能完全相同，`error` 和 `reject` 功能完全相同。`value` 和 `error` 这俩方法名来自 Dart 语言的 `Future` 类。而 `resolve` 和 `reject` 这俩方法名则来自 ECMAScript 6 的 Promise 对象。因为最初是按照 Dart 语言的 API 设计的，因此，这里保留了 `value` 和 `error` 这俩方法名。
+
+#### 使用 `value` 或 `resolve` 来创建一个成功（fulfilled）状态的 Future 对象
+
+```javascript
+var hprose = require("hprose");
+var Future =  hprose.Future;
+var future = Future.value("hprose"); // 换成 Future.resolve("hprose") 效果一样
+future.then(console.log);
+```
+
