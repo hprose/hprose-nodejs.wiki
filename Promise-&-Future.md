@@ -447,15 +447,19 @@ reject protobuf
 
 ## all 方法
 
-该方法返回一个 `promise` 对象，该 `promise` 对象会在数组参数内的所有 `promise` 都被解决后被解决。
+该方法返回一个 `promise` 对象，该 `promise` 对象会在数组参数内的所有 `promise` 都被设置为成功（fulfilled）状态时，才被设置为成功（fulfilled）状态，其值为数组参数中所有 `promise` 对象的最终展开值组成的数组，其数组元素与原数组元素一一对应。
 
 具体使用方法可参见：[MDN: Promise.all()](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise/all)
 
+`Future.all` 方法与 `Promise.all` 方法在参数上有一点区别，`Future.all` 方法的数组参数本身也可以是一个值为数组的 `promise` 对象。
+
 ## race 方法
 
-该方法返回一个 `promise` 对象，这个 `promise` 在数组参数中的任意一个 `promise` 被解决或拒绝后，立刻以相同的解决值被解决或以相同的拒绝原因被拒绝。
+该方法返回一个 `promise` 对象，这个 `promise` 在数组参数中的任意一个 `promise` 被设置为成功（fulfilled）或失败（rejected）后，立刻以相同的成功值被设置为成功（fulfilled）或以相同的失败原因被设置为失败（rejected）。
 
 具体使用方法可参见：[MDN: Promise.race()](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise/race)
+
+`Future.race` 方法与 `Promise.race` 方法在参数上有一点区别，`Future.race` 方法的数组参数本身也可以是一个值为数组的 `promise` 对象。
 
 ## join 方法
 ## any 方法
