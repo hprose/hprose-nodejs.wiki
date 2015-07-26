@@ -73,3 +73,15 @@ future.then(console.log);
 ```
 
 使用 `value` 或 `resolve` 来创建一个成功（fulfilled）状态的 Future 对象效果跟前面用 Future 构造器创建的效果一样，但是写起来更加简单，不再需要把结果放入一个函数中作为返回值返回了。
+
+#### 创建一个失败（rejected）状态的 Future 对象
+
+```javascript
+var hprose = require("hprose");
+var Future =  hprose.Future;
+var future = Future.error("hprose"); // 换成 Future.reject("hprose") 效果一样
+future.catch(console.log);
+```
+
+使用 `error` 或 `reject` 来创建一个失败（rejected）状态的 Future 对象效果跟前面用 Future 构造器创建的效果也一样，但是写起来也更加简单，不再需要把失败原因放入一个函数中作为异常抛出了。
+
