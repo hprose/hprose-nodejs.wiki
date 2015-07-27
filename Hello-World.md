@@ -29,4 +29,4 @@ proxy.hello("world", function(result) {
 
 启动客户端：
 
-    node --harmony client.js
+    node --harmony_proxies client.js
