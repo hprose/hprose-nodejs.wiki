@@ -586,7 +586,67 @@ Future.attempt(add, 2, p1)
 >
 
 ## run 方法
+
+```javascript
+Future.run(handler, thisArg[, arg1[, arg2[, arg3...]]]);
+```
+
+`run` 方法跟上面的 `attempt` 方法功能类似，唯一的区别是 `run` 方法的第二个参数为 `thisArg`，他表示 `handler` 的执行上下文。当 `thisArg` 的值为 `undefine` 时，行为跟 `attempt` 方法完全一致。
+
+例如：
+
+```javascript
+var hprose = require('hprose');
+var Future = hprose.Future;
+
+function add(a, b) {
+    return a + b;
+}
+
+var p1 = Future.resolve(3);
+
+Future.run(console.log, console, Future.attempt(add, 2, p1));
+```
+
+输出结果为：
+
+>
+```
+5
+```
+>
+
 ## wrap 方法
+
+```javascript
+Future.wrap(handler, thisArg);
+```
+
+`wrap` 方法返回一个包装好的函数，该函数的执行方式跟使用 `Future.run` 的效果一样。例如：
+
+```javascript
+var hprose = require('hprose');
+var Future = hprose.Future;
+
+var add = Future.wrap(function(a, b) {
+    return a + b;
+});
+
+var log = Future.wrap(console.log, console);
+
+var p1 = Future.resolve(3);
+
+log(add(2, p1));
+```
+
+输出结果为：
+
+>
+```
+5
+```
+>
+
 ## forEach 方法
 ## every 方法
 ## some 方法
