@@ -471,6 +471,7 @@ Future.join([arg1[, arg2[, arg3...]]]);
 
 我们来举例看看它们的差别：
 
+```javascript
 var hprose = require('hprose');
 var Future = hprose.Future;
 
