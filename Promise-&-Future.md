@@ -462,6 +462,40 @@ reject protobuf
 `Future.race` 方法与 `Promise.race` 方法在参数上有一点区别，`Future.race` 方法的数组参数本身也可以是一个值为数组的 `promise` 对象。
 
 ## join 方法
+
+该方法的功能同 `all` 方法类似，但它与 `all` 方法的参数不同，join 的参数定义如下：
+
+```javascript
+Future.join([arg1[, arg2[, arg3...]]]);
+```
+
+我们来举例看看它们的差别：
+
+var hprose = require('hprose');
+var Future = hprose.Future;
+
+var promise = Future.resolve(3);
+
+Future.all([true, promise])
+      .then(function(values) {
+          console.log(values);
+       });
+
+Future.join(true, promise)
+      .then(function(values) {
+          console.log(values);
+       });
+```
+
+输出结果如下：
+
+>
+```
+[ true, 3 ]
+[ true, 3 ]
+```
+>
+
 ## any 方法
 ## settle 方法
 ## attempt 方法
