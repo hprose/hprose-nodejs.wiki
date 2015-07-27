@@ -510,6 +510,35 @@ Future.join(true, promise)
 而对于 `any` 方法，只有当数组参数中的所有 `promise` 被设置为失败状态时，返回的 `promise` 对象才会被设定为失败状态。否则，返回的 `promise` 对象被设置为第一个被设置为成功（fulfilled）状态的成功值。
 
 ## settle 方法
+
+该方法返回一个 `promise` 对象，该 `promise` 对象会在数组参数内的所有 `promise` 都被设置为成功（fulfilled）状态或失败（fulfilled）状态时，才被设置为成功（fulfilled）状态，其值为数组参数中所有 `promise` 对象的 `inspect` 方法返回值，其数组元素与原数组元素一一对应。
+
+例如：
+
+```javascript
+var hprose = require('hprose');
+var Future = hprose.Future;
+
+var p1 = Future.resolve(3);
+var p2 = Future.reject("x");
+
+Future.settle([true, p1, p2])
+      .then(function(values) {
+          console.log(values);
+       });
+
+```
+
+输出结果为：
+
+>
+```
+[ { state: 'fulfilled', value: true },
+  { state: 'fulfilled', value: 3 },
+  { state: 'rejected', reason: 'x' } ]
+```
+>
+
 ## attempt 方法
 ## run 方法
 ## wrap 方法
