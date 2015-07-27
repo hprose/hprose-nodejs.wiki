@@ -37,7 +37,9 @@ var promise = new Future();
 var hprose = require('hprose');
 var Future =  hprose.Future;
 var promise = new Future(function() { return 'hprose'; });
-promise.then(console.log);
+promise.then(function(value) {
+    console.log(value);
+});
 ```
 
 该 `promise` 对象中已经包含了成功值，可以使用 `then` 方法来得到它。
@@ -48,7 +50,9 @@ promise.then(console.log);
 var hprose = require('hprose');
 var Future =  hprose.Future;
 var promise = new Future(function() { throw 'hprose'; });
-promise.catch(console.log);
+promise.catch(function(reason) {
+    console.log(reason);
+});
 ```
 
 该 `promise` 对象中已经包含了失败值，可以使用 `catch` 方法来得到它。
@@ -72,7 +76,9 @@ promise.catch(console.log);
 var hprose = require('hprose');
 var Future =  hprose.Future;
 var promise = Future.value('hprose'); // 换成 Future.resolve('hprose') 效果一样
-promise.then(console.log);
+promise.then(function(value) {
+    console.log(value);
+});
 ```
 
 使用 `value` 或 `resolve` 来创建一个成功（fulfilled）状态的 `promise` 对象效果跟前面用 `Future` 构造器创建的效果一样，但是写起来更加简单，不再需要把结果放入一个函数中作为返回值返回了。
@@ -83,7 +89,9 @@ promise.then(console.log);
 var hprose = require('hprose');
 var Future =  hprose.Future;
 var promise = Future.error('hprose'); // 换成 Future.reject('hprose') 效果一样
-promise.catch(console.log);
+promise.catch(function(reason) {
+    console.log(reason);
+});
 ```
 
 使用 `error` 或 `reject` 来创建一个失败（rejected）状态的 `promise` 对象效果跟前面用 `Future` 构造器创建的效果也一样，但是写起来也更加简单，不再需要把失败原因放入一个函数中作为异常抛出了。
@@ -110,7 +118,9 @@ function async() {
         console.log('running Future constructor');
         return 'promise from Future constructor';
     });
-    promise.then(console.log);
+    promise.then(function(value) {
+        console.log(value);
+    });
     console.log('after Future constructor');
 }
 
@@ -120,7 +130,9 @@ function sync() {
         console.log('running Future.sync');
         return 'promise from Future.sync';
     });
-    promise.then(console.log);
+    promise.then(function(value) {
+        console.log(value);
+    });
     console.log('after Future.sync');
 }
 
@@ -228,7 +240,9 @@ var Completer =  hprose.Completer;
 
 var completer = new Completer();
 var promise = completer.future;
-promise.then(console.log);
+promise.then(function(value) {
+    console.log(value);
+});
 console.log('isComplete: ' + completer.isCompleted);
 completer.complete('hprose')
 console.log('isComplete: ' + completer.isCompleted);
@@ -463,7 +477,7 @@ reject protobuf
 
 ## join 方法
 
-该方法的功能同 `all` 方法类似，但它与 `all` 方法的参数不同，join 的参数定义如下：
+该方法的功能同 `all` 方法类似，但它与 `all` 方法的参数不同，`join` 的参数定义如下：
 
 ```javascript
 Future.join([arg1[, arg2[, arg3...]]]);
@@ -540,6 +554,37 @@ Future.settle([true, p1, p2])
 >
 
 ## attempt 方法
+
+```javascript
+Future.attempt(handler[, arg1[, arg2[, arg3...]]]);
+```
+
+`attempt` 方法的作用是异步执行 `handler` 函数并返回一个包含执行结果的 `promise` 对象，`handler` 的参数分别为 `arg1`, `arg2`, `arg3` ...。参数可以是普通值，也可以是 `promise` 对象，如果是 `promise` 对象，则等待其变为成功（fulfilled）状态时再将其成功值代入 `handler` 函数。如果变为失败（rejected）状态，`attempt` 返回的 `promise` 对象被设置为该失败原因。如果参数中，有多个 `promise` 对象变为失败（rejected）状态，则第一个变为失败状态的 `promise` 对象的失败原因被设置为 `attempt` 返回的 `promise` 对象的失败原因。当参数中的 `promise` 对象都变为成功（fulfilled）状态时，`handler` 函数才会执行，如果在 `handler` 执行的过程中，抛出了异常，则该异常作为 `attempt` 返回的 `promise` 对象的失败原因。如果没有异常，则 `handler` 函数的返回值，作为 `attempt` 返回的 `promise` 对象的成功值。
+
+```javascript
+var hprose = require('hprose');
+var Future = hprose.Future;
+
+function add(a, b) {
+    return a + b;
+}
+
+var p1 = Future.resolve(3);
+
+Future.attempt(add, 2, p1)
+      .then(function(value) {
+          console.log(value);
+      });
+```
+
+输出结果为：
+
+>
+```
+5
+```
+>
+
 ## run 方法
 ## wrap 方法
 ## forEach 方法
