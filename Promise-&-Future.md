@@ -1109,6 +1109,42 @@ I love hprose!
 Future.prototype.apply(method[, args])
 ```
 
+异步执行当前 `promise` 对象上的方法名为 `method` 的方法，参数为 `args` 数组中的元素，返回结果为包含了执行结果的 `promise` 对象。其中参数数组中的元素也可以为 `promise` 对象，在执行时，会带入这些 `promise` 对象所包含的成功值，如果这些 `promise` 对象中包含有失败状态的，则 `method` 方法不会执行，返回的 `promise` 对象中包含的失败原因为第一个变为失败（rejected）状态的参数的失败原因。
+
+例如：
+
+```javascript
+var hprose = require('hprose');
+var Future = hprose.Future;
+
+var log = Future.wrap(console.log, console);
+
+var p = Future.value([]);
+
+p.apply('push', ['banana', Future.value('apple'), 'peach'])
+ .then(function(length) {
+    console.log(length);
+    log(p);
+ });
+
+p.apply('push', ['banana', Future.error('apple'), 'peach'])
+ .catch(function(reason) {
+    console.log(reason);
+ });
+```
+
+输出结果为：
+
+>
+```
+apple
+3
+[ 'banana', 'apple', 'peach' ]
+```
+>
+
+因为第二个 `apply` 的参数中包含有失败（rejected）状态的 `promise` 参数，因此第二个 `apply` 中的 `push` 方法并没有执行而提前返回，所以失败原因 `apple` 被先显示出来。
+
 ## call 方法
 
 ```javascript
