@@ -916,7 +916,7 @@ log(Future.reduceRight(array, concat, Future.value([6, 7])));
 ## timeout 方法
 
 ```javascript
-Future.prototype.timeout(duration, reason)
+Future.prototype.timeout(duration[, reason])
 ```
 
 ## delay 方法
