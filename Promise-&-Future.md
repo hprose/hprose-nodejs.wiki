@@ -678,6 +678,38 @@ a[3] = 9
 >
 
 ## every 方法
+
+```javascript
+Future.every(array, callback, thisArg)
+```
+
+该方法你可以认为是 `Array.every` 的 `promise` 版本，其中参数 `array` 可以是一个包含了 `promise` 元素的数组，也可以是一个包含了数组的 `promise` 对象。返回值是一个 `promise` 对象。如果参数数组中的 `promise` 对象为失败（rejected）状态，则该方法返回的 `promise` 对象被设置为失败（rejected）状态，且设为相同失败原因。如果在 `callback` 回调中抛出了异常，则该方法返回的 `promise` 对象也被设置为失败（rejected）状态，失败原因被设置为抛出的异常值。
+
+```javascript
+var hprose = require('hprose');
+var Future = hprose.Future;
+
+var log = Future.wrap(console.log, console);
+
+function isBigEnough(element, index, array) {
+  return element >= 10;
+}
+
+var a1 = [12, Future.value(5), 8, Future.value(130), 44];
+var a2 = [12, Future.value(54), 18, Future.value(130), 44];
+log(Future.every(a1, isBigEnough));   // false
+log(Future.every(a2, isBigEnough));   // true
+```
+
+输出结果为：
+
+>
+```
+false
+true
+```
+>
+
 ## some 方法
 ## filter 方法
 ## map 方法
