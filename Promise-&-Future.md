@@ -987,10 +987,31 @@ log(add(p2, 5)).catch(log);
 Future.prototype.tap(onfulfilledSideEffect[, thisArg])
 ```
 
+以下两种写法是等价的：
+
+```javascript
+promise.then(function(result) {
+    onfulfilledSideEffect.call(thisArg, result);
+    return result;
+});
+
+promise.tap(onfulfilledSideEffect, thisArg);
+```
+
 ## spread 方法
 
 ```javascript
 Future.prototype.spread(onfulfilledArray[, thisArg])
+```
+
+以下两种写法是等价的：
+
+```javascript
+promise.then(function(array) {
+    return onfulfilledArray.apply(thisArg, array);
+});
+
+promise.spread(onfulfilledArray, thisArg);
 ```
 
 ## get 方法
