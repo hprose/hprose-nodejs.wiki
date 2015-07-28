@@ -1020,10 +1020,31 @@ promise.spread(onfulfilledArray, thisArg);
 Future.prototype.get(key)
 ```
 
+以下两种写法是等价的：
+
+```javascript
+promise.then(function(result) {
+    return result[key];
+});
+
+promise.get(key);
+```
+
 ## set 方法
 
 ```javascript
 Future.prototype.set(key, value)
+```
+
+以下两种写法是等价的：
+
+```javascript
+promise.then(function(result) {
+    result[key] = value;
+    return result;
+});
+
+promise.set(key, value);
 ```
 
 ## apply 方法
