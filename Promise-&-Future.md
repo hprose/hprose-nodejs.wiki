@@ -919,6 +919,33 @@ log(Future.reduceRight(array, concat, Future.value([6, 7])));
 Future.prototype.timeout(duration[, reason])
 ```
 
+创建一个新的 `promise` 对象，当超过设定的时间 `duration`（单位毫秒），原 `promise` 对象如果还未被设置为成功（fulfilled）或失败（rejected），则新的 `promise` 对象被设置为一个 `TimeoutError` 或者自定义的 `reason`。否则，其值跟原 `promise` 相同。
+
+```
+var hprose = require('hprose');
+var Future = hprose.Future;
+
+var add = Future.wrap(function(a, b) {
+    return a + b;
+});
+
+var log = Future.wrap(console.log, console);
+
+var p1 = Future.delayed(200, 3).timeout(300);
+var p2 = Future.delayed(500, 3).timeout(300);
+
+log(add(p1, 2)).catch(log);
+log(add(p2, 5)).catch(log);
+```
+输出结果为：
+
+>
+```
+5
+{ [TimeoutError: timeout] message: 'timeout', name: 'TimeoutError' }
+```
+>
+
 ## delay 方法
 
 ```javascript
