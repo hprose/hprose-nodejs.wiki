@@ -1231,6 +1231,31 @@ Mon Jul 28 1980 20:51:47 GMT+0800 (CST)
 Future.prototype.forEach(callback[, thisArg])
 ```
 
+该方法是 `Array.prototype.forEach` 的 `promise` 版本。它与 `Array.prototype.forEach` 的区别跟 `Future.forEach` 和 `Array.forEach` 的区别相同。看例子：
+
+```javascript
+var hprose = require('hprose');
+var Future = hprose.Future;
+
+function logArrayElements(element, index, array) {
+  console.log('a[' + index + '] = ' + element);
+}
+
+var p = Future.value([2, Future.value(5), , 9]);
+// Note elision, there is no member at 2 so it isn't visited
+p.forEach(logArrayElements);
+```
+
+输出结果为：
+
+>
+```
+a[0] = 2
+a[1] = 5
+a[3] = 9
+```
+>
+
 ## every 方法
 
 ```javascript
