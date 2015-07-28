@@ -588,7 +588,7 @@ Future.attempt(add, 2, p1)
 ## run 方法
 
 ```javascript
-Future.run(handler, thisArg[, arg1[, arg2[, arg3...]]]);
+Future.run(handler[, thisArg[, arg1[, arg2[, arg3...]]]]);
 ```
 
 `run` 方法跟上面的 `attempt` 方法功能类似，唯一的区别是 `run` 方法的第二个参数为 `thisArg`，他表示 `handler` 的执行上下文。当 `thisArg` 的值为 `undefine` 时，行为跟 `attempt` 方法完全一致。
@@ -619,7 +619,7 @@ Future.run(console.log, console, Future.attempt(add, 2, p1));
 ## wrap 方法
 
 ```javascript
-Future.wrap(handler, thisArg);
+Future.wrap(handler[, thisArg]);
 ```
 
 `wrap` 方法返回一个包装好的函数，该函数的执行方式跟使用 `Future.run` 的效果一样。例如：
@@ -650,7 +650,7 @@ log(add(2, p1));
 ## forEach 方法
 
 ```javascript
-Future.forEach(array, callback, thisArg)
+Future.forEach(array, callback[, thisArg])
 ```
 
 该方法你可以认为是 `Array.forEach` 的 `promise` 版本，其中参数 `array` 可以是一个包含了 `promise` 元素的数组，也可以是一个包含了数组的 `promise` 对象。返回值是一个 `promise` 对象。如果参数数组中的 `promise` 对象为失败（rejected）状态，则该方法返回的 `promise` 对象被设置为失败（rejected）状态，且设为相同失败原因。如果在 `callback` 回调中抛出了异常，则该方法返回的 `promise` 对象也被设置为失败（rejected）状态，失败原因被设置为抛出的异常值。
@@ -680,7 +680,7 @@ a[3] = 9
 ## every 方法
 
 ```javascript
-Future.every(array, callback, thisArg)
+Future.every(array, callback[, thisArg])
 ```
 
 该方法你可以认为是 `Array.every` 的 `promise` 版本，其中参数 `array` 可以是一个包含了 `promise` 元素的数组，也可以是一个包含了数组的 `promise` 对象。返回值是一个 `promise` 对象。如果参数数组中的 `promise` 对象为失败（rejected）状态，则该方法返回的 `promise` 对象被设置为失败（rejected）状态，且设为相同失败原因。如果在 `callback` 回调中抛出了异常，则该方法返回的 `promise` 对象也被设置为失败（rejected）状态，失败原因被设置为抛出的异常值。
@@ -718,7 +718,7 @@ true
 
 ## some 方法
 ```javascript
-Future.some(array, callback, thisArg)
+Future.some(array, callback[, thisArg])
 ```
 
 该方法你可以认为是 `Array.some` 的 `promise` 版本，其中参数 `array` 可以是一个包含了 `promise` 元素的数组，也可以是一个包含了数组的 `promise` 对象。返回值是一个 `promise` 对象。如果参数数组中的 `promise` 对象为失败（rejected）状态，则该方法返回的 `promise` 对象被设置为失败（rejected）状态，且设为相同失败原因。如果在 `callback` 回调中抛出了异常，则该方法返回的 `promise` 对象也被设置为失败（rejected）状态，失败原因被设置为抛出的异常值。
@@ -757,7 +757,7 @@ true
 ## filter 方法
 
 ```javascript
-Future.filter(array, callback, thisArg)
+Future.filter(array, callback[, thisArg])
 ```
 
 该方法你可以认为是 `Array.filter` 的 `promise` 版本，其中参数 `array` 可以是一个包含了 `promise` 元素的数组，也可以是一个包含了数组的 `promise` 对象。返回值是一个 `promise` 对象。如果参数数组中的 `promise` 对象为失败（rejected）状态，则该方法返回的 `promise` 对象被设置为失败（rejected）状态，且设为相同失败原因。如果在 `callback` 回调中抛出了异常，则该方法返回的 `promise` 对象也被设置为失败（rejected）状态，失败原因被设置为抛出的异常值。
@@ -788,6 +788,35 @@ log(Future.filter(a2, isBigEnough));
 >
 
 ## map 方法
+
+```javascript
+Future.map(array, callback[, thisArg])
+```
+
+该方法你可以认为是 `Array.map` 的 `promise` 版本，其中参数 `array` 可以是一个包含了 `promise` 元素的数组，也可以是一个包含了数组的 `promise` 对象。返回值是一个 `promise` 对象。如果参数数组中的 `promise` 对象为失败（rejected）状态，则该方法返回的 `promise` 对象被设置为失败（rejected）状态，且设为相同失败原因。如果在 `callback` 回调中抛出了异常，则该方法返回的 `promise` 对象也被设置为失败（rejected）状态，失败原因被设置为抛出的异常值。
+
+```javascript
+var hprose = require('hprose');
+var Future = hprose.Future;
+
+var log = Future.wrap(console.log, console);
+
+var numbers = [1, Future.value(4), Future.value(9)];
+log(Future.map(numbers, Math.sqrt));
+log(Future.map(numbers, function(num) {
+  return num * 2;
+}));
+```
+
+输出结果为：
+
+>
+```
+[ 1, 2, 3 ]
+[ 2, 8, 18 ]
+```
+>
+
 ## reduce 方法
 ## reduceRight 方法
 
