@@ -1047,6 +1047,62 @@ promise.then(function(result) {
 promise.set(key, value);
 ```
 
+下面我们来看一个例子：
+
+```javascript
+var hprose = require('hprose');
+var Future = hprose.Future;
+
+function User() {
+    this.name = "Tom";
+    this.age = 18;
+}
+
+var log = Future.wrap(console.log, console);
+
+var p = Future.value(new User());
+
+p.get('name').then(function(result) { console.log(result); });
+log(p.get('age'));
+p.set('password', 'hprose')
+ .tap(log)
+ .tap(function(result) { console.log(result); })
+ .set('password', 'I love hprose!')
+ .get('password')
+ .then(log);
+```
+
+输出结果：
+
+>
+```
+Tom
+{ name: 'Tom', age: 18, password: 'hprose' }
+18
+{ name: 'Tom', age: 18, password: 'I love hprose!' }
+I love hprose!
+```
+>
+
+注意上面的结果中，被 `Future.wrap` 包装过的 `log` 函数在执行时，并不是按照代码书写顺序执行的，也不是按照链式调用顺序执行的，它比在代码中书写的位置执行的要晚，因此在输出结果上会比较反直觉。
+
+比如上面输出结果中的这一句：
+
+>
+```
+{ name: 'Tom', age: 18, password: 'I love hprose!' }
+```
+>
+
+实际上是这一句代码：
+```javascript
+ .tap(log)
+```
+
+输出的。
+
+因此，在链式调用中使用 `Future.wrap` 包装过的函数，一定要注意这点。后面介绍的 `bind` 方法也同样需要注意这个问题。
+
 ## apply 方法
 
 ```javascript
