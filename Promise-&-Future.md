@@ -697,14 +697,20 @@ function isBigEnough(element, index, array) {
 
 var a1 = [12, Future.value(5), 8, Future.value(130), 44];
 var a2 = [12, Future.value(54), 18, Future.value(130), 44];
+var a3 = Future.value(a1);
+var a4 = Future.value(a2);
 log(Future.every(a1, isBigEnough));   // false
 log(Future.every(a2, isBigEnough));   // true
+log(Future.every(a3, isBigEnough));   // false
+log(Future.every(a4, isBigEnough));   // true
 ```
 
 输出结果为：
 
 >
 ```
+false
+true
 false
 true
 ```
