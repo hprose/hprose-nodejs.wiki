@@ -1231,7 +1231,7 @@ Mon Jul 28 1980 20:51:47 GMT+0800 (CST)
 Future.prototype.forEach(callback[, thisArg])
 ```
 
-该方法是 `Array.prototype.forEach` 的 `promise` 版本。它与 `Array.prototype.forEach` 的区别跟 `Future.forEach` 和 `Array.forEach` 的区别相同。看例子：
+该方法是 `Array.prototype.forEach` 的 `promise` 版本。它与 `Array.prototype.forEach` 的区别跟 `Future.forEach` 和 `Array.forEach` 的区别相同。
 
 ```javascript
 var hprose = require('hprose');
@@ -1262,11 +1262,77 @@ a[3] = 9
 Future.prototype.every(callback[, thisArg])
 ```
 
+该方法是 `Array.prototype.every` 的 `promise` 版本。它与 `Array.prototype.every` 的区别跟 `Future.every` 和 `Array.every` 的区别相同。
+
+```javascript
+var hprose = require('hprose');
+var Future = hprose.Future;
+
+var log = Future.wrap(console.log, console);
+
+function isBigEnough(element, index, array) {
+  return element >= 10;
+}
+
+var a1 = Future.value([12, Future.value(5), 8, Future.value(130), 44]);
+var a2 = Future.value([12, Future.value(54), 18, Future.value(130), 44]);
+var a3 = Future.value(a1);
+var a4 = Future.value(a2);
+log(a1.every(isBigEnough));   // false
+log(a2.every(isBigEnough));   // true
+log(a3.every(isBigEnough));   // false
+log(a4.every(isBigEnough));   // true
+```
+
+输出结果为：
+
+>
+```
+false
+true
+false
+true
+```
+>
+
 ## some 方法
 
 ```javascript
 Future.prototype.some(callback[, thisArg])
 ```
+
+该方法是 `Array.prototype.some` 的 `promise` 版本。它与 `Array.prototype.some` 的区别跟 `Future.some` 和 `Array.some` 的区别相同。
+
+```javascript
+var hprose = require('hprose');
+var Future = hprose.Future;
+
+var log = Future.wrap(console.log, console);
+
+function isBiggerThan10(element, index, array) {
+  return element > 10;
+}
+
+var a1 = Future.value([2, Future.value(5), 8, Future.value(1), 4]);
+var a2 = Future.value([12, Future.value(5), 8, Future.value(1), 4]);
+var a3 = Future.value(a1);
+var a4 = Future.value(a2);
+log(a1.some(isBiggerThan10));   // false
+log(a2.some(isBiggerThan10));   // true
+log(a3.some(isBiggerThan10));   // false
+log(a4.some(isBiggerThan10));   // true
+```
+
+输出结果为：
+
+>
+```
+false
+true
+false
+true
+```
+>
 
 ## filter 方法
 
@@ -1274,18 +1340,98 @@ Future.prototype.some(callback[, thisArg])
 Future.prototype.filter(callback[, thisArg])
 ```
 
+该方法是 `Array.prototype.filter` 的 `promise` 版本。它与 `Array.prototype.filter` 的区别跟 `Future.filter` 和 `Array.filter` 的区别相同。
+
+```javascript
+var hprose = require('hprose');
+var Future = hprose.Future;
+
+var log = Future.wrap(console.log, console);
+
+function isBigEnough(value) {
+  return value >= 10;
+}
+
+var p = Future.value([12, Future.value(5), 8, Future.value(130), 44]);
+log(p.filter(isBigEnough));
+```
+
+输出结果为：
+
+>
+```
+[ 12, 130, 44 ]
+```
+>
+
 ## map 方法
 
 ```javascript
 Future.prototype.map(callback[, thisArg])
 ```
 
+该方法是 `Array.prototype.map` 的 `promise` 版本。它与 `Array.prototype.map` 的区别跟 `Future.map` 和 `Array.map` 的区别相同。
+
+```javascript
+var hprose = require('hprose');
+var Future = hprose.Future;
+
+var log = Future.wrap(console.log, console);
+
+var numbers = Future.value([1, Future.value(4), Future.value(9)]);
+log(numbers.map(Math.sqrt));
+log(numbers.map(function(num) {
+  return num * 2;
+}));
+```
+
+输出结果为：
+
+>
+```
+[ 1, 2, 3 ]
+[ 2, 8, 18 ]
+```
+>
+
 ## reduce 方法
 ```javascript
 Future.prototype.reduce(callback[, initialValue])
 ```
 
+该方法是 `Array.prototype.reduce` 的 `promise` 版本。它与 `Array.prototype.reduce` 的区别跟 `Future.reduce` 和 `Array.reduce` 的区别相同。
+
+```javascript
+var hprose = require('hprose');
+var Future = hprose.Future;
+
+var log = Future.wrap(console.log, console);
+
+var numbers = Future.value([Future.value(0), 1, Future.value(2), 3, Future.value(4)]);
+
+function callback(previousValue, currentValue, index, array) {
+  return previousValue + currentValue;
+}
+
+log(numbers.reduce(callback));
+log(numbers.reduce(callback, 10));
+log(numbers.reduce(callback, Future.value(20)));
+```
+
+输出结果为：
+
+>
+```
+10
+20
+30
+```
+>
+
 ## reduceRight 方法
+
 ```javascript
 Future.prototype.reduceRight(callback[, initialValue])
 ```
+
+该方法是 `Array.prototype.reduceRight` 的 `promise` 版本。它与 `Array.prototype.reduceRight` 的区别跟 `Future.reduceRight` 和 `Array.reduceRight` 的区别相同。
