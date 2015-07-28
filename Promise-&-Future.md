@@ -1151,12 +1151,79 @@ apple
 Future.prototype.call(method[, arg1[, arg2[, arg3...]]])
 ```
 
+与上面的 `apply` 方法类似，唯一不同的是参数。看下面的例子：
+
+```javascript
+var hprose = require('hprose');
+var Future = hprose.Future;
+
+var log = Future.wrap(console.log, console);
+
+var p = Future.value([]);
+
+p.call('push', 'banana', Future.value('apple'), 'peach')
+ .then(function(length) {
+    console.log(length);
+    log(p);
+ });
+
+p.call('push', 'banana', Future.error('apple'), 'peach')
+ .catch(function(reason) {
+    console.log(reason);
+ });
+```
+
+执行结果与上面的 `apply` 的例子执行结果相同。
+
 ## bind 方法
 
 ```javascript
 Future.prototype.bind(method[, arg1[, arg2[, arg3...]]])
 Future.prototype.bind(methods[, arg1[, arg2[, arg3...]]])
 ```
+
+`bind` 方法可以将当前 `promise` 对象所包含的成功值上的一个或多个方法及其参数绑定到当前的 `promise` 对象上。其中参数可以是 `promise` 对象，且绑定之后的方法在调用时也支持 `promise` 对象参数，返回值也为 `promise` 对象。例如：
+
+```javascript
+var hprose = require('hprose');
+var Future = hprose.Future;
+
+var log = Future.wrap(console.log, console);
+
+var p = Future.value([]);
+p.bind('push');
+
+p.push('banana', Future.value('apple'), 'peach')
+ .then(function(length) {
+    console.log(length);
+    log(p);
+ });
+
+p.push('banana', Future.error('apple'), 'peach')
+ .catch(function(reason) {
+    console.log(reason);
+ });
+
+var p2 = Future.value(new Date());
+p2.bind(Object.getOwnPropertyNames(Date.prototype));
+
+log(p2.toString());
+p2.setFullYear(1980).then(function() {
+    log(p2.toString());
+});
+```
+
+运行结果如下：
+
+>
+```
+apple
+3
+Tue Jul 28 2015 20:51:47 GMT+0800 (CST)
+[ 'banana', 'apple', 'peach' ]
+Mon Jul 28 1980 20:51:47 GMT+0800 (CST)
+```
+>
 
 ## forEach 方法
 
