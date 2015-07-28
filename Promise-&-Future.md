@@ -449,9 +449,17 @@ reject protobuf
 
 ## isFuture 方法
 
+```javascript
+Future.isFuture(obj)
+```
+
 用来判断是否是 `Future` 的实例对象。
 
 ## isPromise 方法
+
+```javascript
+Future.isPromise(obj)
+```
 
 用来判断是否是 `Future` 或 ECMAScript 6 的 `Promise` 实例对象。
 
@@ -461,6 +469,10 @@ reject protobuf
 
 ## all 方法
 
+```javascript
+Future.all(array)
+```
+
 该方法返回一个 `promise` 对象，该 `promise` 对象会在数组参数内的所有 `promise` 都被设置为成功（fulfilled）状态时，才被设置为成功（fulfilled）状态，其值为数组参数中所有 `promise` 对象的最终展开值组成的数组，其数组元素与原数组元素一一对应。
 
 具体使用方法可参见：[MDN: Promise.all()](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise/all)
@@ -468,6 +480,10 @@ reject protobuf
 `Future.all` 方法与 `Promise.all` 方法在参数上有一点区别，`Future.all` 方法的数组参数本身也可以是一个值为数组的 `promise` 对象。
 
 ## race 方法
+
+```javascript
+Future.race(array)
+```
 
 该方法返回一个 `promise` 对象，这个 `promise` 在数组参数中的任意一个 `promise` 被设置为成功（fulfilled）或失败（rejected）后，立刻以相同的成功值被设置为成功（fulfilled）或以相同的失败原因被设置为失败（rejected）。
 
@@ -477,13 +493,11 @@ reject protobuf
 
 ## join 方法
 
-该方法的功能同 `all` 方法类似，但它与 `all` 方法的参数不同，`join` 的参数定义如下：
-
 ```javascript
 Future.join([arg1[, arg2[, arg3...]]]);
 ```
 
-我们来举例看一下它们的差别：
+该方法的功能同 `all` 方法类似，但它与 `all` 方法的参数不同，我们来举例看一下它们的差别：
 
 ```javascript
 var hprose = require('hprose');
@@ -513,6 +527,10 @@ Future.join(true, promise)
 
 ## any 方法
 
+```javascript
+Future.any(array)
+```
+
 该方法是 `race` 方法的改进版。
 
 对于 `race` 方法，如果输入的数组为空，返回的 `promise` 对象将永远保持为待定（pending）状态。
@@ -524,6 +542,10 @@ Future.join(true, promise)
 而对于 `any` 方法，只有当数组参数中的所有 `promise` 被设置为失败状态时，返回的 `promise` 对象才会被设定为失败状态。否则，返回的 `promise` 对象被设置为第一个被设置为成功（fulfilled）状态的成功值。
 
 ## settle 方法
+
+```javascript
+Future.settle(array)
+```
 
 该方法返回一个 `promise` 对象，该 `promise` 对象会在数组参数内的所有 `promise` 都被设置为成功（fulfilled）状态或失败（fulfilled）状态时，才被设置为成功（fulfilled）状态，其值为数组参数中所有 `promise` 对象的 `inspect` 方法返回值，其数组元素与原数组元素一一对应。
 
@@ -889,21 +911,99 @@ log(Future.reduceRight(array, concat, Future.value([6, 7])));
 ```
 >
 
-
 # Future.prototype 上的辅助方法
+
 ## timeout 方法
+
+```javascript
+Future.prototype.timeout(duration, reason)
+```
+
 ## delay 方法
+
+```javascript
+Future.prototype.delay(duration)
+```
+
 ## tap 方法
+
+```javascript
+Future.prototype.tap(onfulfilledSideEffect[, thisArg])
+```
+
 ## spread 方法
+
+```javascript
+Future.prototype.spread(onfulfilledArray[, thisArg])
+```
+
 ## get 方法
+
+```javascript
+Future.prototype.get(key)
+```
+
 ## set 方法
+
+```javascript
+Future.prototype.set(key, value)
+```
+
 ## apply 方法
+
+```javascript
+Future.prototype.apply(method[, args])
+```
+
 ## call 方法
+
+```javascript
+Future.prototype.call(method[, arg1[, arg2[, arg3...]]])
+```
+
 ## bind 方法
+
+```javascript
+Future.prototype.bind(method[, arg1[, arg2[, arg3...]]])
+Future.prototype.bind(methods[, arg1[, arg2[, arg3...]]])
+```
+
 ## forEach 方法
+
+```javascript
+Future.prototype.forEach(callback[, thisArg])
+```
+
 ## every 方法
+
+```javascript
+Future.prototype.every(callback[, thisArg])
+```
+
 ## some 方法
+
+```javascript
+Future.prototype.some(callback[, thisArg])
+```
+
 ## filter 方法
+
+```javascript
+Future.prototype.filter(callback[, thisArg])
+```
+
 ## map 方法
+
+```javascript
+Future.prototype.map(callback[, thisArg])
+```
+
 ## reduce 方法
+```javascript
+Future.prototype.reduce(callback[, initialValue])
+```
+
 ## reduceRight 方法
+```javascript
+Future.prototype.reduceRight(callback[, initialValue])
+```
