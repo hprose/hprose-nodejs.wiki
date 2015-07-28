@@ -818,6 +818,40 @@ log(Future.map(numbers, function(num) {
 >
 
 ## reduce 方法
+
+```javascript
+Future.reduce(array, callback[, initialValue])
+```
+
+该方法你可以认为是 `Array.map` 的 `promise` 版本，其中参数 `array` 可以是一个包含了 `promise` 元素的数组，也可以是一个包含了数组的 `promise` 对象。返回值是一个 `promise` 对象。如果参数数组中的 `promise` 对象为失败（rejected）状态，则该方法返回的 `promise` 对象被设置为失败（rejected）状态，且设为相同失败原因。如果在 `callback` 回调中抛出了异常，则该方法返回的 `promise` 对象也被设置为失败（rejected）状态，失败原因被设置为抛出的异常值。
+
+```javascript
+var hprose = require('hprose');
+var Future = hprose.Future;
+
+var log = Future.wrap(console.log, console);
+
+var numbers = [Future.value(0), 1, Future.value(2), 3, Future.value(4)];
+
+function callback(previousValue, currentValue, index, array) {
+  return previousValue + currentValue;
+}
+
+log(Future.reduce(numbers, callback));
+log(Future.reduce(numbers, callback, 10));
+log(Future.reduce(numbers, callback, Future.value(20)));
+```
+
+输出结果为：
+
+>
+```
+10
+20
+30
+```
+>
+
 ## reduceRight 方法
 
 # Future.prototype 上的辅助方法
