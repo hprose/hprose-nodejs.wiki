@@ -717,7 +717,76 @@ true
 >
 
 ## some 方法
+```javascript
+Future.some(array, callback, thisArg)
+```
+
+该方法你可以认为是 `Array.some` 的 `promise` 版本，其中参数 `array` 可以是一个包含了 `promise` 元素的数组，也可以是一个包含了数组的 `promise` 对象。返回值是一个 `promise` 对象。如果参数数组中的 `promise` 对象为失败（rejected）状态，则该方法返回的 `promise` 对象被设置为失败（rejected）状态，且设为相同失败原因。如果在 `callback` 回调中抛出了异常，则该方法返回的 `promise` 对象也被设置为失败（rejected）状态，失败原因被设置为抛出的异常值。
+
+```javascript
+var hprose = require('hprose');
+var Future = hprose.Future;
+
+var log = Future.wrap(console.log, console);
+
+function isBiggerThan10(element, index, array) {
+  return element > 10;
+}
+
+var a1 = [2, Future.value(5), 8, Future.value(1), 4];
+var a2 = [12, Future.value(5), 8, Future.value(1), 4];
+var a3 = Future.value(a1);
+var a4 = Future.value(a2);
+log(Future.some(a1, isBiggerThan10));   // false
+log(Future.some(a2, isBiggerThan10));   // true
+log(Future.some(a3, isBiggerThan10));   // false
+log(Future.some(a4, isBiggerThan10));   // true
+```
+
+输出结果为：
+
+>
+```
+false
+true
+false
+true
+```
+>
+
 ## filter 方法
+
+```javascript
+Future.filter(array, callback, thisArg)
+```
+
+该方法你可以认为是 `Array.filter` 的 `promise` 版本，其中参数 `array` 可以是一个包含了 `promise` 元素的数组，也可以是一个包含了数组的 `promise` 对象。返回值是一个 `promise` 对象。如果参数数组中的 `promise` 对象为失败（rejected）状态，则该方法返回的 `promise` 对象被设置为失败（rejected）状态，且设为相同失败原因。如果在 `callback` 回调中抛出了异常，则该方法返回的 `promise` 对象也被设置为失败（rejected）状态，失败原因被设置为抛出的异常值。
+
+```javascript
+var hprose = require('hprose');
+var Future = hprose.Future;
+
+var log = Future.wrap(console.log, console);
+
+function isBigEnough(value) {
+  return value >= 10;
+}
+
+var a1 = [12, Future.value(5), 8, Future.value(130), 44];
+var a2 = Future.value(a1);
+log(Future.filter(a1, isBigEnough));
+log(Future.filter(a2, isBigEnough));
+```
+
+输出结果为：
+
+>
+```
+[ 12, 130, 44 ]
+[ 12, 130, 44 ]
+```
+>
+
 ## map 方法
 ## reduce 方法
 ## reduceRight 方法
