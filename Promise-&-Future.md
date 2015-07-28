@@ -1378,9 +1378,9 @@ var Future = hprose.Future;
 
 var log = Future.wrap(console.log, console);
 
-var numbers = Future.value([1, Future.value(4), Future.value(9)]);
-log(numbers.map(Math.sqrt));
-log(numbers.map(function(num) {
+var p = Future.value([1, Future.value(4), Future.value(9)]);
+log(p.map(Math.sqrt));
+log(p.map(function(num) {
   return num * 2;
 }));
 ```
@@ -1407,15 +1407,15 @@ var Future = hprose.Future;
 
 var log = Future.wrap(console.log, console);
 
-var numbers = Future.value([Future.value(0), 1, Future.value(2), 3, Future.value(4)]);
+var p = Future.value([Future.value(0), 1, Future.value(2), 3, Future.value(4)]);
 
 function callback(previousValue, currentValue, index, array) {
   return previousValue + currentValue;
 }
 
-log(numbers.reduce(callback));
-log(numbers.reduce(callback, 10));
-log(numbers.reduce(callback, Future.value(20)));
+log(p.reduce(callback));
+log(p.reduce(callback, 10));
+log(p.reduce(callback, Future.value(20)));
 ```
 
 输出结果为：
@@ -1435,3 +1435,28 @@ Future.prototype.reduceRight(callback[, initialValue])
 ```
 
 该方法是 `Array.prototype.reduceRight` 的 `promise` 版本。它与 `Array.prototype.reduceRight` 的区别跟 `Future.reduceRight` 和 `Array.reduceRight` 的区别相同。
+
+```javascript
+var hprose = require('hprose');
+var Future = hprose.Future;
+
+var log = Future.wrap(console.log, console);
+
+function concat(a, b) {
+    return a.concat(b);
+}
+
+var p = Future.value([[0, 1], Future.value([2, 3]), Future.value([4, 5])]);
+
+log(p.reduceRight(concat, []));
+log(p.reduceRight(concat, Future.value([6, 7])));
+```
+
+输出结果为：
+
+>
+```
+[ 4, 5, 2, 3, 0, 1 ]
+[ 6, 7, 4, 5, 2, 3, 0, 1 ]
+```
+>
