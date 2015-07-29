@@ -36,6 +36,8 @@ BytesIO.toString(data);
 
 如果是 `Buffer`、`BytesIO`、`ArrayBuffer`、`Uint8Array` 类型的对象，则按照 UTF-8 编码对其中的二进制数据进行解析并返回解析后的 `String` 对象。
 
+如果这些二进制数据不能按照 `UTF-8` 编码解析成字符串，会抛出异常。
+
 如果是保存有 charcode 的数字数组，则按照 UTF-16 编码进行解析，并返回解析后的 `String` 对象。
 
 ## toBuffer 方法
@@ -250,9 +252,9 @@ bytesIO.read(n);
 
 从 `bytesIO` 对象的当前位置读取 `n` 个字节，并返回。返回结果是一个 UintArray 类型的共享视图。
 
-执行成功后，`bytesIO` 对象的 `position` 属性将会相应加 n。
+执行成功后，`bytesIO` 对象的 `position` 属性将会相应加 `n`。
 
-如果当前位置到结尾不足 n 个字节，则读取全部剩余字节并返回，`bytesIO` 对象的 `position` 属性将被设置为与 `length` 相同。
+如果当前位置到结尾不足 `n` 个字节，则读取全部剩余字节并返回，`bytesIO` 对象的 `position` 属性将被设置为与 `length` 相同。
 
 因为返回结果是 `bytesIO` 对象内部数据的一部分的共享视图，因此该操作速度很快。但是对读取结果进行写操作是不安全的，它会影响 `bytesIO` 的内部数据。因此，如果需要对返回结果进行写操作，最好是使用 `new Uint8Array(data)` 来获取一个数据副本，在该副本上进行写操作，其中 `data` 表示返回数据。
 
@@ -266,7 +268,7 @@ bytesIO.skip(n);
 
 执行成功后，`bytesIO` 对象的 `position` 属性将会相应加 n。
 
-如果当前位置到结尾不足 n 个字节，则略过全部剩余字节并返回略过的剩余字节数，`bytesIO` 对象的 `position` 属性将被设置为与 `length` 相同。
+如果当前位置到结尾不足 `n` 个字节，则略过全部剩余字节并返回略过的剩余字节数，`bytesIO` 对象的 `position` 属性将被设置为与 `length` 相同。
 
 ## readBytes 方法
 
@@ -304,13 +306,25 @@ bytesIO.readUntil(tag);
 bytesIO.readAsciiString(n);
 ```
 
-读取 n 个字节，并按照 ASCII 编码方式解析为字符串返回。
+读取 `n` 个字节，并按照 ASCII 编码方式解析为字符串返回。
 
 执行成功后，`bytesIO` 对象的 `position` 属性将会相应增加读取到的字节数。
 
-如果当前位置到结尾不足 n 个字节，则读取全部剩余字节并按照 ASCII 编码方式解析为字符串返回，`bytesIO` 对象的 `position` 属性将被设置为与 `length` 相同。
+如果当前位置到结尾不足 `n` 个字节，则读取全部剩余字节并按照 ASCII 编码方式解析为字符串返回，`bytesIO` 对象的 `position` 属性将被设置为与 `length` 相同。
 
 ## readString 方法
+
+```javascript
+bytesIO.readString(n);
+```
+
+读取 `n` 个字符，并按照 UTF-8 编码方式解析为字符串返回。这里的 `n` 指的是最后读取到的字符串的 `length` 长度，而不是读取的字节数。
+
+执行成功后，`bytesIO` 对象的 `position` 属性将会相应增加读取到的字节数。
+
+如果当前位置到结尾不足 `n` 个字符，则读取全部剩余字节并按照 UTF-8 编码方式解析为字符串返回，`bytesIO` 对象的 `position` 属性将被设置为与 `length` 相同。
+
+如果读取到的二进制数据不能按照 `UTF-8` 编码解析成字符串，会抛出异常。
 
 ## takeBytes 方法
 
