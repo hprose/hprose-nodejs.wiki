@@ -258,7 +258,31 @@ bytesIO.read(n);
 
 ## skip 方法
 
+```javascript
+bytesIO.skip(n);
+```
+
+从 `bytesIO` 对象的当前位置略过 `n` 个字节，并返回实际略过的字节数。
+
+执行成功后，`bytesIO` 对象的 `position` 属性将会相应加 n。
+
+如果当前位置到结尾不足 n 个字节，则略过全部剩余字节并返回略过的剩余字节数，`bytesIO` 对象的 `position` 属性将被设置为与 `length` 相同。
+
 ## readBytes 方法
+
+```javascript
+bytesIO.readBytes(tag);
+```
+
+从 `bytesIO` 对象的当前位置开始读取，直到遇到与 `tag` 相同的字节为止，并以 `Uint8Array` 类型的对象返回读取到的二进制数据。
+
+执行成功后，`bytesIO` 对象的 `position` 属性将会相应增加读取到的字节数。
+
+读取到的二进制数据中包含有最后的 `tag` 字节。
+
+如果读取到结尾仍然没有遇到跟 `tag` 相同的字节，则返回所有剩余的字节，`bytesIO` 对象的 `position` 属性将被设置为与 `length` 相同。
+
+返回结果是 `bytesIO` 对象内部数据的一部分的共享视图，因此该操作速度很快。但是对读取结果进行写操作是不安全的，它会影响 `bytesIO` 的内部数据。因此，如果需要对返回结果进行写操作，最好是使用 `new Uint8Array(data)` 来获取一个数据副本，在该副本上进行写操作，其中 `data` 表示返回数据。
 
 ## readUntil 方法
 
