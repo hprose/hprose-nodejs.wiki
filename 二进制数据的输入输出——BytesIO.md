@@ -102,6 +102,8 @@ bytesIO.mark();
 
 保存当前的读写位置。如果对该方法进行多次调用，则只有最后一次保存的读写位置可以被恢复。
 
+无返回值。
+
 ## reset 方法
 
 ```javascript
@@ -110,6 +112,8 @@ bytesIO.reset();
 
 恢复由 `mark` 方法保存的读写位置。
 
+无返回值。
+
 ## clear 方法
 
 ```javascript
@@ -117,6 +121,8 @@ bytesIO.reset();
 ```
 
 清空 `bytesIO` 对象，并将读写位置归零。
+
+无返回值。
 
 ## writeByte 方法
 
@@ -130,6 +136,8 @@ byte 的范围是 0-255 的整数。
 
 执行成功后，`bytesIO` 对象的 `length` 属性将会加 1。如果容量不足，将会自动扩容。
 
+无返回值。
+
 ## writeInt32BE 方法
 
 ```javascript
@@ -141,6 +149,8 @@ bytesIO.writeInt32BE(int32);
 `int32` 的范围是从 -2147483648 到 2147483647，超出范围会抛出 `TypeError('value is out of bounds')` 的异常。
 
 执行成功后，`bytesIO` 对象的 `length` 属性将会加 4。如果容量不足，将会自动扩容。
+
+无返回值。
 
 ## writeUInt32BE 方法
 
@@ -154,6 +164,8 @@ bytesIO.writeUInt32BE(uint32);
 
 执行成功后，`bytesIO` 对象的 `length` 属性将会加 4。如果容量不足，将会自动扩容。
 
+无返回值。
+
 ## write 方法
 
 ```javascript
@@ -165,6 +177,8 @@ bytesIO.write(data);
 其中 `data` 可以是 `ArrayBuffer`、`Uint8Array`、`BytesIO`、`Buffer` 类型的对象，或元素是纯整数且数字范围是 0-255 的普通数组。
 
 执行成功后，`bytesIO` 对象的 `length` 属性将会加相应的长度。如果容量不足，将会自动扩容。
+
+无返回值。
 
 ## writeAsciiString 方法
 
@@ -178,6 +192,8 @@ bytesIO.writeAsciiString(str);
 
 执行成功后，`bytesIO` 对象的 `length` 属性将会加相应的长度。如果容量不足，将会自动扩容。
 
+无返回值。
+
 ## writeString 方法
 
 ```javascript
@@ -187,6 +203,8 @@ bytesIO.writeString(str);
 往 `bytesIO` 对象的末尾按照 UTF-8 编码的方式写入字符串数据 `str`。
 
 执行成功后，`bytesIO` 对象的 `length` 属性将会加相应的长度。如果容量不足，将会自动扩容。
+
+无返回值。
 
 ## readByte 方法
 
