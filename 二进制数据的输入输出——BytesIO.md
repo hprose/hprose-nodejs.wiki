@@ -96,15 +96,51 @@ bytesIO.bytes;
 
 ## mark 方法
 
+```javascript
+bytesIO.mark();
+```
+
+保存当前的读写位置。如果对该方法进行多次调用，则只有最后一次保存的读写位置可以被恢复。
+
 ## reset 方法
+
+```javascript
+bytesIO.reset();
+```
+
+恢复由 `mark` 方法保存的读写位置。
 
 ## clear 方法
 
+```javascript
+bytesIO.reset();
+```
+
+清空 `bytesIO` 对象，并将读写位置归零。
+
 ## writeByte 方法
+
+```javascript
+bytesIO.writeByte(byte);
+```
+
+往 `bytesIO` 对象的末尾写入一个字节，`bytesIO` 对象的 `length` 属性将会加一。如果容量不足，将会自动扩容。
 
 ## writeInt32BE 方法
 
+```javascript
+bytesIO.writeInt32BE(int32);
+```
+
+往 `bytesIO` 对象的末尾按照 BigEndian 方式写入一个32位有符号整数（4个字节），`int32` 的范围是从 -2147483648 到 2147483647。`bytesIO` 对象的 `length` 属性将会加 4。如果容量不足，将会自动扩容。
+
 ## writeUInt32BE 方法
+
+```javascript
+bytesIO.writeUInt32BE(uint32);
+```
+
+往 `bytesIO` 对象的末尾按照 BigEndian 方式写入一个32位无符号整数（4个字节），`uint32` 的范围是从 0 到 4294967295。`bytesIO` 对象的 `length` 属性将会加 4。如果容量不足，将会自动扩容。
 
 ## write 方法
 
