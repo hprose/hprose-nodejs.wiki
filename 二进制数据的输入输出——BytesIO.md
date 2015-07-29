@@ -328,12 +328,50 @@ bytesIO.readString(n);
 
 ## takeBytes 方法
 
+```javascript
+bytesIO.takeBytes();
+```
+
+该方法的返回值跟 `bytes` 属性返回值相同。区别是该方法在返回值后，`bytesIO` 中的数据会被清空。因此返回的数据可以安全进行写操作。
+
 ## toBytes 方法
+
+```javascript
+bytesIO.toBytes();
+```
+
+该方法的返回值是 `bytes` 属性返回值的副本。因此返回的数据可以安全进行写操作。但因为要创建副本，因此，速度上要比使用 `bytes` 属性慢一些。
 
 ## toBuffer 方法
 
+```javascript
+bytesIO.toBuffer();
+```
+
+该方法返回一个 `Buffer` 类型的对象，其中的数据跟 `bytesIO` 对象中的二进制数据相同。
+
 ## toString 方法
+
+```javascript
+bytesIO.toString();
+```
+
+该方法将对 `bytesIO` 对象中的所有二进制数据按照 UTF-8 编码进行解析并返回字符串。
+
+如果 `bytesIO` 对象中的二进制数据不能按照 `UTF-8` 编码解析成字符串，会抛出异常。
 
 ## clone 方法
 
+```javascript
+bytesIO.clone();
+```
+
+返回 `bytesIO` 对象的副本。
+
 ## trunc 方法
+
+```javascript
+bytesIO.trunc();
+```
+
+对 `bytesIO` 对象中已经读取的数据部分进行截断处理，只保留未读取的数据，读取偏移量将归零，数据长度将变为剩余数据的长度。如果之前执行过 `mark` 方法，`mark` 方法保存的位置信息也会被归零。
