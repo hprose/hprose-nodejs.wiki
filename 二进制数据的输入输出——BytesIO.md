@@ -168,7 +168,25 @@ bytesIO.write(data);
 
 ## writeAsciiString 方法
 
+```javascript
+bytesIO.writeAsciiString(str);
+```
+
+往 `bytesIO` 对象的末尾写入 ASCII 编码的字符串数据 `str`。
+
+其中 `str` 中的每个字符的 charcode 编码范围为 0-255。
+
+执行成功后，`bytesIO` 对象的 `length` 属性将会加相应的长度。如果容量不足，将会自动扩容。
+
 ## writeString 方法
+
+```javascript
+bytesIO.writeString(str);
+```
+
+往 `bytesIO` 对象的末尾按照 UTF-8 编码的方式写入字符串数据 `str`。
+
+执行成功后，`bytesIO` 对象的 `length` 属性将会加相应的长度。如果容量不足，将会自动扩容。
 
 ## readByte 方法
 
