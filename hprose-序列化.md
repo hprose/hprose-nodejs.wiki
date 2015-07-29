@@ -12,10 +12,10 @@ Hprose 提供了一套自己的[序列化格式](https://github.com/hprose/hpros
 
 `hprose.ClassManager` 用于管理自定义类型与其它语言之间的映射关系。
 
-`hprose.Writer` 用于进行细粒度的 hprose 序列化操作。
+`hprose.Writer` 用于进行细粒度的 Hprose 序列化操作。
 
-`hprose.Reader` 用于进行细粒度的 hprose 反序列化操作。
+`hprose.Reader` 用于进行细粒度的 Hprose 反序列化操作。
 
-`hprose.Formatter` 用于进行粗粒度的 hprose 序列化和反序列化操作。
+`hprose.Formatter` 用于进行粗粒度的 Hprose 序列化和反序列化操作。
 
 另外，`hprose` 对象上也提供了三个帮助方法，用于注册自定义类型（`register`），序列化（`serialize`）和反序列化（`unserialize`）数据。下面我们将对这几个对象和方法进行详细的介绍。
