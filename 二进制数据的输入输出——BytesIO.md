@@ -300,6 +300,16 @@ bytesIO.readUntil(tag);
 
 ## readAsciiString 方法
 
+```javascript
+bytesIO.readAsciiString(n);
+```
+
+读取 n 个字节，并按照 ASCII 编码方式解析为字符串返回。
+
+执行成功后，`bytesIO` 对象的 `position` 属性将会相应增加读取到的字节数。
+
+如果当前位置到结尾不足 n 个字节，则读取全部剩余字节并按照 ASCII 编码方式解析为字符串返回，`bytesIO` 对象的 `position` 属性将被设置为与 `length` 相同。
+
 ## readString 方法
 
 ## takeBytes 方法
