@@ -124,7 +124,11 @@ bytesIO.reset();
 bytesIO.writeByte(byte);
 ```
 
-往 `bytesIO` 对象的末尾写入一个字节，`bytesIO` 对象的 `length` 属性将会加一。如果容量不足，将会自动扩容。
+往 `bytesIO` 对象的末尾写入一个字节。
+
+byte 的范围是 0-255 的整数。
+
+执行成功后，`bytesIO` 对象的 `length` 属性将会加 1。如果容量不足，将会自动扩容。
 
 ## writeInt32BE 方法
 
@@ -132,7 +136,11 @@ bytesIO.writeByte(byte);
 bytesIO.writeInt32BE(int32);
 ```
 
-往 `bytesIO` 对象的末尾按照 BigEndian 方式写入一个32位有符号整数（4个字节），`int32` 的范围是从 -2147483648 到 2147483647。`bytesIO` 对象的 `length` 属性将会加 4。如果容量不足，将会自动扩容。
+往 `bytesIO` 对象的末尾按照 BigEndian 方式写入一个32位有符号整数（4个字节）。
+
+`int32` 的范围是从 -2147483648 到 2147483647，超出范围会抛出 `TypeError('value is out of bounds')` 的异常。
+
+执行成功后，`bytesIO` 对象的 `length` 属性将会加 4。如果容量不足，将会自动扩容。
 
 ## writeUInt32BE 方法
 
@@ -140,9 +148,23 @@ bytesIO.writeInt32BE(int32);
 bytesIO.writeUInt32BE(uint32);
 ```
 
-往 `bytesIO` 对象的末尾按照 BigEndian 方式写入一个32位无符号整数（4个字节），`uint32` 的范围是从 0 到 4294967295。`bytesIO` 对象的 `length` 属性将会加 4。如果容量不足，将会自动扩容。
+往 `bytesIO` 对象的末尾按照 BigEndian 方式写入一个32位无符号整数（4个字节）。
+
+`uint32` 的范围是从 0 到 4294967295，超出范围会抛出 `TypeError('value is out of bounds')` 的异常。
+
+执行成功后，`bytesIO` 对象的 `length` 属性将会加 4。如果容量不足，将会自动扩容。
 
 ## write 方法
+
+```javascript
+bytesIO.write(data);
+```
+
+往 `bytesIO` 对象的末尾写入二进制数据 `data`。
+
+其中 `data` 可以是 `ArrayBuffer`、`Uint8Array`、`BytesIO`、`Buffer` 类型的对象，或元素是纯整数且数字范围是 0-255 的普通数组。
+
+执行成功后，`bytesIO` 对象的 `length` 属性将会加相应的长度。如果容量不足，将会自动扩容。
 
 ## writeAsciiString 方法
 
