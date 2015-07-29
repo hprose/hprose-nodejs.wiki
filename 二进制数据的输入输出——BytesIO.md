@@ -53,3 +53,32 @@ BytesIO.toBuffer(data);
 如果是 `String` 类型的对象，则返回 UTF-8 编码的 `Buffer` 对象。
 
 如果是 `BytesIO`、`ArrayBuffer`、`Uint8Array` 类型的对象，或是元素是纯整数且数字范围是 0-255 的普通数组，则将其中的二进制数据转换为 `Buffer` 对象返回。
+
+# BytesIO.prototype 上的属性
+
+下面我用 `bytes` 这个变量名来指代 `BytesIO` 的实例对象。
+
+# length 属性
+
+```javascript
+bytes.length;
+```
+
+只读属性，返回当前 `bytes` 对象的长度。
+
+# capacity 属性
+
+```javascript
+bytes.capacity;
+```
+
+只读属性，返回当前 `bytes` 对象的容量，当写入数据超过该容量时，`bytes` 对象会自动扩容，`capacity` 的数值也会相应改变。
+
+# position 属性
+
+```javascript
+bytes.position;
+```
+
+只读属性，该属性表示在对 `bytes` 对象进行读取操作时的当前位置。当 `position` 为 0 时，表示位于数据的开头，当 `position` 与 `length` 相同时，表示已没有可读取的数据。
+
