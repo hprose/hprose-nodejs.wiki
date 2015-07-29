@@ -56,37 +56,88 @@ BytesIO.toBuffer(data);
 
 # BytesIO.prototype 上的属性
 
-下面我用 `bytes` 这个变量名来指代 `BytesIO` 的实例对象。
+下面我们用 `bytesIO` 这个变量名来指代 `BytesIO` 的实例对象。
 
-# length 属性
-
-```javascript
-bytes.length;
-```
-
-只读属性，返回当前 `bytes` 对象的长度。
-
-# capacity 属性
+## length 属性
 
 ```javascript
-bytes.capacity;
+bytesIO.length;
 ```
 
-只读属性，返回当前 `bytes` 对象的容量，当写入数据超过该容量时，`bytes` 对象会自动扩容，`capacity` 的数值也会相应改变。
+只读属性，返回当前 `bytesIO` 对象的长度。
 
-# position 属性
+## capacity 属性
 
 ```javascript
-bytes.position;
+bytesIO.capacity;
 ```
 
-只读属性，该属性表示在对 `bytes` 对象进行读取操作时的当前位置。当 `position` 为 0 时，表示位于数据的开头，当 `position` 与 `length` 相同时，表示已没有可读取的数据。
+只读属性，返回当前 `bytesIO` 对象的容量，当写入数据超过该容量时，`bytesIO` 对象会自动扩容，`capacity` 的数值也会相应改变。
 
-# bytes 属性
+## position 属性
 
 ```javascript
-bytes.bytes;
+bytesIO.position;
 ```
 
-只读属性，该属性返回 `bytes` 对象内部二进制数据的一个 `Uint8Array` 的共享视图。因为没有数据复制操作，所以返回该属性非常快速。注意对该属性所返回的数据进行写操作是不安全的，它会连同 `bytes` 对象内部的数据一起修改。
+只读属性，该属性表示在对 `bytesIO` 对象进行读取操作时的当前位置。当 `position` 为 0 时，表示位于数据的开头，当 `position` 与 `length` 相同时，表示已没有可读取的数据。
 
+## bytes 属性
+
+```javascript
+bytesIO.bytes;
+```
+
+只读属性，该属性返回 `bytesIO` 对象内部二进制数据的一个 `Uint8Array` 的共享视图。因为没有数据复制操作，所以返回该属性非常快速。注意对该属性所返回的数据进行写操作是不安全的，它会连同 `bytesIO` 对象内部的数据一起修改。
+
+# BytesIO.prototype 上的方法
+
+下面我们同样用 `bytesIO` 这个变量名来指代 `BytesIO` 的实例对象。
+
+## mark 方法
+
+## reset 方法
+
+## clear 方法
+
+## writeByte 方法
+
+## writeInt32BE 方法
+
+## writeUInt32BE 方法
+
+## write 方法
+
+## writeAsciiString 方法
+
+## writeString 方法
+
+## readByte 方法
+
+## readInt32BE 方法
+
+## readUInt32BE 方法
+
+## read 方法
+
+## skip 方法
+
+## readBytes 方法
+
+## readUntil 方法
+
+## readAsciiString 方法
+
+## readString 方法
+
+## takeBytes 方法
+
+## toBytes 方法
+
+## toBuffer 方法
+
+## toString 方法
+
+## clone 方法
+
+## trunc 方法
