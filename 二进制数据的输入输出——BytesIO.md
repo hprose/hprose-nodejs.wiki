@@ -134,7 +134,7 @@ bytesIO.writeByte(byte);
 
 byte 的范围是 0-255 的整数。
 
-执行成功后，`bytesIO` 对象的 `length` 属性将会加 1。如果容量不足，将会自动扩容。
+执行成功后，`bytesIO` 对象的 `length` 属性将会相应加 1。如果容量不足，将会自动扩容。
 
 无返回值。
 
@@ -148,7 +148,7 @@ bytesIO.writeInt32BE(int32);
 
 `int32` 的范围是从 -2147483648 到 2147483647，超出范围会抛出 `TypeError('value is out of bounds')` 的异常。
 
-执行成功后，`bytesIO` 对象的 `length` 属性将会加 4。如果容量不足，将会自动扩容。
+执行成功后，`bytesIO` 对象的 `length` 属性将会相应加 4。如果容量不足，将会自动扩容。
 
 无返回值。
 
@@ -162,7 +162,7 @@ bytesIO.writeUInt32BE(uint32);
 
 `uint32` 的范围是从 0 到 4294967295，超出范围会抛出 `TypeError('value is out of bounds')` 的异常。
 
-执行成功后，`bytesIO` 对象的 `length` 属性将会加 4。如果容量不足，将会自动扩容。
+执行成功后，`bytesIO` 对象的 `length` 属性将会相应加 4。如果容量不足，将会自动扩容。
 
 无返回值。
 
@@ -176,7 +176,7 @@ bytesIO.write(data);
 
 其中 `data` 可以是 `ArrayBuffer`、`Uint8Array`、`BytesIO`、`Buffer` 类型的对象，或元素是纯整数且数字范围是 0-255 的普通数组。
 
-执行成功后，`bytesIO` 对象的 `length` 属性将会加相应的长度。如果容量不足，将会自动扩容。
+执行成功后，`bytesIO` 对象的 `length` 属性将会增加相应的长度。如果容量不足，将会自动扩容。
 
 无返回值。
 
@@ -190,7 +190,7 @@ bytesIO.writeAsciiString(str);
 
 其中 `str` 中的每个字符的 charcode 编码范围为 0-255。
 
-执行成功后，`bytesIO` 对象的 `length` 属性将会加相应的长度。如果容量不足，将会自动扩容。
+执行成功后，`bytesIO` 对象的 `length` 属性将会增加相应的长度。如果容量不足，将会自动扩容。
 
 无返回值。
 
@@ -202,17 +202,59 @@ bytesIO.writeString(str);
 
 往 `bytesIO` 对象的末尾按照 UTF-8 编码的方式写入字符串数据 `str`。
 
-执行成功后，`bytesIO` 对象的 `length` 属性将会加相应的长度。如果容量不足，将会自动扩容。
+执行成功后，`bytesIO` 对象的 `length` 属性将会增加相应的长度。如果容量不足，将会自动扩容。
 
 无返回值。
 
 ## readByte 方法
 
+```javascript
+bytesIO.readByte();
+```
+
+从 `bytesIO` 对象的当前位置读取一个字节，并返回。
+
+执行成功后，`bytesIO` 对象的 `position` 属性将会相应加 1。
+
+如果当前位置已在结尾，则返回 -1。
+
 ## readInt32BE 方法
+
+```javascript
+bytesIO.readInt32BE();
+```
+
+从 `bytesIO` 对象的当前位置读取 4 个字节，按照 BigEndian 编码方式转换为一个 32 位有符号整型数，并返回。
+
+执行成功后，`bytesIO` 对象的 `position` 属性将会相应加 4。
+
+如果当前位置到结尾不足 4 个字节，则抛出 `Error('EOF')` 异常。
 
 ## readUInt32BE 方法
 
+```javascript
+bytesIO.readUInt32BE();
+```
+
+从 `bytesIO` 对象的当前位置读取 4 个字节，按照 BigEndian 编码方式转换为一个 32 位无符号整型数，并返回。
+
+执行成功后，`bytesIO` 对象的 `position` 属性将会相应加 4。
+
+如果当前位置到结尾不足 4 个字节，则抛出 `Error('EOF')` 异常。
+
 ## read 方法
+
+```javascript
+bytesIO.read(n);
+```
+
+从 `bytesIO` 对象的当前位置读取 `n` 个字节，并返回。返回结果是一个 UintArray 类型的共享视图。
+
+执行成功后，`bytesIO` 对象的 `position` 属性将会相应加 n。
+
+如果当前位置到结尾不足 n 个字节，则读取全部剩余字节并返回，`bytesIO` 对象的 `position` 属性将被设置为与 `length` 相同。
+
+因为返回结果是 `bytesIO` 对象内部数据的一部分的共享视图，因此该操作速度很快。但是对读取结果进行写操作是不安全的，它会影响 `bytesIO` 的内部数据。因此，如果需要对返回结果进行写操作，最好是使用 `new Uint8Array(data)` 来获取一个数据副本，在该副本上进行写操作，其中 `data` 表示返回数据。
 
 ## skip 方法
 
