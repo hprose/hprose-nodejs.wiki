@@ -4,7 +4,7 @@ JavaScript 中提供了 `ArrayBuffer` 和 `Uint8Array` 等 `TypedArray` 可以�
 
 为方便操作二进制数据，hprose 提供了一个 `BytesIO` 对象。`BytesIO` 是一个可自动伸缩的，可流式读写数据的工具类。
 
-该工具类还可以对 String、ArrayBuffer、Uint8Array、Buffer 进行快速的相互转换。
+该工具类还可以对 `String`、`ArrayBuffer`、`Uint8Array`、`Buffer` 进行快速的相互转换。
 
 # 创建 BytesIO 对象
 
@@ -16,7 +16,7 @@ new BytesIO(data[, byteOffset[, length]]);
 
 不带参数的构造器创建一个空的 `BytesIO` 对象。空的 `BytesIO` 对象可以进行写操作。
 
-带 1 个参数的构造器，其中 `data` 参数可以是 `String`, `BytesIO`, `Uint8Array`, `ArrayBuffer`, `Buffer`，其它 `TypedArray` 类型的对象或是元素是纯整数且数字范围是 0-255 的普通数组。
+带 1 个参数的构造器，其中 `data` 参数可以是 `String`、`BytesIO`、`Uint8Array`、`ArrayBuffer`、`Buffer`、其它 `TypedArray` 类型的对象或是元素是纯整数且数字范围是 0-255 的普通数组。
 
 带 2-3 个参数的构造器，其中 `data` 参数为 `ArrayBuffer` 类型的对象，`byteOffset` 为起始偏移量，`length` 为数据长度。
 
