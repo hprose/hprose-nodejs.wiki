@@ -213,9 +213,9 @@ writer.writeList(value);
 
 序列化一个 List 值 `value`。其中 List 是指普通数组或者 TypedArray 类型的实例对象。
 
->>
-**注意：对 Uint8Array 类型的实例对象最好不要使用该方法序列化，使用 writeBytes 会更加高效。**
->>
+>
+**<small>注意：对 Uint8Array 类型的实例对象最好不要使用该方法序列化，使用 writeBytes 会更加高效。</small>**
+>
 
 ```javascript
 writer.writeListWithRef(value);
