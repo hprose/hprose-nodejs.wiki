@@ -95,7 +95,7 @@ var User = hprose.ClassManager.getClass('my_package_User');
 ## 构造器方法
 
 ```javascript
-var writer = new Writer(stream, simple);
+var writer = new Writer(stream[, simple]);
 ```
 
 第一个参数 `stream` 是一个 `BytesIO` 的实例对象，序列化数据将会写入到该对象中。
@@ -267,14 +267,14 @@ writer.reset();
 ## 构造器方法
 
 ```javascript
-var writer = new Reader(stream, simple, useHarmonyMap);
+var reader = new Reader(stream[, simple[, useHarmonyMap]]);
 ```
 
 第一个参数 `stream` 是一个 `BytesIO` 的实例对象，反序列化数据将会从该对象中读取。
 
 第二个参数 `simple` 如果为 `true`，则不使用引用方式反序列化，通常在反序列化的数据中不包含引用类型数据时，设置为 `true` 可以加快速度。当包含引用类型数据时，需要设置为 `false`（即默认值），否则会抛出异常。
 
-第三个参数 `useHarmonyMap` 如果为 `true`，则反序列化 Map 时，会以 ECMAScript 6 中的 Map 类型的实例对象返回反序列化值。否则返回 Object 对象。当反序列化的 Map 的键（key）为非字符串以外的其它类型（或多种混合类型）时，将该参数设置为 `true` 可以得到更准确的反序列化结果。
+第三个参数 `useHarmonyMap` 如果为 `true`，则反序列化 Map 时，会以 ECMAScript 6 中的 Map 类型的实例对象返回反序列化值。否则返回 Object 对象。当反序列化的 Map 的键（key）为非字符串以外的其它类型（或多种混合类型）时，将该参数设置为 `true` 可以得到更准确的反序列化结果。默认值为 `false`。
 
 ## stream 属性
 
@@ -517,3 +517,50 @@ reader.reset();
 ```
 
 将反序列化的引用计数器重置。
+
+# hprose.Formatter
+
+# serialize 方法
+
+```javascript
+hprose.Formatter.serialize(value[, simple]);
+```
+
+该方法会将 `value` 进行序列化并返回序列化后的数据。如果 `simple` 为 `true`，则不使用引用方式序列化，通常在序列化的数据 `value` 中不包含引用类型数据时，设置为 `true` 可以加快速度。当包含引用类型数据时，需要设置为 `false`（即默认值），尤其是当引用数据中包括递归数据时，如果不使用引用方式，会陷入死循环导致堆栈溢出的错误。
+
+返回结果为 Uint8Array 类型的对象实例。
+
+如果序列化过程中发生错误，则会抛出异常。
+
+hprose 还提供了一个简化写法：
+
+```javascript
+hprose.serialize(value[, simple]);
+```
+
+注意：该简化写法跟完整写法返回值类型不同，简化写法的返回值为 BytesIO 类型的对象实例。
+
+# unserialize 方法
+
+```javascript
+hprose.Formatter.unserialize(stream[, simple[, useHarmonyMap]);
+```
+
+从数据流 `stream` 中读取数据并返回反序列化结果。如果当前数据流中包含有多个序列化数据，则一次只返回一个结果。
+
+`stream` 为反序列化的数据来源，它可以是一个 `BytesIO` 对象，也可以是一个 `ArrayBuffer`、`Uint8Array` 或 `Buffer` 对象。
+
+第二个参数 `simple` 如果为 `true`，则不使用引用方式反序列化，通常在反序列化的数据中不包含引用类型数据时，设置为 `true` 可以加快速度。当包含引用类型数据时，需要设置为 `false`（即默认值），否则会抛出异常。
+
+第三个参数 `useHarmonyMap` 如果为 `true`，则反序列化 Map 时，会以 ECMAScript 6 中的 Map 类型的实例对象返回反序列化值。否则返回 Object 对象。当反序列化的 Map 的键（key）为非字符串以外的其它类型（或多种混合类型）时，将该参数设置为 `true` 可以得到更准确的反序列化结果。默认值为 `false`。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+hprose 还提供了一个简化写法：
+
+```javascript
+hprose.unserialize(stream[, simple[, useHarmonyMap]);
+```
+
+该简化写法跟完整写法在功能上没有任何区别。
+
