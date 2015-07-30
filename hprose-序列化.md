@@ -19,3 +19,32 @@ Hprose 提供了一套自己的[序列化格式](https://github.com/hprose/hpros
 `hprose.Formatter` 用于进行粗粒度的 Hprose 序列化和反序列化操作。
 
 另外，`hprose` 对象上也提供了三个帮助方法，用于注册自定义类型（`register`），序列化（`serialize`）和反序列化（`unserialize`）数据。下面我们将对这几个对象和方法进行详细的介绍。
+
+# hprose.ClassManager
+
+## register 方法
+
+```javascript
+hprose.ClassManager.register(class, alias);
+```
+
+当 hprose 序列化对象时，需要知道对象的类名，但有时候，我们在不同的语言中定义的类名可能不同，但结构相同或相近，我们希望这些定义不同的类的对象可以相互传递。那么就需要使用该方法来进行注册，注册成统一的别名之后，就可以相互传递了。
+
+其中 `class` 表示要注册的类（在 javascript 中，它就是对象的构造器函数），`alias` 表示注册的别名。例如：
+
+```javascript
+var User = function() {
+    this.name = 'Tom';
+    this.age = 18;
+}
+
+hprose.ClassManager.register(User, 'User');
+```
+
+在有些语言中，类名是有名称空间（NameSpace）的，例如在 java 中，可能有这样一个类：my.package.User，我们希望它能跟这里的 User 进行交互，那我们应该这样做：
+
+```javascript
+hprose.ClassManager.register(User, 'my_package_User');
+```
+
+注意上面的别名中，不是使用 `.` 做分隔符的，而是使用 `_`，hprose 之所以这样做是因为有些语言不支持名称空间（NameSpace），还有些语言的名称空间（NameSpace）和类名之间不是使用 `.` 分隔符的，因此这里统一成 `_`，这样既可以支持没有名称空间（NameSpace）的语言，也可以支持具有名称空间（NameSpace）的语言。
