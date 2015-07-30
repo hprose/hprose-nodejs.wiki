@@ -102,6 +102,10 @@ var writer = new Writer(stream, simple);
 
 第二个参数 `simple` 如果为 `true`，则不使用引用方式序列化，通常在序列化的数据中不包含引用类型数据时，设置为 `true` 可以加快速度。当包含引用类型数据时，需要设置为 `false`（即默认值），尤其是当引用数据中包括递归数据时，如果不使用引用方式，会陷入死循环导致堆栈溢出的错误。
 
+## stream 属性
+
+只读属性，返回当前用于写入序列化数据的 `BytesIO` 实例对象。该属性的值即上面构造器中的第一个参数。
+
 ## serialize 方法
 
 ```javascript
@@ -271,6 +275,10 @@ var writer = new Reader(stream, simple, useHarmonyMap);
 第二个参数 `simple` 如果为 `true`，则不使用引用方式反序列化，通常在反序列化的数据中不包含引用类型数据时，设置为 `true` 可以加快速度。当包含引用类型数据时，需要设置为 `false`（即默认值），否则会抛出异常。
 
 第三个参数 `useHarmonyMap` 如果为 `true`，则反序列化 Map 时，会以 ECMAScript 6 中的 Map 类型的实例对象返回反序列化值。否则返回 Object 对象。当反序列化的 Map 的键（key）为非字符串以外的其它类型（或多种混合类型）时，将该参数设置为 `true` 可以得到更准确的反序列化结果。
+
+## stream 属性
+
+只读属性，返回当前用于读取反序列化数据的 `BytesIO` 实例对象。该属性的值即上面构造器中的第一个参数。
 
 ## useHarmonyMap 属性
 
