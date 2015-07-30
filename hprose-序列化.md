@@ -543,7 +543,7 @@ hprose.serialize(value[, simple]);
 # unserialize 方法
 
 ```javascript
-hprose.Formatter.unserialize(stream[, simple[, useHarmonyMap]);
+hprose.Formatter.unserialize(stream[, simple[, useHarmonyMap]]);
 ```
 
 从数据流 `stream` 中读取数据并返回反序列化结果。如果当前数据流中包含有多个序列化数据，则一次只返回一个结果。
@@ -559,7 +559,7 @@ hprose.Formatter.unserialize(stream[, simple[, useHarmonyMap]);
 hprose 还提供了一个简化写法：
 
 ```javascript
-hprose.unserialize(stream[, simple[, useHarmonyMap]);
+hprose.unserialize(stream[, simple[, useHarmonyMap]]);
 ```
 
 该简化写法跟完整写法在功能上没有任何区别。
