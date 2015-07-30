@@ -90,7 +90,6 @@ hprose.ClassManager.getClass(alias);
 var User = hprose.ClassManager.getClass('my_package_User');
 ```
 
-
 # hprose.Writer
 
 ## 构造器方法
@@ -258,3 +257,134 @@ writer.reset();
 ```
 
 将序列化的引用计数器重置。
+
+# hprose.Reader
+
+## 构造器方法
+
+```javascript
+var writer = new Reader(stream, simple, useHarmonyMap);
+```
+
+第一个参数 `stream` 是一个 `BytesIO` 的实例对象，反序列化数据将会从该对象中读取。
+
+第二个参数 `simple` 如果为 `true`，则不使用引用方式反序列化，通常在反序列化的数据中不包含引用类型数据时，设置为 `true` 可以加快速度。当包含引用类型数据时，需要设置为 `false`（即默认值），否则会抛出异常。
+
+第三个参数 `useHarmonyMap` 如果为 `true`，则反序列化 Map 时，会以 ECMAScript 6 中的 Map 类型的实例对象返回反序列化值。否则返回 Object 对象。当反序列化的 Map 的键（key）为非字符串以外的其它类型（或多种混合类型）时，将该参数设置为 `true` 可以得到更准确的反序列化结果。
+
+## useHarmonyMap 属性
+
+功能同上面的第三个参数一样，可以在对象创建之后进行设置。
+
+## checkTag 方法
+
+```javascript
+reader.checkTag(expectTag[, tag]);
+```
+
+如果第二个参数不存在，则自动读取当前流中的一个字节作为 `tag` 值。如果 `expectTag` 和 `tag` 不一致，则抛出异常。
+
+该方法没有返回值。
+
+## checkTags 方法
+
+```javascript
+reader.checkTags(expectTags[, tag]);
+```
+
+如果第二个参数不存在，则自动读取当前流中的一个字节作为 `tag` 值。如果 `expectTags` 中不包含 `tag`，则抛出异常。
+
+`expectTags` 是一个数组，该数组中包含一个或多个 hprose.Tags 中的枚举值，当然也可以是其它 0-255 的任意整数，但通常不会用其它取值。
+
+如果该方法执行成功，返回 `tag` 值。
+
+## unserialize 方法
+
+```javascript
+reader.unserialize();
+```
+
+从当前数据流中读取数据并返回反序列化结果。如果当前数据流中包含有多个序列化数据，则一次只返回一个结果。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readInteger 方法
+
+```javascript
+reader.readInteger();
+```
+
+从当前数据流中反序列化一个整数结果并返回。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readLong 方法
+
+```javascript
+reader.readLong();
+```
+
+从当前数据流中反序列化一个长整数结果并返回，如果该结果超出 JavaScript 可表示的整数范围，则以字符串形式返回结果。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readDouble 方法
+
+```javascript
+reader.readDouble();
+```
+
+从当前数据流中反序列化一个浮点数结果并返回。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readBoolean 方法
+
+```javascript
+reader.readBoolean();
+```
+
+从当前数据流中反序列化一个布尔值结果并返回。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readDate 方法
+
+```javascript
+reader.readDate();
+```
+
+从当前数据流中反序列化一个 Date 结果并返回。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readDateWithoutTag 方法
+
+```javascript
+reader.readDateWithoutTag();
+```
+
+从当前数据流中反序列化一个 Date 结果并返回，该方法假设序列化标记已被读取，并且其值为 hprose.Tags.TagDate。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readTime 方法
+
+```javascript
+reader.readTime();
+```
+
+从当前数据流中反序列化一个只包含时间的 Date 结果并返回。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readTimeWithoutTag 方法
+
+```javascript
+reader.readTimeWithoutTag();
+```
+
+从当前数据流中反序列化一个只包含时间的 Date 结果并返回，该方法假设序列化标记已被读取，并且其值为 hprose.Tags.TagTime。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
