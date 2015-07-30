@@ -251,3 +251,10 @@ writer.writeObjectWithRef(value);
 
 序列化一个对象值 `value`，如果该值之前被序列化过，则作为引用序列化。
 
+## reset 方法
+
+```javascript
+writer.reset();
+```
+
+将序列化的引用计数器重置。
