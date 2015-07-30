@@ -366,8 +366,6 @@ reader.readDate();
 
 如果反序列化过程中发生错误，则会抛出异常。
 
-## readDateWithoutTag 方法
-
 ```javascript
 reader.readDateWithoutTag();
 ```
@@ -385,8 +383,6 @@ reader.readTime();
 从当前数据流中反序列化一个只包含时间的 Date 结果并返回。
 
 如果反序列化过程中发生错误，则会抛出异常。
-
-## readTimeWithoutTag 方法
 
 ```javascript
 reader.readTimeWithoutTag();
@@ -406,8 +402,6 @@ reader.readBytes();
 
 如果反序列化过程中发生错误，则会抛出异常。
 
-## readBytesWithoutTag 方法
-
 ```javascript
 reader.readBytesWithoutTag();
 ```
@@ -425,8 +419,6 @@ reader.readString();
 从当前数据流中反序列化一个字符串结果并返回。
 
 如果反序列化过程中发生错误，则会抛出异常。
-
-## readStringWithoutTag 方法
 
 ```javascript
 reader.readStringWithoutTag();
@@ -446,8 +438,6 @@ reader.readGuid();
 
 如果反序列化过程中发生错误，则会抛出异常。
 
-## readGuidWithoutTag 方法
-
 ```javascript
 reader.readGuidWithoutTag();
 ```
@@ -456,3 +446,74 @@ reader.readGuidWithoutTag();
 
 如果反序列化过程中发生错误，则会抛出异常。
 
+## readList 方法
+
+```javascript
+reader.readList();
+```
+
+从当前数据流中反序列化一个 List 结果并返回，结果为数组类型。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+```javascript
+reader.readListWithoutTag();
+```
+
+从当前数据流中反序列化一个 List 结果并返回。该方法假设序列化标记已被读取，并且其值为 hprose.Tags.TagList。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readMap 方法
+
+```javascript
+reader.readMap();
+```
+
+从当前数据流中反序列化一个 Map 结果并返回，结果为 Object 类型的实例对象或 ECMAScript 6 的 Map 类型的实例对象。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+```javascript
+reader.readMapWithoutTag();
+```
+
+从当前数据流中反序列化一个 Map 结果并返回。该方法假设序列化标记已被读取，并且其值为 hprose.Tags.TagMap。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readObject 方法
+
+```javascript
+reader.readObject();
+```
+
+从当前数据流中反序列化一个对象结果并返回。该对象的构造器会通过以下方式查找或生成：
+
+如果已经通过 `hprose.ClassManager.register` 方法注册，并可以查找到，直接返回。
+
+如果在全局通过遍历搜索可以查找到同名构造器，则自动注册，并返回。
+
+通过将读取到的类名中的 `_` 分别替换成 `.` 来全局遍历查找同名构造器，如果找到，则自动注册，并返回。
+
+如果通过以上方式都查找不到，则自动生成一个构造器，然后自动注册，并返回。
+
+自动生成的构造器上会添加一个 getClassName 方法，该方法会返回反序列化时读取到的类名。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+```javascript
+reader.readObjectWithoutTag();
+```
+
+从当前数据流中反序列化一个对象结果并返回。该方法假设序列化标记已被读取，并且其值为 hprose.Tags.TagObject。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## reset 方法
+
+```javascript
+reader.reset();
+```
+
+将反序列化的引用计数器重置。
