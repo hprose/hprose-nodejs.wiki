@@ -50,3 +50,42 @@ hprose.ClassManager.register(User, 'my_package_User');
 ```
 
 注意上面的别名中，不是使用 `.` 做分隔符的，而是使用 `_`，hprose 之所以这样做是因为有些语言不支持名称空间（NameSpace），还有些语言的名称空间（NameSpace）和类名之间不是使用 `.` 分隔符的，因此这里统一成 `_`，这样既可以支持没有名称空间（NameSpace）的语言，也可以支持具有名称空间（NameSpace）的语言。
+
+因为该方法比较常用，所以 hprose 还提供了一个简单的写法：
+
+```javascript
+hprose.register(User, 'my_package_User');
+```
+
+## getClassAlias 方法
+
+```javascript
+hprose.ClassManager.getClassAlias(class);
+```
+
+通过类来查找别名，例如：
+
+```javascript
+hprose.register(User, 'my_package_User');
+console.log(hprose.ClassManager.getClassAlias(User));
+```
+
+输出结果为：
+
+>
+```
+my_package_User
+```
+>
+
+## getClass 方法
+
+```javascript
+hprose.ClassManager.getClass(alias);
+```
+
+通过别名来查找注册的类。例如：
+
+```javascript
+var User = hprose.ClassManager.getClass('my_package_User');
+```
