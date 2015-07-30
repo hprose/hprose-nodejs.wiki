@@ -89,3 +89,91 @@ hprose.ClassManager.getClass(alias);
 ```javascript
 var User = hprose.ClassManager.getClass('my_package_User');
 ```
+
+
+# hprose.Writer
+
+## 构造器方法
+
+```javascript
+var writer = new Writer(stream, simple);
+```
+
+第一个参数 `stream` 是一个 `BytesIO` 的实例对象，序列化数据将会写入到该对象中。
+
+第二个参数 `simple` 如果为 `true`，则不使用引用方式序列化，通常在序列化的数据中不包含引用类型数据时，设置为 `true` 可以加快速度。当包含引用类型数据时，需要设置为 `false`（即默认值），尤其是当引用数据中包括递归数据时，如果不使用引用方式，会陷入死循环导致堆栈溢出的错误。
+
+## serialize 方法
+
+```javascript
+writer.serialize(value);
+```
+
+序列化数据 `value`。其中 `value` 为任意 hprose 支持的类型。
+
+## writeInteger 方法
+
+```javascript
+writer.writerInteger(value);
+```
+
+序列化一个整数 `value`。其中 `value` 为一个 32 位有符号整型数。超过这个范围的整数按照长整型数格式序列化。
+
+## writeDouble 方法
+
+```javascript
+writer.writeDouble(value);
+```
+
+序列化一个浮点数 `value`。
+
+## writeBoolean 方法
+
+```javascript
+writer.writeBoolean(value);
+```
+
+序列化一个布尔值 `value`。
+
+## writeUTCDate 方法
+
+```javascript
+writer.writeUTCDate(value);
+```
+
+序列化一个 UTC 日期时间值 `value`。
+
+```javascript
+writer.writeUTCDateWithRef(value);
+```
+
+序列化一个 UTC 日期时间值 `value`，如果该值之前被序列化过，则作为引用序列化。
+
+## writeDate 方法
+
+```javascript
+writer.writeDate(value);
+```
+
+序列化一个本地日期时间值 `value`。
+
+```javascript
+writer.writeDateWithRef(value);
+```
+
+序列化一个本地日期时间值 `value`，如果该值之前被序列化过，则作为引用序列化。
+
+## writeTime 方法
+
+```javascript
+writer.writeTime(value);
+```
+
+序列化一个本地时间值 `value`。
+
+```javascript
+writer.writeTimeWithRef(value);
+```
+
+序列化一个本地时间值 `value`，如果该值之前被序列化过，则作为引用序列化。
+
