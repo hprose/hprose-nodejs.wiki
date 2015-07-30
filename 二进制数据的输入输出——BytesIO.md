@@ -11,12 +11,15 @@ JavaScript 中提供了 `ArrayBuffer` 和 `Uint8Array` 等 `TypedArray` 可以�
 ```javascript
 new BytesIO();
 new BytesIO(data);
+new BytesIO(capacity);
 new BytesIO(data[, byteOffset[, length]]);
 ```
 
 不带参数的构造器创建一个空的 `BytesIO` 对象。空的 `BytesIO` 对象可以进行写操作。
 
 带 1 个参数的构造器，其中 `data` 参数可以是 `String`、`BytesIO`、`Uint8Array`、`ArrayBuffer`、`Buffer`、其它 `TypedArray` 类型的对象或是元素是纯整数且数字范围是 0-255 的普通数组。
+
+如果参数为 1 个整数值 `capacity`，则表示预分配 `capacity` 个字节的空间，当写入比较大量的数据时，预分配合适的空间将会有效的提高运行效率。
 
 带 2-3 个参数的构造器，其中 `data` 参数为 `ArrayBuffer` 类型的对象，`byteOffset` 为起始偏移量，`length` 为数据长度。
 
