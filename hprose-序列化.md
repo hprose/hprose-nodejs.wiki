@@ -141,7 +141,7 @@ writer.writeBoolean(value);
 writer.writeUTCDate(value);
 ```
 
-序列化一个 UTC 日期时间值 `value`。
+序列化一个 UTC 日期时间值 `value`。其中 `value` 为 `Date` 类型的实例对象。
 
 ```javascript
 writer.writeUTCDateWithRef(value);
@@ -155,7 +155,7 @@ writer.writeUTCDateWithRef(value);
 writer.writeDate(value);
 ```
 
-序列化一个本地日期时间值 `value`。
+序列化一个本地日期时间值 `value`。其中 `value` 为 `Date` 类型的实例对象。
 
 ```javascript
 writer.writeDateWithRef(value);
@@ -169,7 +169,7 @@ writer.writeDateWithRef(value);
 writer.writeTime(value);
 ```
 
-序列化一个本地时间值 `value`。
+序列化一个本地时间值 `value`。其中 `value` 为 `Date` 类型的实例对象。
 
 ```javascript
 writer.writeTimeWithRef(value);
@@ -177,3 +177,16 @@ writer.writeTimeWithRef(value);
 
 序列化一个本地时间值 `value`，如果该值之前被序列化过，则作为引用序列化。
 
+## writeBytes 方法
+
+```javascript
+writer.writeBytes(value);
+```
+
+序列化一个二进制数据值 `value`。其中 `value` 为 `ArrayBuffer`、`Uint8Array`、`BytesIO`、`Buffer` 类型的实例对象或是元素是纯整数且数字范围是 0-255 的普通数组。
+
+```javascript
+writer.writeBytesWithRef(value);
+```
+
+序列化一个二进制数据值 `value`，如果该值之前被序列化过，则作为引用序列化。
