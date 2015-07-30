@@ -396,3 +396,63 @@ reader.readTimeWithoutTag();
 
 如果反序列化过程中发生错误，则会抛出异常。
 
+## readBytes 方法
+
+```javascript
+reader.readBytes();
+```
+
+从当前数据流中反序列化一个二进制数据结果并返回。返回结果为 `Uint8Array` 类型的实例对象。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readBytesWithoutTag 方法
+
+```javascript
+reader.readBytesWithoutTag();
+```
+
+从当前数据流中反序列化一个二进制数据结果并返回。该方法假设序列化标记已被读取，并且其值为 hprose.Tags.TagBytes。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readString 方法
+
+```javascript
+reader.readString();
+```
+
+从当前数据流中反序列化一个字符串结果并返回。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readStringWithoutTag 方法
+
+```javascript
+reader.readStringWithoutTag();
+```
+
+从当前数据流中反序列化一个字符串结果并返回。该方法假设序列化标记已被读取，并且其值为 hprose.Tags.TagString。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readGuid 方法
+
+```javascript
+reader.readGuid();
+```
+
+从当前数据流中反序列化一个 GUID 结果并返回，结果为字符串类型。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
+## readGuidWithoutTag 方法
+
+```javascript
+reader.readGuidWithoutTag();
+```
+
+从当前数据流中反序列化一个 GUID 结果并返回。该方法假设序列化标记已被读取，并且其值为 hprose.Tags.TagGuid。
+
+如果反序列化过程中发生错误，则会抛出异常。
+
