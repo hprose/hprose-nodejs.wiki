@@ -190,3 +190,17 @@ writer.writeBytesWithRef(value);
 ```
 
 序列化一个二进制数据值 `value`，如果该值之前被序列化过，则作为引用序列化。
+
+## writeString 方法
+
+```javascript
+writer.writeString(value);
+```
+
+序列化一个字符串值 `value`。
+
+```javascript
+writer.writeStringWithRef(value);
+```
+
+序列化一个字符串值 `value`，如果该值之前被序列化过，则作为引用序列化。
