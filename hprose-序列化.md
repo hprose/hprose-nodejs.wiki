@@ -211,7 +211,7 @@ writer.writeStringWithRef(value);
 writer.writeList(value);
 ```
 
-序列化一个 List 值 `value`。其中 List 是指普通数组或者 TypedArray 类型的实例对象。
+序列化一个 List 值 `value`。其中 `value` 是一个普通数组或者 TypedArray 类型的实例对象。
 
 >
 **注意：对 Uint8Array 类型的实例对象使用 writeBytes 会更加高效。**
@@ -222,3 +222,32 @@ writer.writeListWithRef(value);
 ```
 
 序列化一个 List 值 `value`，如果该值之前被序列化过，则作为引用序列化。
+
+## writeMap 方法
+
+```javascript
+writer.writeMap(value);
+```
+
+序列化一个 Map 值 `value`。其中 `value` 是一个普通的 javascript 对象（比如直接使用 JSON 形式创建的对象）或 ECMAScript 6 的 Map 对象。
+
+```javascript
+writer.writeMapWithRef(value);
+```
+
+序列化一个 Map 值 `value`，如果该值之前被序列化过，则作为引用序列化。
+
+## writeObject 方法
+
+```javascript
+writer.writeObject(value);
+```
+
+序列化一个对象值 `value`。其中 `value` 是一个对象。该对象的构造器已经通过 `hprose.ClassManager.register` 方法注册，或者该对象的构造器是一个非匿名函数。
+
+```javascript
+writer.writeObjectWithRef(value);
+```
+
+序列化一个对象值 `value`，如果该值之前被序列化过，则作为引用序列化。
+
