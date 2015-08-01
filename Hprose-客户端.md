@@ -89,3 +89,21 @@ var client = new hprose.HttpClient(uri, functions);
 ```
 
 在上面的例子中：`client.order.add` 方法对应服务器端的 `order_add` 方法，而 `client.order.today.add` 方法则对应服务器端的 `order_today_add` 方法。
+
+当然，如果方法有很多，像这样一个一个都列出来，或许有些麻烦。所以这个函数列表可以省略。
+
+如果省略的话，想要直接使用方法名调用需要在 `client` 对象的 `ready` 方法回调中才能使用，例如：
+
+```javascript
+var client = new hprose.HttpClient(uri);
+client.ready(function(proxy) {
+    proxy.hello('world', function(result) {
+        console.log(result);
+    });
+});
+
+因为当省略函数名列表时，客户端会向服务器端请求这个函数名列表，当获取到之后才会将这些函数绑定到客户端对象上。而获取的过程是异步的，因此需要使用 `ready` 方法。
+
+在启动客户端时，如果使用 `--harmony-proxies` 参数启动的话，则客户端不需要去请求函数名列表，而是直接通过创建一个 `Proxy` 对象来实现方法名动态绑定的效果，但因为创建的对象有别于 client 对象本身，因此也需要使用 `ready` 方法才能获取到这个 `proxy` 对象。
+
+使用 `--harmony-proxies` 还有另一个好处是，如果省略函数名列表的情况下，不加 `--harmony-proxies` 的情况下，对于 `user_add` 这样的方法是不能使用 `user.add` 的方式调用。而如果使用了 `--harmony-proxies` 启动，就可以使用 `user.add`，`order.today.add` 这种方式来调用了。
