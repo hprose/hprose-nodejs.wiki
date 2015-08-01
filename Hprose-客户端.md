@@ -107,4 +107,4 @@ client.ready(function(proxy) {
 
 在启动客户端时，如果使用 `--harmony-proxies` 参数启动的话，则客户端不需要去请求函数名列表，而是直接通过创建一个 `Proxy` 对象来实现方法名动态绑定的效果，但因为创建的对象有别于 client 对象本身，因此也需要使用 `ready` 方法才能获取到这个 `proxy` 对象。
 
-使用 `--harmony-proxies` 还有另一个好处是，如果省略函数名列表的情况下，不加 `--harmony-proxies` 的情况下，对于 `user_add` 这样的方法是不能使用 `user.add` 的方式调用。而如果使用了 `--harmony-proxies` 启动，就可以使用 `user.add`，`order.today.add` 这种方式来调用了。
+使用 `--harmony-proxies` 还有另一个好处是，如果省略函数名列表的情况下，不加 `--harmony-proxies`，对于 `user_add` 这样的方法是不能使用 `user.add` 的方式调用。而如果使用了 `--harmony-proxies`，就可以使用 `user.add`，`order.today.add` 这种方式来调用了。
