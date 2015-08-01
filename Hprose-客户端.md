@@ -73,14 +73,17 @@ var result = client.user.get(id);
 服务器端的别名可以通过 `_` 分隔成好几段，每一段都可以转换为 `.` 调用的方式。例如下面这个复杂一点的例子：
 
 ```javascript
-var client = new hprose.HttpClient(uri, {
+
+var functions = {
     user: ['add', 'update', 'del', 'get'],
     order: [ 'add', 'update', 'del', 'get', {
         today: [ 'add', 'udate', 'del', 'get' ],
         yesterday: [ 'add', 'udate', 'del', 'get' ],
         tomorrow: [ 'add', 'udate', 'del', 'get' ]
     }]
-});
+};
+
+var client = new hprose.HttpClient(uri, functions);
 ```
 
 在上面的例子中：`client.order.add` 方法对应服务器端的 `order_add` 方法，而 `client.order.today.add` 方法则对应服务器端的 `order_today_add` 方法。
