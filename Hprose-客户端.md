@@ -55,7 +55,9 @@ var client = new hprose.HttpClient(uri, ['hello', 'sum']);
 这样创建的 `client` 对象上，就有两个远程方法，他们分别是 `hello` 和 `sum`。
 
 ```javascript
-var client = new hprose.HttpClient(uri, { user: ['add', 'update', 'del', 'get'] });
+var client = new hprose.HttpClient(uri, {
+    user: ['add', 'update', 'del', 'get']
+});
 ```
 
 这样创建的 `client` 对象上，就有一个叫 `user` 的对象，在这个 `user` 对象上有 4 个方法，他们分别是 `add`, `update`, `del`, `get`。
