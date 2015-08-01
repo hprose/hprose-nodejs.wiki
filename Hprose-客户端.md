@@ -70,7 +70,9 @@ var result = client.user.get(id);
 
 注意：这里的 `user.add`、`user.update`、`user.del` 和`user.get` 分别对应服务器端发布的别名为：`user_add`, `user_update`, `user_del` 和 `user_get` 方法。
 
-服务器端的别名可以通过 `_` 分隔成好几段，每一段都可以转换为 `.` 调用的方式。例如下面这个复杂一点的例子：
+服务器端的别名可以通过 `_` 分隔成好几段，每一段都可以转换为 `.` 调用的方式。
+
+另外，对象和数组方式还可以组合使用，例如下面这个复杂一点的例子：
 
 ```javascript
 
