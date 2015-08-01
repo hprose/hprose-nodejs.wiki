@@ -14,6 +14,8 @@ WebSocket 客户端支持跟 ws、wss 绑定的 hprose 服务器通讯。
 
 创建客户端有两种方式，一种是直接使用构造器函数，另一种是使用工厂方法 `create`。
 
+## 使用构造器函数创建客户端
+
 `hprose.Client` 是一个抽象类，因此它不能作为构造器函数直接使用。如果你想创建一个具体的底层网络协议绑定的客户端，你可以将它作为父类，至于如何实现一个具体的底层网络协议绑定的客户端，这已经超出了本手册的内容范围，这里不做具体介绍，有兴趣的读者可以参考 `hprose.HttpClient`、`hprose.SocketClient` 和 `hprose.WebSocketClient` 这几个底层网络协议绑定客户端的实现源码。
 
 `hprose.HttpClient`、`hprose.SocketClient` 和 `hprose.WebSocketClient` 这三个函数是可以直接使用的构造器函数。它们分别对应 http 客户端、Socket 客户端和 WebSocket 客户端。
@@ -108,3 +110,5 @@ client.ready(function(proxy) {
 在启动客户端时，如果使用 `--harmony-proxies` 参数启动的话，则客户端不需要去请求函数名列表，而是直接通过创建一个 `Proxy` 对象来实现方法名动态绑定的效果，但因为创建的对象有别于 client 对象本身，因此也需要使用 `ready` 方法才能获取到这个 `proxy` 对象。
 
 在省略函数名列表的情况下，使用 `--harmony-proxies` 参数启动还有另外一个好处：不加 `--harmony-proxies`，对于 `user_add` 这样的方法是不能使用 `user.add` 的方式调用。而如果使用了 `--harmony-proxies`，就可以使用 `user.add`，`order.today.add` 这种方式来调用了。
+
+## 通过工厂方法 `create` 创建客户端
