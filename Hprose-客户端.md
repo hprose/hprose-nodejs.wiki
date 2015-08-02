@@ -112,3 +112,20 @@ client.ready(function(proxy) {
 在省略函数名列表的情况下，使用 `--harmony-proxies` 参数启动还有另外一个好处：不加 `--harmony-proxies`，对于 `user_add` 这样的方法是不能使用 `user.add` 的方式调用。而如果使用了 `--harmony-proxies`，就可以使用 `user.add`，`order.today.add` 这种方式来调用了。
 
 ## 通过工厂方法 `create` 创建客户端
+
+```javascript
+hprose.Client.create(uri[, functions]);
+hprose.HttpClient.create(uri[, functions]);
+hprose.SocketClient.create(uri[, functions]);
+hprose.WebSocketClient.create(uri[, functions]);
+```
+
+与构造器函数不同，工厂方法 `create` 可以在 `hprose.Client` 上被调用，它会根据 `uri` 的协议来决定创建什么类型的客户端。
+
+`create` 方法与构造器函数的参数一样，返回结果也一样。但是第一个参数 `uri` 不能被省略。
+
+`create` 方法与构造器函数还有一点不同，`create` 会检查 `uri` 的有效性（是指格式是否有效，而不是指服务器是否可以连通），而构造器函数不会检查。
+
+因此，除非在创建客户端的时候，不想指定服务地址，否则，应该优先考虑使用 `create` 方法来创建客户端。
+
+使用 `hprose.Client.create` 方法还有个好处，当你变更底层通讯协议不需要修改代码，只需要修改 `uri` 地址就可以了，而 `uri` 地址可以通过各种方式动态加载，因此这样更加灵活。
