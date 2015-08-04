@@ -146,3 +146,50 @@ hprose.WebSocketClient.create(uri[, functions[, settings]]);
 因此，除非在创建客户端的时候，不想指定服务地址，否则，应该优先考虑使用 `create` 方法来创建客户端。
 
 使用 `hprose.Client.create` 方法还有个好处，当你变更底层通讯协议不需要修改代码，只需要修改 `uri` 地址就可以了，而 `uri` 地址可以通过各种方式动态加载，因此更加灵活。
+
+## uri 地址格式
+
+### http 服务地址格式
+
+http 服务地址与普通的 URL 地址没有区别，支持 `http` 和 `https` 两种协议，这里不做介绍。
+
+### tcp 服务地址格式
+
+```
+<protocol>://<ip>:<port>
+```
+
+`<ip>` 是服务器的 IP 地址，也可以是域名。
+
+`<port>` 是服务器的端口号，hprose 的 tcp 服务没有默认端口号，因此不可省略。
+
+`<protocol>` 表示协议，它可以为以下取值：
+
+* `tcp`
+* `tcp4`
+* `tcp6`
+* `tls`
+* `tcps`
+* `tcp4s`
+* `tcp6s`
+
+`tcp` 表示 tcp 协议，地址可以是 ipv6 地址，也可以是 ipv4 地址。
+`tcp4` 表示地址为 ipv4 的 tcp 协议。
+`tcp6` 表示地址为 ipv6 的 tcp 协议。
+`tls` 和 `tcps` 意义相同，表示安全的 tcp 协议，地址可以是 ipv6 地址，也可以是 ipv4 地址。如有必要，可设置客户端安全证书。
+`tcp4s` 表示地址为 ipv4 的安全的 tcp 协议。
+`tcp6s` 表示地址为 ipv6 的安全的 tcp 协议。
+
+### unix socket 服务地址格式
+
+```
+unix:<path>
+```
+
+`path` 表示 socket 文件的路径。
+
+例如 `unix:/tmp/my.sock`，这里注意，协议和路径之间没有 `//` 分隔。
+
+### WebSocket 服务地址格式
+
+除了协议从 `http` 改为 `ws`（或 `wss`） 以外，其它部分与 `http` 地址表示方式完全相同，这里不再详述。
