@@ -329,6 +329,16 @@ bytesIO.readString(n);
 
 如果读取到的二进制数据不能按照 `UTF-8` 编码解析成字符串，会抛出异常。
 
+## readStringAsBytes 方法
+
+```javascript
+bytesIO.readStringAsBytes(n);
+```
+
+该功能与上面的 `readString` 方法类似，但是返回的结果是 UTF-8 编码的 `Uint8Array` 实例对象，同 `readString` 方法相比，因为减少了解码过程，所以该方法速度要明显快于 `readString` 方法。
+
+另外要注意，本方法的返回结果是 `bytesIO` 对象内部数据的一部分的共享视图，因此对读取结果进行写操作是不安全的，它会影响 `bytesIO` 的内部数据。如果需要对返回结果进行写操作，最好是使用 `new Uint8Array(data)` 来获取一个数据副本，在该副本上进行写操作，其中 `data` 表示返回数据。
+
 ## takeBytes 方法
 
 ```javascript
