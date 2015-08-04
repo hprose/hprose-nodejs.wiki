@@ -21,9 +21,9 @@ WebSocket 客户端支持跟 ws、wss 绑定的 hprose 服务器通讯。
 `hprose.HttpClient`、`hprose.SocketClient` 和 `hprose.WebSocketClient` 这三个函数是可以直接使用的构造器函数。它们分别对应 http 客户端、Socket 客户端和 WebSocket 客户端。
 
 ```javascript
-new hprose.HttpClient([uri[, functions]]);
-new hprose.SocketClient([uri[, functions]]);
-new hprose.WebSocketClient([uri[, functions]]);
+new hprose.HttpClient([uri[, functions[, settings]]]);
+new hprose.SocketClient([uri[, functions[, settings]]]);
+new hprose.WebSocketClient([uri[, functions[, settings]]]);
 ```
 
 这三个构造器的参数格式是相同的。开头的关键字 new 也可以省略，但最好不要省略。
@@ -36,19 +36,36 @@ new hprose.WebSocketClient([uri[, functions]]);
 
 第二个参数 `functions` 是远程函数名集合。它可以是单个函数名的字符串表示，也可以是多个函数名的字符串数组，还可以是一个对象。
 
+第三个参数 `settings` 用于初始化客户端的设置。它可以初始化客户端的以下设置：
+
+* failswitch
+* timeout
+* retry
+* idempotent
+* keepAlive
+* byref
+* simple
+* useHarmonyMap
+* filter
+* options
+
+这些设置都有对应的客户端属性，这里暂不解释，在后面介绍属性时，再分别介绍。
+
 例如：
 
 ```javascript
-var client = new hprose.HttpClient(uri, 'hello');
+var client = new hprose.HttpClient(uri, 'hello', { timeout: 20000 });
 ```
 
-创建的 `client` 对象上，就有一个叫 `hello` 的远程方法。可以直接：
+创建的 `client` 对象上，就有一个叫 `hello` 的远程方法，并且客户端的超时被初始化为 20000ms。
+
+这个 `hello` 方法可以直接这样调用：
 
 ```javascript
 var result = client.hello('world');
 ```
 
-这样调用。
+再举一例：
 
 ```javascript
 var client = new hprose.HttpClient(uri, ['hello', 'sum']);
@@ -114,10 +131,10 @@ client.ready(function(proxy) {
 ## 通过工厂方法 `create` 创建客户端
 
 ```javascript
-hprose.Client.create(uri[, functions]);
-hprose.HttpClient.create(uri[, functions]);
-hprose.SocketClient.create(uri[, functions]);
-hprose.WebSocketClient.create(uri[, functions]);
+hprose.Client.create(uri[, functions[, settings]]);
+hprose.HttpClient.create(uri[, functions[, settings]]);
+hprose.SocketClient.create(uri[, functions[, settings]]);
+hprose.WebSocketClient.create(uri[, functions[, settings]]);
 ```
 
 与构造器函数不同，工厂方法 `create` 可以在 `hprose.Client` 上被调用，它会根据 `uri` 的协议来决定创建什么类型的客户端。
