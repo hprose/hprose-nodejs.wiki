@@ -114,6 +114,7 @@ var client = new hprose.HttpClient(uri, functions);
 如果省略的话，想要直接使用方法名调用需要在 `client` 对象的 `ready` 方法回调中才能使用，例如：
 
 ```javascript
+var hprose = require('hprose');
 var client = new hprose.HttpClient(uri);
 client.ready(function(proxy) {
     proxy.hello('world', function(result) {
@@ -345,6 +346,7 @@ client.useService(uri, functions);
 例如：
 
 ```javascript
+var hprose = require('hprose');
 var client = new hprose.HttpClient('http://www.hprose.com/example/', ['hello']);
 client.hello("World", function(result) { console.log(result); });
 ```
@@ -352,6 +354,7 @@ client.hello("World", function(result) { console.log(result); });
 跟下面的代码的效果完全相同。
 
 ```javascript
+var hprose = require('hprose');
 var client = new hprose.HttpClient();
 var proxy = client.useService('http://www.hprose.com/example/', ['hello']);
 proxy.hello("World", function(result) { console.log(result); });
@@ -422,7 +425,6 @@ client.invoke(name[, arg1, arg2, ... argn[, onsuccess[, onerror[, settings]]]]);
 ```javascript
 var hprose = require('hprose');
 var BytesIO = hprose.BytesIO;
-
 var client = hprose.Client.create('http://www.hprose.com/example/', ['hello']);
 function onsuccess(result) {
     console.log(result.constructor, BytesIO.toString(result));
@@ -451,7 +453,6 @@ client.hello("World", onsuccess, { mode: hprose.RawWithEndTag, sync: true });
 ```javascript
 var hprose = require('hprose');
 var BytesIO = hprose.BytesIO;
-
 var client = hprose.Client.create('http://www.hprose.com/example/', ['hello']);
 function onsuccess(result) {
     console.log(result.constructor, BytesIO.toString(result));
@@ -470,8 +471,6 @@ client.hello("World", onsuccess, hprose.RawWithEndTag, { sync: true });
 
 ```javascript
 var hprose = require('hprose');
-var BytesIO = hprose.BytesIO;
-
 var client = hprose.Client.create('http://www.hprose.com/example/',
                                  ['swapKeyAndValue']);
 var weeks = {
@@ -571,8 +570,6 @@ client.swapKeyAndValue(weeks, onsuccess, { byref: true });
 
 ```javascript
 var hprose = require('hprose');
-var BytesIO = hprose.BytesIO;
-
 var client = hprose.Client.create('http://www.hprose.com/example/',
                                  ['swapKeyAndValue']);
 var weeks = {
@@ -600,12 +597,10 @@ client.swapKeyAndValue(weeks);
 
 ### invoke 方法的链式调用
 
-因为 invoke 方法的返回值是一个 `promise` 对象，因此它可以进行链式调用，例如这个例子：
+因为 invoke 方法的返回值是一个 `promise` 对象，因此它可以进行链式调用，例如：
 
 ```javascript
 var hprose = require('hprose');
-var BytesIO = hprose.BytesIO;
-
 var client = hprose.Client.create('http://www.hprose.com/example/',
                                  ['sum']);
 client.sum(1, 2)
@@ -628,3 +623,48 @@ client.sum(1, 2)
 ```
 >
 
+### 比链式调用更简单的顺序调用
+
+前面我们讲过，当使用方法名调用时，远程调用的参数本身也可以是 `promise` 对象。
+
+因此，上面的链式调用还可以直接简化为：
+
+```javascript
+var hprose = require('hprose');
+
+var client = hprose.Client.create('http://www.hprose.com/example/',
+                                 ['sum']);
+client.sum(client.sum(client.sum(1, 2), 3), 4).then(function(result) {
+    console.log(result);
+});
+```
+
+这比上面的链式调用更加直观。尤其是当一个调用的参数依赖于其它几个调用的结果时候，例如：
+
+```javascript
+var hprose = require('hprose');
+var wrap = hprose.Future.wrap;
+var client = hprose.Client.create('http://www.hprose.com/example/',
+                                 ['sum']);
+var log = wrap(console.log, console);
+var r1 = client.sum(1, 3, 5, 7, 9);
+var r2 = client.sum(2, 4, 6, 8, 10);
+var r3 = client.sum(r1, r2);
+log(r3);
+```
+
+这个程序的运行结果为：
+
+>
+```
+55
+```
+>
+
+该程序虽然是异步执行，但是书写方式却是同步的，不需要写任何回调。
+
+而且这里还有一个好处，`r1` 和 `r2` 是两个相互独立的调用，因此它们是可以并行执行，而 `r3` 的调用依赖于 `r1` 和 `r2`，因此 `r3` 会等 `r1` 和 `r2` 都执行结束后才会执行。也就是说，它不但保证了有依赖关系的调用会根据依赖关系执行顺序，而且对于没有依赖的调用还能保证并行执行。
+
+这是回调方式和链式调用方式都很难做到的，即使可以做到，也会让代码变得晦涩难懂。
+
+这也是 hprose 2.0 改进最大的地方之一。
