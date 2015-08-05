@@ -178,10 +178,15 @@ HTTP 服务地址与普通的 URL 地址没有区别，支持 `http` 和 `https`
 * `tcp6s`
 
 `tcp` 表示 tcp 协议，地址可以是 ipv6 地址，也可以是 ipv4 地址。
+
 `tcp4` 表示地址为 ipv4 的 tcp 协议。
+
 `tcp6` 表示地址为 ipv6 的 tcp 协议。
+
 `tls` 和 `tcps` 意义相同，表示安全的 tcp 协议，地址可以是 ipv6 地址，也可以是 ipv4 地址。如有必要，可设置客户端安全证书。
+
 `tcp4s` 表示地址为 ipv4 的安全的 tcp 协议。
+
 `tcp6s` 表示地址为 ipv6 的安全的 tcp 协议。
 
 ### UNIX Socket 服务地址格式
