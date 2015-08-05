@@ -413,7 +413,7 @@ client.invoke(name[, arg1, arg2, ... argn[, onsuccess[, onerror[, settings]]]]);
 这样说明也许有些晦涩，让我们来看一个例子就清楚了：
 
 ```javascript
-var hprose = require('../lib/hprose.js');
+var hprose = require('hprose');
 var BytesIO = hprose.BytesIO;
 
 var client = new hprose.HttpClient('http://www.hprose.com/example/', ['hello']);
