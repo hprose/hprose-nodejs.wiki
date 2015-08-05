@@ -149,11 +149,15 @@ hprose.WebSocketClient.create(uri[, functions[, settings]]);
 
 ## uri 地址格式
 
-### http 服务地址格式
+### HTTP 服务地址格式
 
-http 服务地址与普通的 URL 地址没有区别，支持 `http` 和 `https` 两种协议，这里不做介绍。
+HTTP 服务地址与普通的 URL 地址没有区别，支持 `http` 和 `https` 两种协议，这里不做介绍。
 
-### tcp 服务地址格式
+### WebSocket 服务地址格式
+
+除了协议从 `http` 改为 `ws`（或 `wss`） 以外，其它部分与 `http` 地址表示方式完全相同，这里不再详述。
+
+### TCP 服务地址格式
 
 ```
 <protocol>://<ip>:<port>
@@ -161,7 +165,7 @@ http 服务地址与普通的 URL 地址没有区别，支持 `http` 和 `https`
 
 `<ip>` 是服务器的 IP 地址，也可以是域名。
 
-`<port>` 是服务器的端口号，hprose 的 tcp 服务没有默认端口号，因此不可省略。
+`<port>` 是服务器的端口号，hprose 的 TCP 服务没有默认端口号，因此不可省略。
 
 `<protocol>` 表示协议，它可以为以下取值：
 
@@ -180,7 +184,7 @@ http 服务地址与普通的 URL 地址没有区别，支持 `http` 和 `https`
 `tcp4s` 表示地址为 ipv4 的安全的 tcp 协议。
 `tcp6s` 表示地址为 ipv6 的安全的 tcp 协议。
 
-### unix socket 服务地址格式
+### UNIX Socket 服务地址格式
 
 ```
 unix:<path>
@@ -189,7 +193,3 @@ unix:<path>
 `path` 表示 socket 文件的路径。
 
 例如 `unix:/tmp/my.sock`，这里注意，协议和路径之间没有 `//` 分隔。
-
-### WebSocket 服务地址格式
-
-除了协议从 `http` 改为 `ws`（或 `wss`） 以外，其它部分与 `http` 地址表示方式完全相同，这里不再详述。
