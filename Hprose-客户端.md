@@ -601,8 +601,7 @@ client.swapKeyAndValue(weeks);
 
 ```javascript
 var hprose = require('hprose');
-var client = hprose.Client.create('http://www.hprose.com/example/',
-                                 ['sum']);
+var client = hprose.Client.create('http://www.hprose.com/example/', ['sum']);
 client.sum(1, 2)
       .then(function(result) {
           return client.sum(result, 3);
@@ -631,9 +630,7 @@ client.sum(1, 2)
 
 ```javascript
 var hprose = require('hprose');
-
-var client = hprose.Client.create('http://www.hprose.com/example/',
-                                 ['sum']);
+var client = hprose.Client.create('http://www.hprose.com/example/', ['sum']);
 client.sum(client.sum(client.sum(1, 2), 3), 4).then(function(result) {
     console.log(result);
 });
@@ -644,8 +641,7 @@ client.sum(client.sum(client.sum(1, 2), 3), 4).then(function(result) {
 ```javascript
 var hprose = require('hprose'),
     wrap = hprose.Future.wrap,
-    client = hprose.Client.create('http://www.hprose.com/example/',
-                                 ['sum']),
+    client = hprose.Client.create('http://www.hprose.com/example/', ['sum']),
     log = wrap(console.log, console),
     r1 = client.sum(1, 3, 5, 7, 9),
     r2 = client.sum(2, 4, 6, 8, 10),
