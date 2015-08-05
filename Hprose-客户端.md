@@ -365,7 +365,14 @@ proxy.hello("World", function(result) { console.log(result); });
 client.invoke(name[, arg1, arg2, ... argn[, onsuccess[, onerror[, settings]]]]);
 ```
 
-该方法是客户端的最核心方法，它的功能就是进行远程调用，并返回一个表示结果的 `promise` 对象。这个方法的参数看上去有些复杂，不过看了下面的解释，你应该可以很快掌握它。
+该方法是客户端的最核心方法，它的功能就是进行远程调用，并返回一个表示结果的 `promise` 对象。
+
+该方法与直接使用远程方法名调用功能类似。但有以下 2 点区别：
+
+1. 直接使用远程方法名调用时，参数 `arg1`...`argn` 中的参数可以是 `promise` 对象。但直接使用 `invoke` 方法时不可以。
+2. 当同时使用远程方法名和 `invoke` 方法进行远程调用时，不管哪个写在前面，都是 `invoke` 方法先执行，原因是使用远程方法名调用时，会先对对参数中的 `promise` 对象进行取值操作，而 `invoke` 方法调用不会有这个过程。
+
+这个方法的参数看上去有些复杂，不过看了下面的解释，你应该可以很快掌握它。
 
 `name` 是要调用的远程函数/方法名。
 
@@ -546,5 +553,47 @@ client.swapKeyAndValue(weeks, onsuccess, { byref: true });
 
 ### onsuccess
 
-该设置表示调用成功时的回调函数，跟 `invoke` 方法的 `onsuccess` 参数是一个意思。它通常不会在 `settings` 参数，因为在没有 `onsuccess` 参数的情况下，无法传递 `settings` 参数。但是如果在 `settings` 参数中也设置了该属性，那么它将会覆盖 `invoke` 方法的 `onsuccess` 参数的设置。
+该设置表示调用成功时的回调函数，跟 `invoke` 方法的 `onsuccess` 参数是一个意思。它通常不会在 `settings` 参数中设置，因为在没有 `onsuccess` 参数的情况下，无法传递 `settings` 参数。但是如果在 `settings` 参数中也设置了该属性，那么它将会覆盖 `invoke` 方法的 `onsuccess` 参数的设置。
 
+### onerror
+
+该设置表示调用失败时的回调函数，跟 `invoke` 方法的 `onerror` 参数是一个意思。它通常也不会在 `settings` 参数中设置。但是如果在 `settings` 参数中也设置了该属性，那么它将会覆盖 `invoke` 方法的 `onerror` 参数的设置。
+
+### useHarmonyMap
+
+该设置跟前面介绍的 `useHarmonyMap` 属性功能相同，但只针对当前调用有效。
+
+### userdata
+
+该属性是一个对象，它用于存放一些用户自定义的数据。这些数据可以通过 `context` 对象在整个调用过程中进行传递。当你需要实现一些特殊功能的 Filter 或 Handler 时，可能会用到它。
+
+上面这些设置除了可以作为 `settings` 参数的属性传入以外，还可以在远程方法上直接进行属性设置，这些设置会成为 `settings` 参数的默认值。例如上面那个引用参数传递的例子还可以写成这样：
+
+```javascript
+var hprose = require('hprose');
+var BytesIO = hprose.BytesIO;
+
+var client = hprose.Client.create('http://www.hprose.com/example/',
+                                 ['swapKeyAndValue']);
+var weeks = {
+    'Monday': 'Mon',
+    'Tuesday': 'Tue',
+    'Wednesday': 'Wed',
+    'Thursday': 'Thu',
+    'Friday': 'Fri',
+    'Saturday': 'Sat',
+    'Sunday': 'Sun',
+};
+
+client.swapKeyAndValue.onsuccess = function(result, args) {
+    console.log(weeks.constructor, weeks);
+    console.log(result.constructor, result);
+    console.log(args.constructor, args);
+};
+
+client.swapKeyAndValue.byref = true;
+
+client.swapKeyAndValue(weeks);
+```
+
+运行结果是一样的。这里就不在重复了。
