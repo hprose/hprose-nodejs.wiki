@@ -299,3 +299,28 @@ unix:<path>
 
 在 Node.js 中，也可以使用 `client.on('error', function(name, error) { ... });` 的方式来设置错误回调。效果跟使用 `onerror` 属性相同。 
 
+# 客户端方法
+
+## setOption 方法
+
+```
+client.setOption(option, value);
+```
+
+该方法同设置 options 属性类似，区别在于使用该方法是设置单个选项值。
+
+## addFilter 方法
+
+```
+client.addFilter(filter);
+```
+
+该方法同设置 `filter` 属性类似。该方法用于添加一个 `filter` 对象到 Filter 链的末尾。
+
+## removeFilter 方法
+
+```
+client.removeFilter(filter);
+```
+
+该方法同设置 `filter` 属性类似。该方法用于从 Filter 链中删除指定的 `filter` 对象。
