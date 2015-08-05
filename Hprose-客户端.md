@@ -642,14 +642,14 @@ client.sum(client.sum(client.sum(1, 2), 3), 4).then(function(result) {
 这比上面的链式调用更加直观。尤其是当一个调用的参数依赖于其它几个调用的结果时候，例如：
 
 ```javascript
-var hprose = require('hprose');
-var wrap = hprose.Future.wrap;
-var client = hprose.Client.create('http://www.hprose.com/example/',
-                                 ['sum']);
-var log = wrap(console.log, console);
-var r1 = client.sum(1, 3, 5, 7, 9);
-var r2 = client.sum(2, 4, 6, 8, 10);
-var r3 = client.sum(r1, r2);
+var hprose = require('hprose'),
+    wrap = hprose.Future.wrap,
+    client = hprose.Client.create('http://www.hprose.com/example/',
+                                 ['sum']),
+    log = wrap(console.log, console),
+    r1 = client.sum(1, 3, 5, 7, 9),
+    r2 = client.sum(2, 4, 6, 8, 10),
+    r3 = client.sum(r1, r2);
 log(r3);
 ```
 
