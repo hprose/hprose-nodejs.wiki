@@ -338,7 +338,7 @@ client.useService(uri, functions);
 
 当未设置任何参数调用时，如果 node 启动时没有使用 `--harmony-proxies` 参数，该客户端返回一个 `promise` 对象，该 `promise` 对象的成功值为远程服务代理对象。如果使用了 `--harmony-proxies` 参数，则返回一个远程服务代理对象。
 
-当仅设置了 `uri` 参数时，跟上面的功能相同，但是会替换当前的 `url` 设置。注意，这里的 `uri` 地址只能是单个的服务地址，而不能是服务地址数组列表。
+当仅设置了 `uri` 参数时，跟上面的功能相同，但是会替换当前的 `uri` 设置。注意，这里的 `uri` 地址只能是单个的服务地址，而不能是服务地址数组列表。
 
 `functions` 参数是一个服务方法列表，与创建客户端时的 `functions` 参数相同，但不能是单个的字符串方法名。当设置了该列表参数后，不论 node 启动时有没有使用 `--harmony-proxies` 参数，都会直接返回一个远程服务代理对象。
 
@@ -349,7 +349,7 @@ var client = new hprose.HttpClient('http://www.hprose.com/example/', ['hello']);
 client.hello("World", function(result) { console.log(result); });
 ```
 
-上面的代码跟下面的代码的效果完全相同。
+跟下面的代码的效果完全相同。
 
 ```javascript
 var client = new hprose.HttpClient();
@@ -357,4 +357,4 @@ var proxy = client.useService('http://www.hprose.com/example/', ['hello']);
 proxy.hello("World", function(result) { console.log(result); });
 ```
 
-注意，这里的 proxy 对象跟 client 实际上是同一个对象。如果希望有所区别，可以在 `useService` 方法的最后加上一个 `true` 的参数。该参数表示创建一个不同于 client 的新的 proxy 对象。
+注意，这里的 `proxy` 对象跟 `client` 实际上是同一个对象。如果希望有所区别，可以在 `useService` 方法的最后加上一个 `true` 的参数。该参数表示创建一个不同于 `client` 的新的 `proxy` 对象。
