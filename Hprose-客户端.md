@@ -380,10 +380,10 @@ client.invoke(name[, arg1, arg2, ... argn[, onsuccess[, onerror[, settings]]]]);
 * `mode`
 * `byref`
 * `simple`
+* `failswitch`
 * `timeout`
 * `idempotent`
 * `retry`
-* `failswitch`
 * `oneway`
 * `sync`
 * `onsuccess`
@@ -520,6 +520,10 @@ client.swapKeyAndValue(weeks, onsuccess, { byref: true });
 
 该设置表示本次调用中所传输的参数是否为简单数据。前面在属性介绍中已经进行了说明，这里就不在重复。
 
+### failswitch
+
+该设置表示当前调用在因网络原因失败时是否自动切换服务地址。
+
 ### timeout
 
 该设置表示本次调用的超时时间，如果调用超过该时间后仍然没有返回，则会以超时错误返回。
@@ -531,4 +535,16 @@ client.swapKeyAndValue(weeks, onsuccess, { byref: true });
 ### retry
 
 该设置表示幂等性调用在因网络原因调用失败后的重试次数。只有 `idempotent` 设置为 `true` 时，该设置才有作用。
+
+### oneway
+
+该设置表示当前调用是否不等待返回值。当该设置为 `true` 时，请求发送之后，并不等待服务器返回结果，回调函数将立即被调用，结果被设置为 `undefined`。
+
+### sync
+
+该设置表示当前调用是否为“同步”调用。这里的“同步”调用是伪同步。它仅表示在该调用之后，同一个客户端所发起的其它远程调用一定是在本次调用执行完之后才会被调用。它可以保证几个连续的调用将按书写顺序执行。但每个调用本身还是异步的。
+
+### onsuccess
+
+该设置表示调用成功时的回调函数，跟 `invoke` 方法的 `onsuccess` 参数是一个意思。它通常不会在 `settings` 参数，因为在没有 `onsuccess` 参数的情况下，无法传递 `settings` 参数。但是如果在 `settings` 参数中也设置了该属性，那么它将会覆盖 `invoke` 方法的 `onsuccess` 参数的设置。
 
