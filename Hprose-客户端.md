@@ -465,7 +465,8 @@ client.hello("World", onsuccess, hprose.RawWithEndTag, { sync: true });
 var hprose = require('hprose');
 var BytesIO = hprose.BytesIO;
 
-var client = hprose.Client.create('http://www.hprose.com/example/', ['swapKeyAndValue']);
+var client = hprose.Client.create('http://www.hprose.com/example/',
+                                 ['swapKeyAndValue']);
 var weeks = {
     'Monday': 'Mon',
     'Tuesday': 'Tue',
