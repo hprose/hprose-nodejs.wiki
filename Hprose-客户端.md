@@ -358,3 +358,83 @@ proxy.hello("World", function(result) { console.log(result); });
 ```
 
 注意，这里的 `proxy` 对象跟 `client` 实际上是同一个对象。如果希望有所区别，可以在 `useService` 方法的最后加上一个 `true` 的参数。该参数表示创建一个不同于 `client` 的新的 `proxy` 对象。
+
+## invoke 方法
+
+```javascript
+client.invoke(name[, arg1, arg2, ... argn[, onsuccess[, onerror[, settings]]]]);
+```
+
+该方法是客户端的最核心方法，它的功能就是进行远程调用。这个方法的参数看上去有些复杂，不过看了下面的解释，你应该可以很快掌握它。
+
+`name` 是要调用的远程函数/方法名。
+
+`arg1`...`argn` 是这个远程函数/方法的参数。如果这个方法没有参数，那就不需要写任何参数。有几个就写几个。参数不能是 `function` 类型，这一点不难理解，因为一个函数是不能作为参数传给远程服务器执行的。
+
+`onsuccess` 是远程函数/方法调用成功时的回调函数。它是 `function` 类型。正是因为前面的参数不可能是 `function` 类型，因此这里只要遇到第一个是 `function` 类型的参数，那么就可以认为它是回调函数。
+
+`onerror` 是远程函数/方法调用失败时的回调函数。它也是 `function` 类型。它跟在 `onsuccess` 之后，因此，如果你想传入一个处理失败情况的回调函数，那么 `onsuccess` 这个回调函数是不能省略的。
+
+`settings` 是对该远程函数/方法的单独设置，这里面包括前面介绍属性时提到的那些可以单独设置的属性，还有几个是属性中不具有而特别针对调用时的设置。因为该参数是一个对象，因此，它之前的 `onsuccess` 参数也不能省略（但是 `onerror` 可以省略），否则它无法被识别为是远程方法的参数还是远程方法的设置，`settings` 参数可以包括以下设置：
+
+* `mode`
+* `byref`
+* `simple`
+* `timeout`
+* `retry`
+* `idempotent`
+* `failswitch`
+* `oneway`
+* `sync`
+* `onsuccess`
+* `onerror`
+* `useHarmonyMap`
+* `userdata`
+
+下面来分别介绍一下这些设置的意义：
+
+### mode
+
+该设置表示结果返回的类型，它有4个取值，分别是：
+
+* `hprose.Normal` （或 `hprose.ResultMode.Normal`）
+* `hprose.Serialized` （或 `hprose.ResultMode.Serialized`）
+* `hprose.Raw` （或 `hprose.ResultMode.Raw`）
+* `hprose.RawWithEndTag` （或 `hprose.ResultMode.RawWithEndTag`）
+
+`hprose.Normal` 是默认值，表示返回正常的已被反序列化的结果。
+
+`hprose.Serialized` 表示返回的结果保持序列化的格式。
+
+`hprose.Raw` 表示返回原始数据。
+
+`hprose.RawWithEndTag` 表示返回带有结束标记的原始数据。
+
+这样说明也许有些晦涩，让我们来看一个例子就清楚了：
+
+```javascript
+var hprose = require('../lib/hprose.js');
+var BytesIO = hprose.BytesIO;
+
+var client = new hprose.HttpClient('http://www.hprose.com/example/', ['hello']);
+function onsuccess(result) {
+    console.log(result.constructor, BytesIO.toString(result));
+}
+client.hello("World", onsuccess, { mode: hprose.Normal, sync: true });
+client.hello("World", onsuccess, { mode: hprose.Serialized, sync: true });
+client.hello("World", onsuccess, { mode: hprose.Raw, sync: true });
+client.hello("World", onsuccess, { mode: hprose.RawWithEndTag, sync: true });
+```
+
+为了保证执行顺序，这里还加了一个 `sync` 设置，对于该设置在后面再做详细解释。
+
+该程序执行结果如下：
+
+>
+```
+[Function: String] 'Hello World'
+[Function: Uint8Array] 's11"Hello World"'
+[Function: Uint8Array] 'Rs11"Hello World"'
+[Function: Uint8Array] 'Rs11"Hello World"z'
+```
+>
