@@ -650,14 +650,14 @@ var hprose = require('hprose'),
     r1 = client.sum(1, 3, 5, 7, 9),
     r2 = client.sum(2, 4, 6, 8, 10),
     r3 = client.sum(r1, r2);
-log(r3);
+log(r1, r2, r3);
 ```
 
 这个程序的运行结果为：
 
 >
 ```
-55
+25 30 55
 ```
 >
 
