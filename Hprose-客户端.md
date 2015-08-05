@@ -597,3 +597,34 @@ client.swapKeyAndValue(weeks);
 ```
 
 运行结果是一样的。这里就不在重复了。
+
+### invoke 方法的链式调用
+
+因为 invoke 方法的返回值是一个 `promise` 对象，因此它可以进行链式调用，例如这个例子：
+
+```javascript
+var hprose = require('hprose');
+var BytesIO = hprose.BytesIO;
+
+var client = hprose.Client.create('http://www.hprose.com/example/',
+                                 ['sum']);
+client.sum(1, 2)
+      .then(function(result) {
+          return client.sum(result, 3);
+      })
+      .then(function(result) {
+          return client.sum(result, 4);
+      })
+      .then(function(result) {
+          console.log(result);
+      });
+```
+
+该程序的结果为：
+
+>
+```
+10
+```
+>
+
