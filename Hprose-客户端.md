@@ -381,8 +381,8 @@ client.invoke(name[, arg1, arg2, ... argn[, onsuccess[, onerror[, settings]]]]);
 * `byref`
 * `simple`
 * `timeout`
-* `retry`
 * `idempotent`
+* `retry`
 * `failswitch`
 * `oneway`
 * `sync`
@@ -513,4 +513,22 @@ client.swapKeyAndValue(weeks, onsuccess, { byref: true });
 >
 
 我们可以看到在回调方法中的 `args` 参数被改变了，但是原来的参数对象 `weeks` 并没有被改变。也就是说，这里的引用参数传递只体现在回调函数返回的参数上，对原始的参数并不会修改。
+
+同样，由于历史原因，为了兼容旧版本的 hprose 的写法，该设置也可以不写在 `settings` 对象中，而直接将 `true` 跟在 `onsuccess` 之后也是可以的。
+
+### simple
+
+该设置表示本次调用中所传输的参数是否为简单数据。前面在属性介绍中已经进行了说明，这里就不在重复。
+
+### timeout
+
+该设置表示本次调用的超时时间，如果调用超过该时间后仍然没有返回，则会以超时错误返回。
+
+### idempotent
+
+该设置表示本次调用是否为幂等性调用，幂等性调用在因网络原因调用失败时，会自动重试。
+
+### retry
+
+该设置表示幂等性调用在因网络原因调用失败后的重试次数。只有 `idempotent` 设置为 `true` 时，该设置才有作用。
 
