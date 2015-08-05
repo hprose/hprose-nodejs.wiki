@@ -416,7 +416,7 @@ client.invoke(name[, arg1, arg2, ... argn[, onsuccess[, onerror[, settings]]]]);
 var hprose = require('hprose');
 var BytesIO = hprose.BytesIO;
 
-var client = new hprose.HttpClient('http://www.hprose.com/example/', ['hello']);
+var client = hprose.Client.create('http://www.hprose.com/example/', ['hello']);
 function onsuccess(result) {
     console.log(result.constructor, BytesIO.toString(result));
 }
@@ -438,3 +438,21 @@ client.hello("World", onsuccess, { mode: hprose.RawWithEndTag, sync: true });
 [Function: Uint8Array] 'Rs11"Hello World"z'
 ```
 >
+
+由于历史原因，为了兼容旧版本的 hprose 的写法，该设置也可以不写在 `settings` 对象中，例如上面程序还可以这样写：
+
+```javascript
+var hprose = require('hprose');
+var BytesIO = hprose.BytesIO;
+
+var client = hprose.Client.create('http://www.hprose.com/example/', ['hello']);
+function onsuccess(result) {
+    console.log(result.constructor, BytesIO.toString(result));
+}
+client.hello("World", onsuccess, hprose.Normal, { sync: true });
+client.hello("World", onsuccess, hprose.Serialized, { sync: true });
+client.hello("World", onsuccess, hprose.Raw, { sync: true });
+client.hello("World", onsuccess, hprose.RawWithEndTag, { sync: true });
+```
+
+但在新版本中，不再推荐这种写法。
