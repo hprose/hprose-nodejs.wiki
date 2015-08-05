@@ -365,7 +365,7 @@ proxy.hello("World", function(result) { console.log(result); });
 client.invoke(name[, arg1, arg2, ... argn[, onsuccess[, onerror[, settings]]]]);
 ```
 
-该方法是客户端的最核心方法，它的功能就是进行远程调用。这个方法的参数看上去有些复杂，不过看了下面的解释，你应该可以很快掌握它。
+该方法是客户端的最核心方法，它的功能就是进行远程调用，并返回一个表示结果的 `promise` 对象。这个方法的参数看上去有些复杂，不过看了下面的解释，你应该可以很快掌握它。
 
 `name` 是要调用的远程函数/方法名。
 
@@ -456,3 +456,60 @@ client.hello("World", onsuccess, hprose.RawWithEndTag, { sync: true });
 ```
 
 但在新版本中，不再推荐这种写法。
+
+### byref
+
+该设置表示调用是否为引用参数传递方式。例如：
+
+```javascript
+var hprose = require('hprose');
+var BytesIO = hprose.BytesIO;
+
+var client = hprose.Client.create('http://www.hprose.com/example/', ['swapKeyAndValue']);
+var weeks = {
+    'Monday': 'Mon',
+    'Tuesday': 'Tue',
+    'Wednesday': 'Wed',
+    'Thursday': 'Thu',
+    'Friday': 'Fri',
+    'Saturday': 'Sat',
+    'Sunday': 'Sun',
+};
+function onsuccess(result, args) {
+    console.log(weeks.constructor, weeks);
+    console.log(result.constructor, result);
+    console.log(args.constructor, args);
+}
+client.swapKeyAndValue(weeks, onsuccess, { byref: true });
+```
+
+该程序执行结果为：
+
+>
+```
+[Function: Object] { Monday: 'Mon',
+  Tuesday: 'Tue',
+  Wednesday: 'Wed',
+  Thursday: 'Thu',
+  Friday: 'Fri',
+  Saturday: 'Sat',
+  Sunday: 'Sun' }
+[Function: Object] { Mon: 'Monday',
+  Tue: 'Tuesday',
+  Wed: 'Wednesday',
+  Thu: 'Thursday',
+  Fri: 'Friday',
+  Sat: 'Saturday',
+  Sun: 'Sunday' }
+[Function: Array] [ { Mon: 'Monday',
+    Tue: 'Tuesday',
+    Wed: 'Wednesday',
+    Thu: 'Thursday',
+    Fri: 'Friday',
+    Sat: 'Saturday',
+    Sun: 'Sunday' } ]
+```
+>
+
+我们可以看到在回调方法中的 `args` 参数被改变了，但是原来的参数对象 `weeks` 并没有被改变。也就是说，这里的引用参数传递只体现在回调函数返回的参数上，对原始的参数并不会修改。
+
