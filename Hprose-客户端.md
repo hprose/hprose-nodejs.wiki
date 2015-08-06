@@ -362,6 +362,10 @@ proxy.hello("World", function(result) { console.log(result); });
 
 注意，这里的 `proxy` 对象跟 `client` 实际上是同一个对象。如果希望有所区别，可以在 `useService` 方法的最后加上一个 `true` 的参数。该参数表示创建一个不同于 `client` 的新的 `proxy` 对象。
 
+## ready 方法
+
+前面在介绍创建客户端的时候已经介绍过了。它的作用是，当远程方法被动态绑定到客户端上后，触发 ready 中的回调函数，执行对远程方法的调用。
+
 ## invoke 方法
 
 ```javascript
