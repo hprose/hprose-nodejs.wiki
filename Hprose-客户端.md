@@ -691,7 +691,7 @@ client.hello("World", onsuccess, { mode: hprose.Normal });
 client.hello("World", onsuccess, { mode: hprose.Serialized });
 client.hello("World", onsuccess, { mode: hprose.Raw });
 client.hello("World", onsuccess, { mode: hprose.RawWithEndTag });
-client.endBatch();
+client.endBatch({ idempotent: true });
 ```
 
 运行结果为：
