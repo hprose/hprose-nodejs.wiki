@@ -726,3 +726,23 @@ log(r1, r2, r3);
 
 `r3` 和 `r1`、`r2` 之间有先后依赖关系，因此，这三个调用是不能同时放在批处理调用中的。
 但是 `r1` 和 `r2` 之间并没有依赖关系，所以，它们两个可以放在批处理调用中。
+
+另外需要注意的一点是，在批处理调用的设置中，以下选项仅在每个单独的调用中设置有效：
+
+* mode
+* byref
+* simple
+* onsuccess
+* onerror
+* useHarmonyMap
+
+以下选项仅在 `endBatch` 方法中设置有效：
+
+* failswitch
+* timeout
+* idempotent
+* retry
+* oneway
+* sync
+
+另外，还有一个 `userdata` 选项比较特殊，它在两个里面都可以设置，但两处设置所在的上下文是不同的。
