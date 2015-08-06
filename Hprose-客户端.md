@@ -670,3 +670,59 @@ log(r1, r2, r3);
 这也是 hprose 2.0 最大的改进之一。
 
 ## beginBatch 和 endBatch 方法
+
+```javascript
+client.beginBatch();
+...
+client.endBatch([settings]);
+```
+
+通过这两个方法，可以实现批处理调用。例如：
+
+```javascript
+var hprose = require('hprose');
+var BytesIO = hprose.BytesIO;
+var client = hprose.Client.create('http://www.hprose.com/example/', ['hello']);
+function onsuccess(result) {
+    console.log(result.constructor, BytesIO.toString(result));
+}
+client.beginBatch();
+client.hello("World", onsuccess, { mode: hprose.Normal });
+client.hello("World", onsuccess, { mode: hprose.Serialized });
+client.hello("World", onsuccess, { mode: hprose.Raw });
+client.hello("World", onsuccess, { mode: hprose.RawWithEndTag });
+client.endBatch();
+```
+
+运行结果为：
+
+>
+```
+[Function: String] 'Hello World'
+[Function: Uint8Array] 's11"Hello World"'
+[Function: Uint8Array] 'Rs11"Hello World"'
+[Function: Uint8Array] 'Rs11"Hello World"z'
+```
+>
+
+需要注意的是，这里虽然结果的显示顺序跟调用的顺序完全相同，但是这并不代表在服务器端这些方法是顺序执行的。
+
+批处理调用的功能是可以在一个请求中同时发送多个调用，这多个调用在服务器端并发执行，最后汇总结果一次性返回。
+
+因此，批处理调用的方法之间不能有前后依赖的顺序。
+
+因此前面这个例子：
+
+```javascript
+var hprose = require('hprose'),
+    wrap = hprose.Future.wrap,
+    client = hprose.Client.create('http://www.hprose.com/example/', ['sum']),
+    log = wrap(console.log, console),
+    r1 = client.sum(1, 3, 5, 7, 9),
+    r2 = client.sum(2, 4, 6, 8, 10),
+    r3 = client.sum(r1, r2);
+log(r1, r2, r3);
+```
+
+`r3` 和 `r1`、`r2` 之间有先后依赖关系，因此，这三个调用是不能同时放在批处理调用中的。
+但是 `r1` 和 `r2` 之间并没有依赖关系，所以，它们两个可以放在批处理调用中。
