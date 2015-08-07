@@ -33,3 +33,28 @@ client.setOption(option, value);
 * secureProtocol
 
 关于以上设置的具体含义和用法，请参考 Node.js 手册的 http 和 https 模块。
+
+# Hprose 的 WebSocket 客户端
+
+## `setOption` 方法
+
+```
+client.setOption(option, value);
+```
+
+在 hprose 的 WebSocket 客户端下，该方法可以设置以下选项：
+
+* protocol
+* agent
+* headers
+* protocolVersion
+* origin
+* pfx
+* key
+* passphrase
+* cert
+* ca
+* ciphers
+* rejectUnauthorized
+
+这些选项值的含义与 [ws.WebSocket](https://github.com/websockets/ws/blob/master/doc/ws.md#new-wswebsocketaddress-protocols-options) 模块中的选项值含义相同。
