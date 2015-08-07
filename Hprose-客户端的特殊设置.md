@@ -32,7 +32,7 @@ client.setOption(option, value);
 * rejectUnauthorized
 * secureProtocol
 
-关于以上设置的具体含义和用法，请参考 Node.js 手册的 http 和 https 模块。
+关于以上设置的具体含义和用法，请参考 Node.js 手册的 [http](https://nodejs.org/api/http.html#http_http_request_options_callback) 和 [https](https://nodejs.org/api/https.html#https_https_request_options_callback) 模块中的相关设置项。
 
 # Hprose 的 WebSocket 客户端
 
@@ -101,4 +101,4 @@ client.setOption(option, value);
 * secureProtocol
 * session
 
-关于以上设置的具体含义和用法，请参考 Node.js 手册的 tls 模块的 `tls.connect` 方法。
+关于以上设置的具体含义和用法，请参考 Node.js 手册的 tls 模块的 [`tls.connect`](https://nodejs.org/api/tls.html#tls_tls_connect_port_host_options_callback) 方法中的相关设置项。
