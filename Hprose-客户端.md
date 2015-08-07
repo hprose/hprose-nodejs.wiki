@@ -669,12 +669,12 @@ log(r1, r2, r3);
 
 这也是 hprose 2.0 最大的改进之一。
 
-## beginBatch 和 endBatch 方法
+### 批处理调用
 
 ```javascript
-client.beginBatch();
+client.batch.begin();
 ...
-client.endBatch([settings]);
+client.batch.end([settings]);
 ```
 
 通过这两个方法，可以实现批处理调用。例如：
@@ -686,12 +686,12 @@ var client = hprose.Client.create('http://www.hprose.com/example/', ['hello']);
 function onsuccess(result) {
     console.log(result.constructor, BytesIO.toString(result));
 }
-client.beginBatch();
+client.batch.begin();
 client.hello("World", onsuccess, { mode: hprose.Normal });
 client.hello("World", onsuccess, { mode: hprose.Serialized });
 client.hello("World", onsuccess, { mode: hprose.Raw });
 client.hello("World", onsuccess, { mode: hprose.RawWithEndTag });
-client.endBatch({ idempotent: true });
+client.batch.end({ idempotent: true });
 ```
 
 运行结果为：
@@ -747,6 +747,11 @@ log(r1, r2, r3);
 
 另外，还有一个 `userdata` 选项比较特殊，它在两个里面都可以设置，但两处设置所在的上下文是不同的。
 
+>
+---
+**注意：在 1.x 的一些版本中虽然也支持批处理功能，但是在功能有很多限制，旧版本中批处理的 API 是 `beginBatch` 和 `endBatch` 这两个方法，这两个方法都没有参数。在 2.0 中这两个方法已废止，请使用新的 `batch.begin` 和 `batch.end` 方法来代替。 **
+---
+>
 ## subscribe 方法
 
 ```javascript
