@@ -748,11 +748,9 @@ log(r1, r2, r3);
 另外，还有一个 `userdata` 选项比较特殊，它在两个里面都可以设置，但两处设置所在的上下文是不同的。
 
 
-***
-
-_**注意：在 1.x 的一些版本中虽然也支持批处理功能，但是在功能有很多限制，旧版本中批处理的 API 是 `beginBatch` 和 `endBatch` 这两个方法，这两个方法都没有参数。在 2.0 中这两个方法已废止，请使用新的 `batch.begin` 和 `batch.end` 方法来代替。**_
-
-***
+>***
+>:warning: 在 hprose 1.4 到 1.6 的 Node.js 版本中也实验性的加入了批处理调用支持，旧版本中批处理的 API 是 `beginBatch` 和 `endBatch` 这两个方法，这两个方法都没有参数，这个功能在这些旧版本中有很多限制，因此不推荐在旧版本中使用该功能。在 hprose 2.0 中，`beginBatch` 和 `endBatch` 这两个方法已废止。请使用新的 `batch.begin` 和 `batch.end` 方法来代替。
+>***
 
 
 ## subscribe 方法
