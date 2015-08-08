@@ -38,7 +38,7 @@ function hello(name) {
     return "Hello " + name + "!";
 }
 var server = new hprose.Server("http://0.0.0.0:8080");
-server.addFunction(hello);
+server.add(hello);
 server.start();
 ```
 
@@ -54,7 +54,7 @@ var options = {
     cert: fs.readFileSync('server-cert.pem')
 };
 var server = new hprose.Server("https://0.0.0.0:8080", options);
-server.addFunction(hello);
+server.add(hello);
 server.start();
 ```
 
@@ -66,7 +66,7 @@ function hello(name) {
     return "Hello " + name + "!";
 }
 var server = new hprose.Server("tcp://0.0.0.0:8080");
-server.addFunction(hello);
+server.add(hello);
 server.start();
 ```
 
@@ -84,7 +84,7 @@ var options = {
     ca: [ fs.readFileSync('client-cert.pem') ]
 };
 var server = new hprose.Server("tls://0.0.0.0:8080", options);
-server.addFunction(hello);
+server.add(hello);
 server.start();
 ```
 
@@ -96,7 +96,7 @@ function hello(name) {
     return "Hello " + name + "!";
 }
 var server = new hprose.Server("unix:/tmp/my.sock");
-server.addFunction(hello);
+server.add(hello);
 server.start();
 ```
 
@@ -108,7 +108,7 @@ function hello(name) {
     return "Hello " + name + "!";
 }
 var server = new hprose.Server("ws://0.0.0.0:8080");
-server.addFunction(hello);
+server.add(hello);
 server.start();
 ```
 
@@ -124,6 +124,6 @@ var options = {
     cert: fs.readFileSync('server-cert.pem')
 };
 var server = new hprose.Server("wss://0.0.0.0:8080", options);
-server.addFunction(hello);
+server.add(hello);
 server.start();
 ```
