@@ -304,6 +304,7 @@ server.addFunction(func[, alias[, options]]);
 * async
 * useHarmonyMap
 * passContext
+* scope
 
 ### mode
 
@@ -388,6 +389,10 @@ server.addFunction(hello, { passContext: true, async: true });
 server.start();
 ```
 
+### scope
+
+该选项表示服务函数/方法执行时，函数/方法中所引用的 `this` 对象。默认为 undefined。
+
 ## addAsyncFunction 方法
 
 ```javascript
@@ -433,7 +438,23 @@ server.start();
 
 ## addFunctions 方法
 
+```javascript
+server.addFunctions(funcs[, aliases[, options]]);
+```
+
+如果你想同时发布多个方法，可以使用该方法。
+
+`funcs` 是函数数组，数组元素必须为 function 类型的对象。
+
+`aliases` 是别名数组，数组元素必须是字符串，并且需要与 `funcs` 数组中的元素个数一一对应。
+
+当 `funcs` 中的函数全都是具名函数时，`aliases` 可以省略。
+
+`options` 的选项值跟 `addFunction` 方法相同。
+
 ## addAsyncFunctions 方法
+
+该方法与 `addFunctions` 功能相同，但是 `async` 选项被默认设置为 `true`。也就是说，它是 `addFunctions` 发布异步方法的简写形式。
 
 ## addMethod 方法
 
