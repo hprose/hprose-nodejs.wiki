@@ -37,6 +37,12 @@ server.on('beforeInvoke', function(name, args, byref, context) {
 
 都是可以的。
 
+但这两种方式也是有区别的。
+
+1. 属性只能被赋值一个事件处理函数，而 on 方法则可以添加多个事件处理函数。
+2. 对于 `onBeforeInvoke`，`onAfterInvoke` 和 `onSendError` 这三个事件属性的事件处理函数允许有返回值。而 on 方法的事件处理函数没有返回值。
+3. `onBeforeInvoke` 和 `onAfterInvoke` 可以返回一个 `promise` 对象，当该 `promise` 对象被拒绝时，将会返回拒绝原因作为返回给客户端的错误信息。`onBeforeInvoke`，`onAfterInvoke` 和 `onSendError` 都可以直接返回一个 `Error` 实例对象来作为返回给客户端的错误信息。而在 'beforeInvoke', 'afterInvoke' 和 'sendError' 事件中，则只能通过抛出异常的方式来返回错误信息，当然通过抛出异常来返回错误信息给客户端的这种方式，`onBeforeInvoke`，`onAfterInvoke` 和 `onSendError` 事件属性也支持。
+
 # Hprose 的 HTTP 服务器
 
 ## crossDomain 属性
