@@ -1,3 +1,42 @@
+# Hprose 服务器事件
+
+Hprose 服务器端提供了几个事件，它们分别是：
+
+* `onBeforeInvoke` (`beforeInvoke`)
+* `onAfterInvoke` (`afterInvoke`)
+* `onSendError` (`sendError`)
+
+这三个事件所有的 Hprose 服务器都支持。
+
+* `onSendHeader` (`sendHeader`)
+
+这个事件仅 HTTP 服务器支持。
+
+* `onAccept` (`accept`)
+* `onClose` (`close`)
+
+这两个事件 Socket 和 WebSocket 服务器支持。
+
+这些事件，括号外面的是以属性方式提供的，只需要将事件函数赋值给这些属性即可。括号里面的是以 on() 方法定义的。
+
+例如：
+
+```javascript
+server.onBeforeInvoke = function(name, args, byref, context) {
+    console.log(name, args, byref);
+}
+```
+
+与
+
+```javascript
+server.on('beforeInvoke', function(name, args, byref, context) {
+    console.log(name, args, byref);
+});
+```
+
+都是可以的。
+
 # Hprose 的 HTTP 服务器
 
 ## crossDomain 属性
@@ -27,4 +66,3 @@
 ## clientAccessPolicyXmlContent 属性
 
 跟 `clientAccessPolicyXmlFile` 属性类似，`clientAccessPolicyXmlFile` 设置的是文件地址，而 `clientAccessPolicyXmlContent` 是直接设置文件内容。这两个属性只需要设置其中之一就可以。不需要两个都设置。
-
