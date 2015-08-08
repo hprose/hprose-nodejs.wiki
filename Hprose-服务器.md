@@ -598,12 +598,7 @@ server.broadcast(topic, result[, callback]);
 server.push(topic, result);
 ```
 
-或者：
-
-```javascript
-context.clients.broadcast(topic, result[, callback]);
-context.clients.push(topic, result);
-```
+这两个方法功能相同，但是 `broadcast` 方法支持回调，该回调方法有两个参数，这个参数都是数组类型，第一个数组中是所有推送成功的客户端 `id`，第二个数组中是所有推送失败的客户端 `id`。
 
 一旦服务器启动，你可以在任何地方进行数据推送。比如在其它的服务方法中，在服务器事件中，甚至在服务器外的并行运行的函数中。例如：
 
@@ -621,7 +616,7 @@ server.start();
 **时间显示客户端**
 ```javascript
 var hprose = require('hprose');
-var client = hprose.Client.create("http://0.0.0.0:8080");
+var client = hprose.Client.create("http://127.0.0.1:8080");
 var count = 0;
 client.subscribe('time', function(date) {
     if (++count > 10) {
@@ -649,3 +644,64 @@ Sat Aug 08 2015 20:54:52 GMT+0800 (CST)
 Sat Aug 08 2015 20:54:53 GMT+0800 (CST)
 ```
 >
+
+有时候，你可能想在某个服务方法中推送数据给客户端，但是该服务方法可能在其它文件中定义。因此，你得不到 `server` 对象。那这时还能进行推送吗？
+
+答案是可以，没问题。我们前面说过，在服务方法中我们可以得到一个 `context` 参数，这个 `context` 参数中就包含有一个 `clients` 对象，这个对象上就包含了所有跟推送有关的方法，这些方法跟 `server` 对象上的推送方法是完全一样的，例如：
+
+```javascript
+context.clients.broadcast(topic, result[, callback]);
+context.clients.push(topic, result);
+```
+
+我们再来看一个例子：
+
+**服务器**
+```javascript
+var hprose = require('hprose');
+function hello(name, context) {
+    context.clients.push("news", "this is a pushed message: " + name);
+    context.clients.broadcast("news", {x: 1, y: 2, message: "this is a pushed object:"  + name});
+    return 'Hello ' + name + '! -- ' + context.socket.remoteAddress;
+}
+var server = hprose.Server.create("ws://0.0.0.0:8080");
+server.addFunction(hello, {passContext: true});
+server.publish('news');
+server.start();
+```
+
+**客户端**
+```javascript
+var hprose = require('hprose');
+var client = hprose.Client.create("ws://127.0.0.1:8080", ['hello']);
+client.subscribe('news', function(news) {
+     console.log(news);
+});
+client.hello('hprose').then(function(result) {
+     console.log(result);
+});
+```
+
+假设我们运行两个客户端，则第一个客户端显示：
+
+>
+```
+this is a pushed message: hprose
+Hello hprose! -- 127.0.0.1
+{ x: 1, y: 2, message: 'this is a pushed object:hprose' }
+this is a pushed message: hprose
+{ x: 1, y: 2, message: 'this is a pushed object:hprose' }
+```
+>
+
+第二个客户端显示：
+
+>
+```
+this is a pushed message: hprose
+Hello hprose! -- 127.0.0.1
+{ x: 1, y: 2, message: 'this is a pushed object:hprose' }
+```
+>
+
+这两个客户端显示结果之后并不会退出，如果有其它客户端再次运行时，这两个客户端还会继续显示推送信息。也就是说，对于已经执行了 `subscribe` 的客户端，在未执行对应的 `unsubscribe` 方法之前，该客户端会一直运行，接收推送数据，即使服务器已经关闭，客户端也不会退出。
