@@ -175,3 +175,9 @@ var app = express()
    .use(service.handle)
    .listen(8080);
 ```
+
+## 其它方式
+
+另外，`HttpServer`、`SocketServer`、`WebSocketServer` 都有单独的构造器函数，但是参数跟 `Server` 的构造器参数不太一样，相对来说，这些构造器函数的参数更接近底层，所以我们通常不需要直接使用这些构造器。
+
+`SocketService` 和 `WebSocketService` 也可以直接使用它们的构造器函数创建服务对象，然后跟其它库或框架结合使用。这里就不再一一举例。
