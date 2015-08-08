@@ -398,6 +398,20 @@ server.addAsyncFunction(func[, alias[, options]]);
 
 ## addMissingFunction 方法
 
+```javascript
+server.addMissingFunction(func[, options]);
+```
+
+该方法用于发布一个用于处理客户端调用缺失服务的函数。缺失服务是指服务器端并没有明确发布的远程函数/方法。例如：
+
+在服务器端没有发布 `hello` 函数时，在默认情况下，客户端调用该函数，服务器端会返回 `'Can't find this function hello().' 这样一个错误。
+
+但是如果服务器端通过本方法发布了一个用于处理客户端调用缺失服务的 `func` 函数，则服务器端会返回这个 `func` 函数的返回值。
+
+该方法还可以用于做代理服务器，例如：
+
+
+
 ## addAsyncMissingFunction 方法
 
 ## addFunctions 方法
