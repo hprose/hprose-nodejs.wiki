@@ -278,3 +278,90 @@ server.close(callback);
 
 该属性的作用是可以设置一个或多个 Filter 对象。关于 Filter 对象，我们将作为单独的章节进行介绍，这里暂且略过。
 
+# 发布服务
+
+hprose 为发布服务提供了多个方法，这些方法可以随意组合，通过这种组合，你所发布的服务将不会局限于某一个对象，或某一个类，而是可以将不同的函数和方法随意重新组合成一个服务。
+
+## addFunction 方法
+
+```javascript
+server.addFunction(func[, alias[, options]]);
+```
+
+该方法的功能上发布一个函数作为一个远程服务。
+
+`func` 是要发布的函数，如果它是具名函数，则第二个参数 `alias` 可以省略。如果它是匿名函数，则第二个参数 `alias` 不可省略。
+
+`alias` 是函数的别名，该别名是客户端调用时所使用的名字，别名中，你可以使用 `_` 分隔符。当客户端调用时，根据不同的语言，可以自动转换成 `.` 分隔的调用，或者 `->` 分隔的调用。在别名中不要使用 `.` 分隔符。
+
+对于具名函数，你也可以指定一个 `alias` 参数作为别名。
+
+`options` 是一个对象，它里面包含了一些对该服务函数的特殊设置，有以下设置项可以设置：
+
+* mode
+* simple
+* oneway
+* async
+* useHarmonyMap
+* passContext
+
+### mode
+
+该设置表示该服务函数返回的结果类型，它有4个取值，分别是：
+
+* `hprose.Normal` （或 `hprose.ResultMode.Normal`）
+* `hprose.Serialized` （或 `hprose.ResultMode.Serialized`）
+* `hprose.Raw` （或 `hprose.ResultMode.Raw`）
+* `hprose.RawWithEndTag` （或 `hprose.ResultMode.RawWithEndTag`）
+
+`hprose.Normal` 是默认值，表示返回正常的已被反序列化的结果。
+
+`hprose.Serialized` 表示返回的结果保持序列化的格式。
+
+`hprose.Raw` 表示返回原始数据。
+
+`hprose.RawWithEndTag` 表示返回带有结束标记的原始数据。
+
+这四种结果的形式在客户端的相关介绍中已有说明，这里不再重复。
+
+不过要注意的是，这里的设置跟客户端的设置并没有直接关系，这里设置的是服务函数本身返回的数据格式，即使服务函数返回的是 `hprose.RawWithEndTag` 格式的数据，客户端仍然可以以其它三种格式来接收数据。
+
+该设置通常用于做高性能的缓存或代理服务器。我们在后面介绍 `addMissingFunction` 方法时再举例说明。
+
+### simple
+
+该设置表示本服务函数所返回的结果是否为简单数据。默认值与全局设置一致。前面在属性介绍中已经进行了说明，这里就不在重复。
+
+### oneway
+
+该设置表示本服务函数是否不需要等待返回值。当该设置为 `true` 时，调用会异步开始，并且不等待结果，立即返回 null 给客户端。默认值为 `false`。
+
+## addAsyncFunction 方法
+
+## addMissingFunction 方法
+
+## addAsyncMissingFunction 方法
+
+## addFunctions 方法
+
+## addAsyncFunctions 方法
+
+## addMethod 方法
+
+## addAsyncMethod 方法
+
+## addMissingMethod 方法
+
+## addAsyncMissingMethod 方法
+
+## addMethods 方法
+
+## addAsyncMethods 方法
+
+## addInstanceMethods 方法
+
+## addAsyncInstanceMethods 方法
+
+## add 方法
+
+## addAsync 方法
