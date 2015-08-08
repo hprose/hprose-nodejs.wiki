@@ -550,7 +550,7 @@ server.addMethods([`add`，`del`，`update`，`query`],
 
 该方法与 `add` 功能相同，但是 `async` 选项被默认设置为 `true`。也就是说，它是 `add` 发布异步方法的简写形式。
 
-# 发布推送服务
+# 推送服务
 
 hprose 2.0 最大的亮点就是增加了推送功能的支持，而且这个功能的增加是在不修改现有通讯协议的方式下实现的，因此，这里的推送服务，即使不是 hprose 2.0 的客户端也可以使用。
 
@@ -731,3 +731,23 @@ context.clients.push(topic, id, result);
 单播是跟多播的形式也类似，只不过客户端 `ids` 数组参数变成了一个客户端 `id` 参数。
 
 但是还有一点要注意，`unicast` 的回调方法跟 `broadcast` 和 `multicast` 不同，`unicast` 的回调方法只有一个参数，而且是一个 Boolean 值，该值为 `true` 是表示推送成功，为 `false` 表示推送失败。
+
+## idlist 方法
+
+```javascript
+server.idlist(topic);
+context.clients.idlist(topic);
+```
+
+该方法用于获取当前在线的所有客户端的 `id` 列表。
+
+## exist 方法
+
+```javascript
+server.exist(topic, id);
+context.clients.exist(topic, id);
+```
+
+该方法用于快速判断 `id` 是否在当前在线的客户端列表中。
+
+注意，客户端在线状态是针对主题的，同一个客户端可能针对一个主题处于在线状态，但是针对另一个主题却处于离线状态，这种情况是正常的。
