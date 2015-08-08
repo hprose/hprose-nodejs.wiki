@@ -368,18 +368,11 @@ proxy.hello("World", function(result) { console.log(result); });
 
 ## invoke 方法
 
+### 直接使用远程方法名调用
+
 ```javascript
-client.invoke(name[, arg1, arg2, ... argn[, onsuccess[, onerror[, settings]]]]);
+client[name]([arg1, arg2, ... argn[, onsuccess[, onerror[, settings]]]]);
 ```
-
-该方法是客户端的最核心方法，它的功能就是进行远程调用，并返回一个表示结果的 `promise` 对象。
-
-该方法与直接使用远程方法名调用功能类似。但有以下 2 点区别：
-
-1. 直接使用远程方法名调用时，参数 `arg1`...`argn` 中的参数可以是 `promise` 对象。但直接使用 `invoke` 方法时不可以。
-2. 当同时使用远程方法名和 `invoke` 方法进行远程调用时，不管哪个写在前面，都是 `invoke` 方法先执行，原因是使用远程方法名调用时，会先对对参数中的 `promise` 对象进行取值操作，而 `invoke` 方法调用不会有这个过程。
-
-这个方法的参数看上去有些复杂，不过看了下面的解释，你应该可以很快掌握它。
 
 `name` 是要调用的远程函数/方法名。
 
@@ -389,7 +382,24 @@ client.invoke(name[, arg1, arg2, ... argn[, onsuccess[, onerror[, settings]]]]);
 
 `onerror` 是远程函数/方法调用失败时的回调函数。它也是 `function` 类型。它跟在 `onsuccess` 之后，因此，如果你想传入一个处理失败情况的回调函数，那么 `onsuccess` 这个回调函数是不能省略的。
 
-`settings` 是对该远程函数/方法的单独设置，这里面包括前面介绍属性时提到的那些可以单独设置的属性，还有几个是属性中不具有而特别针对调用时的设置。因为该参数是一个对象，因此，它之前的 `onsuccess` 参数也不能省略（但是 `onerror` 可以省略），否则它无法被识别为是远程方法的参数还是远程方法的设置，`settings` 参数可以包括以下设置：
+`settings` 是对该远程函数/方法的单独设置，这里面包括前面介绍属性时提到的那些可以单独设置的属性，还有几个是属性中不具有而特别针对调用时的设置。因为该参数是一个对象，因此，它之前的 `onsuccess` 参数也不能省略（但是 `onerror` 可以省略），否则它无法被识别为是远程方法的参数还是远程方法的设置。
+
+### 使用 invoke 调用
+
+```javascript
+client.invoke(name[, args[, onsuccess[, onerror[, settings]]]]);
+```
+
+该方法是客户端的最核心方法，它的功能就是进行远程调用，并返回一个表示结果的 `promise` 对象。
+
+该方法与直接使用远程方法名调用功能类似。但有以下几点区别：
+
+1. 直接使用远程方法名调用时，参数 `arg1`...`argn` 中的参数可以是 `promise` 对象。直接使用 `invoke` 方法时，args 是参数数组，里面的元素不可以包含 `promise` 对象。
+2. 当同时使用远程方法名和 `invoke` 方法进行远程调用时，不管哪个写在前面，都是 `invoke` 方法先执行，原因是使用远程方法名调用时，会先对对参数中的 `promise` 对象进行取值操作，而 `invoke` 方法调用不会有这个过程。
+3. `invoke` 方法的 `args` 必须是数组类型，但可以省略，省略的话，被认为该调用没有参数。
+4. `invoke` 方法的 `onsuccess` 在省略的情况下，仍然可以带入 `settings` 参数。但直接使用远程方法名调用时，如果 `onsuccess` 省略，则不能带入 `settings` 参数。
+
+`settings` 参数可以包括以下设置：
 
 * `mode`
 * `byref`
