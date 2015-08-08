@@ -707,3 +707,27 @@ Hello hprose! -- 127.0.0.1
 >
 
 这两个客户端显示结果之后并不会退出，如果有其它客户端再次运行时，这两个客户端还会继续显示推送信息。也就是说，对于已经执行了 `subscribe` 的客户端，在未执行对应的 `unsubscribe` 方法之前，该客户端会一直运行，接收推送数据，即使服务器已经关闭，客户端也不会退出。
+
+## 多播
+
+```javascript
+server.multicast(topic, ids, result[, callback]);
+server.push(topic, ids, result);
+context.clients.multicast(topic, ids, result[, callback]);
+context.clients.push(topic, ids, result);
+```
+
+跟广播类似，多播也有这样几种形式。跟广播相比，多播多了一个 `ids` 参数，它是一个客户端 `id` 的数组。也就是说，你可以向指定的一组客户端推送消息。
+
+## 单播
+
+```javascript
+server.unicast(topic, id, result[, callback]);
+server.push(topic, id, result);
+context.clients.unicast(topic, id, result[, callback]);
+context.clients.push(topic, id, result);
+```
+
+单播是跟多播的形式也类似，只不过客户端 `ids` 数组参数变成了一个客户端 `id` 参数。
+
+但是还有一点要注意，`unicast` 的回调方法跟 `broadcast` 和 `multicast` 不同，`unicast` 的回调方法只有一个参数，而且是一个 Boolean 值，该值为 `true` 是表示推送成功，为 `false` 表示推送失败。
