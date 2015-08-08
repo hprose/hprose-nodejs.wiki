@@ -458,19 +458,81 @@ server.addFunctions(funcs[, aliases[, options]]);
 
 ## addMethod 方法
 
+```javascript
+server.addMethod(method[, obj[, alias[, options]]]);
+```
+
+该方法跟 `addFunction` 类似，它的功能是添加方法。
+
+`method` 是方法或者方法名，也就是说，可以是函数类型，也可以是字符串。
+
+`obj` 是 `method` 所在的对象。如果省略 `obj`，那么等同于调用：
+
+```javascript
+server.addFunction(method[, alias[, options]]);
+```
+
+因此当省略 `obj` 时，`method` 不可以是字符串。
+
+`alias` 是方法的别名。
+
+`options` 选项值跟 `addFunction` 方法相同。
+
 ## addAsyncMethod 方法
+
+该方法与 `addMethod` 功能相同，但是 `async` 选项被默认设置为 `true`。也就是说，它是 `addMethod` 发布异步方法的简写形式。
 
 ## addMissingMethod 方法
 
+```javascript
+server.addMissingMethod(method[, obj[, options]])
+```
+
+该方法的功能与 `addMissingMethod` 类似。它们之前的区别跟 `addMethod` 和 `addFunction` 相同。这里就不详细介绍了。
+
 ## addAsyncMissingMethod 方法
+
+该方法与 `addMissingMethod` 功能相同，但是 `async` 选项被默认设置为 `true`。也就是说，它是 `addMissingMethod` 发布异步方法的简写形式。
 
 ## addMethods 方法
 
+```javascript
+server.addMethods(methods[, obj[, aliases, [options]]]);
+```
+
+该方法的功能与 `addFunctions` 类似。它们之前的区别跟 `addMethod` 和 `addFunction` 相同。这里就不详细介绍了。
+
 ## addAsyncMethods 方法
+
+该方法与 `addMethods` 功能相同，但是 `async` 选项被默认设置为 `true`。也就是说，它是 `addMethods` 发布异步方法的简写形式。
 
 ## addInstanceMethods 方法
 
+```javascript
+server.addInstanceMethods(obj[, aliasPrefix[, options]]);
+```
+
+该方法用于发布 `obj` 上所有可以列举的方法（即可以通过 for in 循环得到的）。
+
+`aliasPrefix` 是别名前缀，例如假设有一个 `user` 对象，该对象上包含有 `add`，`del`，`update`，`query` 四个方法。那么当调用：
+
+```javascript
+server.addInstanceMethods(user, 'user');
+```
+
+的方式来发布 `user` 对象上的这四个方法后，等同于这样的发布：
+
+```javascript
+server.addMethods([`add`，`del`，`update`，`query`], user, [`user_add`，`user_del`，`user_update`，`user_query`]);
+```
+
+即在每个发布的方法名之前都添加了一个 `user_` 的前缀。注意这里前缀和方法名之间是使用 `_` 分隔的。
+
+最后的 `options` 选项值跟 `addFunction` 方法相同。
+
 ## addAsyncInstanceMethods 方法
+
+该方法与 `addInstanceMethods` 功能相同，但是 `async` 选项被默认设置为 `true`。也就是说，它是 `addInstanceMethods` 发布异步方法的简写形式。
 
 ## add 方法
 
