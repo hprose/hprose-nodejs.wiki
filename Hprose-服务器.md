@@ -661,7 +661,9 @@ context.clients.push(topic, result);
 var hprose = require('hprose');
 function hello(name, context) {
     context.clients.push("news", "this is a pushed message: " + name);
-    context.clients.broadcast("news", {x: 1, y: 2, message: "this is a pushed object:"  + name});
+    context.clients.broadcast("news", {x: 1,
+                                       y: 2,
+                                 message: "this is a pushed object:"  + name});
     return 'Hello ' + name + '! -- ' + context.socket.remoteAddress;
 }
 var server = hprose.Server.create("ws://0.0.0.0:8080");
