@@ -425,6 +425,8 @@ server.start();
 
 现在，客户端对这个服务器所发出的所有请求，都会通过 `proxy` 函数转发到 `http://www.hprose.com/example/` 这个服务上，并把结果直接按照原始方式返回。
 
+另外，我们还知道 `client.invoke` 方法的返回值是一个 `promise` 对象，从这个例子我们可以看出，服务函数/方法其实也可以直接返回 `promise` 对象，所以异步服务，不一定非要用 callback 方式。
+
 ## addAsyncMissingFunction 方法
 
 ## addFunctions 方法
