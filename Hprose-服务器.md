@@ -586,3 +586,66 @@ server.publish(topic[, options]);
 当编号为 `id` 的客户端第一次连接该推送主题的时，`subscribe` 事件会被触发。当编号为 `id` 的客户端被检测到离线时，`unsubscribe` 事件会被触发。
 
 如果该主题没有设置 `events` 选项，则会触发服务器上的这两个事件，但是服务器上的这两个事件的会在开头多一个参数 `topic`，即 `publish` 方法发布的 `topic` 参数。
+
+`publish` 方法仅仅是告诉客户端，现在有一个叫做 `topic` 的推送主题可以订阅。
+
+而要真正推送数据给客户端，则需要使用以下几个方法。
+
+## 广播
+
+```javascript
+server.broadcast(topic, result[, callback]);
+server.push(topic, result);
+```
+
+或者：
+
+```javascript
+context.clients.broadcast(topic, result[, callback]);
+context.clients.push(topic, result);
+```
+
+一旦服务器启动，你可以在任何地方进行数据推送。比如在其它的服务方法中，在服务器事件中，甚至在服务器外的并行运行的函数中。例如：
+
+**时间推送服务器**
+```javascript
+var hprose = require('hprose');
+var server = hprose.Server.create("http://0.0.0.0:8080");
+server.publish('time');
+setInterval(function() {
+    server.push('time', new Date());
+}, 1000);
+server.start();
+```
+
+**时间显示客户端**
+```javascript
+var hprose = require('hprose');
+var client = hprose.Client.create("http://0.0.0.0:8080");
+var count = 0;
+client.subscribe('time', function(date) {
+    if (++count > 10) {
+        client.unsubscribe('time');
+    }
+    else {
+        console.log(date);
+    }
+});
+```
+
+该程序运行结果为：
+
+>
+```
+Sat Aug 08 2015 20:54:44 GMT+0800 (CST)
+Sat Aug 08 2015 20:54:45 GMT+0800 (CST)
+Sat Aug 08 2015 20:54:46 GMT+0800 (CST)
+Sat Aug 08 2015 20:54:47 GMT+0800 (CST)
+Sat Aug 08 2015 20:54:48 GMT+0800 (CST)
+Sat Aug 08 2015 20:54:49 GMT+0800 (CST)
+Sat Aug 08 2015 20:54:50 GMT+0800 (CST)
+Sat Aug 08 2015 20:54:51 GMT+0800 (CST)
+Sat Aug 08 2015 20:54:52 GMT+0800 (CST)
+Sat Aug 08 2015 20:54:53 GMT+0800 (CST)
+```
+>
