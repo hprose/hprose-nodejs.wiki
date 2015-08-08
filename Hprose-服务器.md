@@ -28,7 +28,7 @@ Hprose 的服务器端的实现，分为 `Service` 和 `Server` 两部分。
 
 创建服务器有多种方式，我们先从最简单的方式说起。
 
-## 使用 Server 来创建服务器
+## 使用 Server 构造器函数
 
 ### 创建 HTTP 服务器
 
@@ -126,4 +126,37 @@ var options = {
 var server = new hprose.Server("wss://0.0.0.0:8080", options);
 server.add(hello);
 server.start();
+```
+
+## 使用 Server.create 方法
+
+该方法与 Server 构造器函数的参数完全一致，功能也一样。这里只举一例：
+
+```javascript
+var hprose = require("hprose");
+function hello(name) {
+    return "Hello " + name + "!";
+}
+var options = {
+    key: fs.readFileSync('server-key.pem'),
+    cert: fs.readFileSync('server-cert.pem')
+};
+var server = hprose.Server.create("https://0.0.0.0:8080", options);
+server.add(hello);
+server.start();
+```
+
+## 使用 HttpService 跟 connect 结合
+
+```javascript
+var hprose = require("hprose");
+var connect = require('connect');
+function hello(name) {
+    return "Hello " + name + "!";
+}
+var service = new hprose.HttpService();
+service.add(hello);
+var app = connect()
+   .use(service.handle)
+   .listen(8080);
 ```
