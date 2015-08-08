@@ -23,3 +23,107 @@ Hprose 的服务器端的实现，分为 `Service` 和 `Server` 两部分。
 分开的另外一个理由是，`Server` 部分的实现是很简单的，有时候开发者可能会希望把 hprose 服务结合到自己的某个服务器中去，而不是作为一个单独的服务器来运行，在这种情况下，也是直接使用 `Service` 就可以了。
 
 当开发者没有什么特殊需求，只是希望启动一个独立的 hprose 服务器时，那使用 `Server` 就是一个最方便的选择了。
+
+# 创建服务器
+
+创建服务器有多种方式，我们先从最简单的方式说起。
+
+## 使用 Server 来创建服务器
+
+### 创建 HTTP 服务器
+
+```
+var hprose = require("hprose");
+function hello(name) {
+    return "Hello " + name + "!";
+}
+var server = new hprose.Server("http://0.0.0.0:8080");
+server.addFunction(hello);
+server.start();
+```
+
+### 创建 HTTPS 服务器
+
+```
+var hprose = require("hprose");
+function hello(name) {
+    return "Hello " + name + "!";
+}
+var options = {
+    key: fs.readFileSync('server-key.pem'),
+    cert: fs.readFileSync('server-cert.pem')
+};
+var server = new hprose.Server("https://0.0.0.0:8080", options);
+server.addFunction(hello);
+server.start();
+```
+
+### 创建 TCP 服务器
+
+```
+var hprose = require("hprose");
+function hello(name) {
+    return "Hello " + name + "!";
+}
+var server = new hprose.Server("tcp://0.0.0.0:8080");
+server.addFunction(hello);
+server.start();
+```
+
+### 创建 TLS 服务器
+
+```
+var hprose = require("hprose");
+function hello(name) {
+    return "Hello " + name + "!";
+}
+var options = {
+    key: fs.readFileSync('server-key.pem'),
+    cert: fs.readFileSync('server-cert.pem'),
+    requestCert: true,
+    ca: [ fs.readFileSync('client-cert.pem') ]
+};
+var server = new hprose.Server("tls://0.0.0.0:8080", options);
+server.addFunction(hello);
+server.start();
+```
+
+### 创建 UNIX Socket 服务器
+
+```
+var hprose = require("hprose");
+function hello(name) {
+    return "Hello " + name + "!";
+}
+var server = new hprose.Server("unix:/tmp/my.sock");
+server.addFunction(hello);
+server.start();
+```
+
+### 创建 WebSocket 服务器
+
+```
+var hprose = require("hprose");
+function hello(name) {
+    return "Hello " + name + "!";
+}
+var server = new hprose.Server("ws://0.0.0.0:8080");
+server.addFunction(hello);
+server.start();
+```
+
+### 创建安全的 WebSocket 服务器
+
+```
+var hprose = require("hprose");
+function hello(name) {
+    return "Hello " + name + "!";
+}
+var options = {
+    key: fs.readFileSync('server-key.pem'),
+    cert: fs.readFileSync('server-cert.pem')
+};
+var server = new hprose.Server("wss://0.0.0.0:8080", options);
+server.addFunction(hello);
+server.start();
+```
