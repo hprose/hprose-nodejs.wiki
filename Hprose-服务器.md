@@ -410,7 +410,20 @@ server.addMissingFunction(func[, options]);
 
 该方法还可以用于做代理服务器，例如：
 
+```javascript
+'use strict';
 
+var hprose = require('hprose');
+var client = hprose.Client.create('http://www.hprose.com/example/', []);
+function proxy(name, args) {
+    return client.invoke(name, args, { mode: hprose.RawWithEndTag });
+}
+var server = hprose.Server.create("tcp://0.0.0.0:1234");
+server.addMissingFunction(proxy, { mode: hprose.RawWithEndTag });
+server.start();
+```
+
+现在，客户端对这个服务器所发出的所有请求，都会通过 `proxy` 函数转发到 `http://www.hprose.com/example/` 这个服务上，并把结果直接按照原始方式返回。
 
 ## addAsyncMissingFunction 方法
 
