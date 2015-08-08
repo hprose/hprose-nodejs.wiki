@@ -181,3 +181,34 @@ var app = express()
 另外，`HttpServer`、`SocketServer`、`WebSocketServer` 都有单独的构造器函数，但是参数跟 `Server` 的构造器参数不太一样，相对来说，这些构造器函数的参数更接近底层，所以我们通常不需要直接使用这些构造器。
 
 `SocketService` 和 `WebSocketService` 也可以直接使用它们的构造器函数创建服务对象，然后跟其它库或框架结合使用。这里就不再一一举例。
+
+# 启动关闭服务
+
+启动服务可以使用以下两个方法：
+
+```
+server.start();
+```
+
+```
+server.listen(...);
+```
+
+`start` 方法不需要传入参数，它会以默认设置启动服务，这个方法是最常用的。
+
+`listen` 方法启动服务是需要自己传入参数的，它的参数跟 Node.js 的 `http.Server.listen`、`https.Server.listen`、`net.Server.listen` 等 `lesten` 方法的参数相同。通常不需要使用该方法。
+
+关闭服务器也提供了两个方法：
+
+```
+server.stop();
+```
+
+```
+server.close(callback);
+```
+
+`stop` 方法也不需要传入参数。
+
+`close` 方法的参数 `callback` 跟 Node.js 的各种服务的 `close` 方法的 `callback` 参数相同。通常也不需要使用该方法。
+
