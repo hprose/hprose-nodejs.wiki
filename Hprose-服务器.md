@@ -32,7 +32,7 @@ Hprose 的服务器端的实现，分为 `Service` 和 `Server` 两部分。
 
 ### 创建 HTTP 服务器
 
-```
+```javascript
 var hprose = require("hprose");
 function hello(name) {
     return "Hello " + name + "!";
@@ -44,7 +44,7 @@ server.start();
 
 ### 创建 HTTPS 服务器
 
-```
+```javascript
 var hprose = require("hprose");
 function hello(name) {
     return "Hello " + name + "!";
@@ -60,7 +60,7 @@ server.start();
 
 ### 创建 TCP 服务器
 
-```
+```javascript
 var hprose = require("hprose");
 function hello(name) {
     return "Hello " + name + "!";
@@ -72,7 +72,7 @@ server.start();
 
 ### 创建 TLS 服务器
 
-```
+```javascript
 var hprose = require("hprose");
 function hello(name) {
     return "Hello " + name + "!";
@@ -90,7 +90,7 @@ server.start();
 
 ### 创建 UNIX Socket 服务器
 
-```
+```javascript
 var hprose = require("hprose");
 function hello(name) {
     return "Hello " + name + "!";
@@ -102,7 +102,7 @@ server.start();
 
 ### 创建 WebSocket 服务器
 
-```
+```javascript
 var hprose = require("hprose");
 function hello(name) {
     return "Hello " + name + "!";
@@ -114,7 +114,7 @@ server.start();
 
 ### 创建安全的 WebSocket 服务器
 
-```
+```javascript
 var hprose = require("hprose");
 function hello(name) {
     return "Hello " + name + "!";
