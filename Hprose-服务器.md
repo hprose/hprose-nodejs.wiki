@@ -298,13 +298,13 @@ server.addFunction(func[, alias[, options]]);
 
 `options` 是一个对象，它里面包含了一些对该服务函数的特殊设置，有以下设置项可以设置：
 
-* mode
-* simple
-* oneway
-* async
-* useHarmonyMap
-* passContext
-* scope
+* `mode`
+* `simple`
+* `oneway`
+* `async`
+* `useHarmonyMap`
+* `passContext`
+* `scope`
 
 ### mode
 
@@ -549,3 +549,40 @@ server.addMethods([`add`，`del`，`update`，`query`],
 ## addAsync 方法
 
 该方法与 `add` 功能相同，但是 `async` 选项被默认设置为 `true`。也就是说，它是 `add` 发布异步方法的简写形式。
+
+# 发布推送服务
+
+hprose 2.0 最大的亮点就是增加了推送功能的支持，而且这个功能的增加是在不修改现有通讯协议的方式下实现的，因此，这里的推送服务，即使不是 hprose 2.0 的客户端也可以使用。
+
+当然，在旧版本的客户端调用推送服务，需要多写一些代码。所以，如果你所使用的语言支持 hprose 2.0，那么推荐直接使用 hprose 2.0 的推送 API 来做推送，这样会极大的减少你的工作量。
+
+下面我们来介绍一下服务器端增加的关于推送的 API。
+
+## publish 方法
+
+```javascript
+server.publish(topic[, options]);
+```
+
+该方法用于发布一个推送主题。这个推送的主题实际上是一个自动生成的远程服务方法。它的功能就是实现推送。
+
+`topic` 为主题名，字符串类型。
+
+`options` 是发布推送主题的选项，该选项同 `add` 方法的选项完全不同。这里的选项值包括以下 3 个：
+
+* `timeout`
+* `heartbeat`
+* `events`
+
+这里 `timeout` 和 `heartbeat` 在前面的属性介绍里已经说明过了，这里不再重复。
+
+`events` 是一个 `EventEmitter` 对象。你可以在上面定义以下两个事件：
+
+* `subscribe`
+* `unsubscribe`
+
+这两个事件的参数相同，第一个参数是客户端 `id`，第二个参数是服务器对象本身。
+
+当编号为 `id` 的客户端第一次连接该推送主题的时，`subscribe` 事件会被触发。当编号为 `id` 的客户端被检测到离线时，`unsubscribe` 事件会被触发。
+
+如果该主题没有设置 `events` 选项，则会触发服务器上的这两个事件，但是服务器上的这两个事件的会在开头多一个参数 `topic`，即 `publish` 方法发布的 `topic` 参数。
