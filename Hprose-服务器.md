@@ -160,3 +160,18 @@ var app = connect()
    .use(service.handle)
    .listen(8080);
 ```
+
+## 使用 HttpService 跟 express 结合
+
+```javascript
+var hprose = require("hprose");
+var express = require('express');
+function hello(name) {
+    return "Hello " + name + "!";
+}
+var service = new hprose.HttpService();
+service.add(hello);
+var app = express()
+   .use(service.handle)
+   .listen(8080);
+```
