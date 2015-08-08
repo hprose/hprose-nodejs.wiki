@@ -362,7 +362,7 @@ server.start();
 
 ### passContext
 
-该设置与 `server.passContext` 属性的功能相同。但它是针对该服务函数的单独设置。例如：
+该设置与 `server.passContext` 属性的功能相同。但在这里它是针对该服务函数的单独设置。例如：
 
 ```javascript
 var hprose = require("hprose");
@@ -371,6 +371,20 @@ function hello(name, context) {
 }
 var server = hprose.Server.create("http://0.0.0.0:8080");
 server.addFunction(hello, { passContext: true });
+server.start();
+```
+
+注意，当 `passContext` 和 `async` 同时设置为 true 的时候，服务函数的 `context` 参数应该放在 `callback` 参数之前，例如：
+
+```javascript
+var hprose = require("hprose");
+function hello(name, context, callback) {
+    setTimeout(function() {
+        callback('Hello ' + name + '! -- ' + context.socket.remoteAddress);
+    }, 10);
+}
+var server = hprose.Server.create("http://0.0.0.0:8080");
+server.addFunction(hello, { passContext: true, async: true });
 server.start();
 ```
 
