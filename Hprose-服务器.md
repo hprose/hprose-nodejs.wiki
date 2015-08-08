@@ -390,6 +390,12 @@ server.start();
 
 ## addAsyncFunction 方法
 
+```javascript
+server.addAsyncFunction(func[, alias[, options]]);
+```
+
+该方法与 `addFunction` 功能相同，但是 `async` 选项被默认设置为 `true`。也就是说，它是 `addFunction` 发布异步方法的简写形式。
+
 ## addMissingFunction 方法
 
 ## addAsyncMissingFunction 方法
