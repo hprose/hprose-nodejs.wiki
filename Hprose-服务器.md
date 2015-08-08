@@ -336,6 +336,44 @@ server.addFunction(func[, alias[, options]]);
 
 该设置表示本服务函数是否不需要等待返回值。当该设置为 `true` 时，调用会异步开始，并且不等待结果，立即返回 null 给客户端。默认值为 `false`。
 
+### async
+
+该设置表示本服务函数是否为异步函数，异步函数的最后一个参数是一个回调函数，用户需要在异步函数中调用该回调方法来传回返回值，例如：
+
+```javascript
+var hprose = require("hprose");
+function hello(name, callback) {
+    setTimeout(function() {
+        callback("Hello " + name + "!");
+    }, 10);
+}
+var server = hprose.Server.create("http://0.0.0.0:8080");
+server.addFunction(hello, { async: true });
+server.start();
+```
+
+### useHarmonyMap
+
+该设置为 `Boolean` 类型，默认值为 `false`。
+
+该设置表示在接收服务函数的参数时，如果参数中包含有 `Map` 类型的数据，是否反序列化为 ECMAScript 6 中的 `Map` 类型对象。当该属性设置为 `false` 时（即默认值），`Map` 类型的数据将会被反序列化为 `Object` 实例对象的数据。
+
+除非 `Map` 中的键不是字符串类型，否则没必要设置为 `true`。
+
+### passContext
+
+该设置与 `server.passContext` 属性的功能相同。但它是针对该服务函数的单独设置。例如：
+
+```javascript
+var hprose = require("hprose");
+function hello(name, context) {
+    return 'Hello ' + name + '! -- ' + context.socket.remoteAddress;
+}
+var server = hprose.Server.create("http://0.0.0.0:8080");
+server.addFunction(hello, { passContext: true });
+server.start();
+```
+
 ## addAsyncFunction 方法
 
 ## addMissingFunction 方法
