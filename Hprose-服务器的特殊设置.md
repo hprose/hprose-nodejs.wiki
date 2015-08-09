@@ -92,6 +92,18 @@ function(error, context) { ... }
 
 当服务器与客户端之间发生网络中断性的错误时，仍然会触发该事件，但是不会有错误信息发送给客户端。
 
+## `onSendHeader` (`sendHeader`) 事件
+
+该事件在服务器发送 HTTP 头时触发，该事件的处理函数形式为：
+
+```javascript
+function(context) { ... }
+```
+
+如果在该事件中抛出异常。则不再执行后序操作，直接返回异常信息给客户端。
+
+
+
 # Hprose 的 HTTP 服务器特殊设置
 
 ## crossDomain 属性
