@@ -76,8 +76,8 @@ function hello(name) {
     return "Hello " + name + "!";
 }
 var server = hprose.Server.create("http://0.0.0.0:8080");
-server.addFunction(hello);
 server.addFilter(logfilter);
+server.add(hello);
 server.start();
 ```
 
@@ -157,10 +157,10 @@ function echo(value) {
     return value;
 }
 var server = hprose.Server.create("http://0.0.0.0:8080");
-server.addFunction(echo);
 server.addFilter(new SizeFilter('Non compressed'));
 server.addFilter(new CompressFilter('Lzp3'));
 server.addFilter(new SizeFilter('Compressed'));
+server.add(echo);
 server.start();
 ```
 
@@ -240,8 +240,8 @@ function echo(value) {
     return value;
 }
 var server = hprose.Server.create("http://0.0.0.0:8080");
-server.addFunction(echo);
 server.addFilter(statfilter);
+server.add(echo);
 server.start();
 ```
 
@@ -289,12 +289,12 @@ function echo(value) {
     return value;
 }
 var server = hprose.Server.create("http://0.0.0.0:8080");
-server.addFunction(echo);
 server.addFilter(statfilter);
 server.addFilter(new SizeFilter('Non compressed'));
 server.addFilter(new CompressFilter('Lzp3'));
 server.addFilter(new SizeFilter('Compressed'));
 server.addFilter(statfilter);
+server.add(echo);
 server.start();
 ```
 
@@ -365,3 +365,38 @@ It takes 740 ms.
 第二个 `643 ms` 是第一个阶段用时 + 从客户端调用发出到服务器端返回数据的总时间。
 
 第三个 `740 ms` 是前两个阶段用时 + 解压缩输入数据的时间。
+
+# 协议转换
+
+Hprose Filter 的功能不止于此，如果你对 Hprose 协议本身有所了解的话，你还可以直接在 Filter 中对输入输出数据进行解析转换。
+
+在 Hprose for Node.js 中已经提供了一个现成的 JSONRPC 的 Filter。使用它，你可以将 Hprose 服务器变身为 Hprose + JSONRPC 双服务器。也可以将 Hprose 客户端变身为 JSONRPC 客户端。
+
+**JSONRPC 服务器**
+```javascript
+var hprose = require('hprose');
+function hello(name) {
+    return 'Hello ' + name + '!';
+}
+var server = hprose.Server.create("http://0.0.0.0:8080");
+server.addFilter(new hprose.JSONRPCServiceFilter());
+server.add(hello);
+server.start();
+```
+
+实现一个 JSONRPC 服务器就这么简单，只需要添加一个 `JSONRPCServiceFilter` 实例对象就可以了。而且这个服务器可以同时接收 Hprose 和 JSONRPC 两种请求。
+
+**JSONRPC 客户端**
+```javascript
+var hprose = require("hprose");
+var logfilter = require("./logfilter.js");
+var client = hprose.Client.create("http://127.0.0.1:8080/", ['hello']);
+client.filter = new hprose.JSONRPCClientFilter();
+client.hello("world", function(result) {
+    console.log(result);
+});
+```
+
+客户端也是同样的简单，只需要设置客户端的 `filter` 属性（或者用 addFilter 方法）为一个 `JSONRPCClientFilter` 实例对象，Hprose 客户端就马上变身为 JSONRPC 客户端了。不过需要注意一点，跟服务器不同，添加了 `JSONRPCClientFilter` 的客户端，是一个纯 JSONRPC 客户端，这个客户端只能跟 JSONRPC 服务器通讯，不能再跟纯 Hprose 服务器通讯了，但是跟 Hprose + JSONRPC 的双料服务器通讯是没问题的。
+
+Hprose Filter 的功能很强大，除了上面这些用法之外，你还可以结合服务器事件来实现更为复杂的功能。不过这里就不再继续举例说明了。
