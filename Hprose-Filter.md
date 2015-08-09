@@ -205,5 +205,74 @@ Non compressed input size: 688881
 ```
 >
 
-在这个例子中，压缩我们使用了 `compressjs` 这个库，运行前需要自行安装一下。这个库支持的压缩算法还有很多，读者有兴趣的话，可以将这个例子中的 `Lzp3` 算法换成其它几个算法进行一下对比。
+在这个例子中，压缩我们使用了 [`compressjs`](https://github.com/cscott/compressjs) 这个库，运行前需要自行安装一下。这个库支持的压缩算法还有很多，读者有兴趣的话，可以将这个例子中的 `Lzp3` 算法换成其它几个算法进行一下对比。
 
+加密跟这个类似，这里就不再单独举加密的例子了。
+
+# 运行时间统计
+
+有时候，我们希望能够对调用执行时间做一个统计，对于客户端来说，也就是客户端调用发出前，到客户端收到调用结果的时间统计。对于服务器来说，就是收到客户端调用请求到要发出调用结果的这一段时间的统计。这个功能，通过 Filter 也可以实现。
+
+**statfilter.js**
+```javascript
+var hprose = require('hprose');
+function stat(data, context) {
+    if ('starttime' in context.userdata) {
+        var t = Date.now() - context.userdata.starttime;
+        console.log('It takes ' + t + ' ms.');
+    }
+    else {
+        context.userdata.starttime = Date.now();
+    }
+    return data;
+}
+module.exports = {
+    inputFilter: stat,
+    outputFilter: stat
+};
+```
+
+**server.js**
+```javascript
+var hprose = require("hprose");
+var statfilter = require("./statfilter.js");
+function echo(value) {
+    return value;
+}
+var server = hprose.Server.create("http://0.0.0.0:8080");
+server.addFunction(echo);
+server.addFilter(statfilter);
+server.start();
+```
+
+**client.js**
+```javascript
+var hprose = require("hprose");
+var statfilter = require("./statfilter.js");
+var client = hprose.Client.create("http://127.0.0.1:8080/", ['echo']);
+client.addFilter(statfilter);
+var value = [];
+for (var i = 0; i < 100000; i++) {
+    value[i] = i;
+}
+client.echo(value, function(result) {
+    console.log(result.length);
+});
+```
+
+然后分别启动服务器和客户端，就会看到如下输出：
+
+**服务器输出**
+>
+```
+It takes 190 ms.
+```
+>
+
+**客户端输出**
+>
+```
+It takes 234 ms.
+100000
+```
+>
