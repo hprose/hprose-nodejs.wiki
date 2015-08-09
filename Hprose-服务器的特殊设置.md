@@ -49,7 +49,7 @@ server.on('beforeInvoke', function(name, args, byref, context) {
 
 而在 'beforeInvoke', 'afterInvoke' 和 'sendError' 事件中，则只能通过抛出异常的方式来返回错误信息，当然通过抛出异常来返回错误信息给客户端的这种方式，`onBeforeInvoke`，`onAfterInvoke` 和 `onSendError` 事件属性也支持。
 
-## onBeforeInvoke (beforeInvoke) 事件
+## `onBeforeInvoke` (`beforeInvoke`) 事件
 
 该事件在调用执行前触发，该事件的处理函数形式为：
 
@@ -64,7 +64,7 @@ function(name, args, byref, context) { ... }
 
 如果在该事件中抛出异常、返回错误对象、或者返回一个失败（`rejected`）状态的 `promise` 对象。则不再执行服务函数/方法。
 
-## onAfterInvoke (afterInvoke) 事件
+## `onAfterInvoke` (`afterInvoke`) 事件
 
 该事件在调用执行后触发，该事件的处理函数形式为：
 
@@ -80,7 +80,7 @@ function(name, args, byref, result, context) { ... }
 
 如果在该事件中抛出异常、返回错误对象、或者返回一个失败（`rejected`）状态的 `promise` 对象。则不再返回结果 `result`，而是将错误信息返回给客户端。
 
-## onSendError (sendError) 事件
+## `onSendError` (`sendError`) 事件
 
 该事件在服务端发生错误时触发，该事件的处理函数形式为：
 
@@ -100,36 +100,54 @@ function(error, context) { ... }
 function(context) { ... }
 ```
 
-如果在该事件中抛出异常。则不再执行后序操作，直接返回异常信息给客户端。
+如果在该事件中抛出异常，则不再执行后序操作，直接返回异常信息给客户端。
 
+## `onAccept` (`accept`) 事件
 
+该事件在 Socket 或 WebSocket 服务器接受客户端连接时触发，该事件的处理函数形式为：
+
+```javascript
+function(context) { ... }
+```
+
+如果在该事件中抛出异常，则会断开跟该客户端的连接。
+
+## `onClose` (`close`) 事件
+
+该事件在 Socket 或 WebSocket 服务器跟客户端之间的连接关闭时触发，该事件的处理函数形式为：
+
+```javascript
+function(context) { ... }
+```
+
+该事件中抛出异常不会对服务器和客户端有任何影响。
 
 # Hprose 的 HTTP 服务器特殊设置
 
-## crossDomain 属性
+## `crossDomain` 属性
 
 该属性用于设置是否允许浏览器客户端跨域调用本服务。默认值为 `false`。当设置为 `true` 时，自动开启 CORS 跨域支持。当配合 `addAccessControlAllowOrigin` 和 `removeAccessControlAllowOrigin` 这两个方法时，还可以做细粒度的跨域设置。
 
-## p3p 属性
+## `p3p` 属性
 
 该属性用于设置是否允许 IE 浏览器跨域设置 Cookie。默认为 `false`。如果你需要跨域设置 Cookie 的功能。可以把该属性设置为 `true`。
 
-## get 属性
+## `get` 属性
 
 该属性用于设置是否接受 GET 请求。默认为 `true`。如果你不希望用户使用浏览器直接浏览器服务器函数列表，你可以将该属性设置为 `false`。
 
-## crossDomainXmlFile 属性
+## `crossDomainXmlFile` 属性
 
 用于设置跨域使用的 xml 文件。该文件是为 Flash 客户端跨域使用的。
 
-## crossDomainXmlContent 属性
+## `crossDomainXmlContent` 属性
 
 跟 `crossDomainXmlFile` 属性类似，`crossDomainXmlFile` 设置的是文件地址，而 `crossDomainXmlContent` 是直接设置文件内容。这两个属性只需要设置其中之一就可以。不需要两个都设置。
 
-## clientAccessPolicyXmlFile 属性
+## `clientAccessPolicyXmlFile` 属性
 
 用于设置跨域使用的 xml 文件。该文件是为 SilverLight 客户端跨域使用的。
 
-## clientAccessPolicyXmlContent 属性
+## `clientAccessPolicyXmlContent` 属性
 
 跟 `clientAccessPolicyXmlFile` 属性类似，`clientAccessPolicyXmlFile` 设置的是文件地址，而 `clientAccessPolicyXmlContent` 是直接设置文件内容。这两个属性只需要设置其中之一就可以。不需要两个都设置。
