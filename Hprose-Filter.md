@@ -15,9 +15,11 @@ outputFilter(data, context)
 
 `context` 参数是调用的上下文对象，我们在服务器和客户端的介绍中已经多次提到过它。
 
+# Filter 的执行顺序
+
 不论是客户端，还是服务器，都可以添加多个 Filter。假设我们按照添加的顺序把它们叫做 `filter1`, `filter2`, ... `filterN`。那么它们的执行顺序是这样的。
 
-## FIlter 在客户端的执行顺序
+## Filter 在客户端的执行顺序
 
 ```
 
