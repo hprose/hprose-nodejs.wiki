@@ -276,3 +276,92 @@ It takes 234 ms.
 100000
 ```
 >
+
+最后让我们把这个这个运行时间统计的例子跟上面的压缩例子结合一下，可以看到更详细的时间统计。
+
+**server.js**
+```javascript
+var hprose = require("hprose");
+var CompressFilter = require("./CompressFilter.js");
+var SizeFilter = require("./SizeFilter.js");
+var statfilter = require("./statfilter.js");
+function echo(value) {
+    return value;
+}
+var server = hprose.Server.create("http://0.0.0.0:8080");
+server.addFunction(echo);
+server.addFilter(statfilter);
+server.addFilter(new SizeFilter('Non compressed'));
+server.addFilter(new CompressFilter('Lzp3'));
+server.addFilter(new SizeFilter('Compressed'));
+server.addFilter(statfilter);
+server.start();
+```
+
+**client.js**
+```javascript
+var hprose = require("hprose");
+var CompressFilter = require("./CompressFilter.js");
+var SizeFilter = require("./SizeFilter.js");
+var statfilter = require("./statfilter.js");
+var client = hprose.Client.create("http://127.0.0.1:8080/", ['echo']);
+client.addFilter(statfilter);
+client.addFilter(new SizeFilter('Non compressed'));
+client.addFilter(new CompressFilter('Lzp3'));
+client.addFilter(new SizeFilter('Compressed'));
+client.addFilter(statfilter);
+var value = [];
+for (var i = 0; i < 100000; i++) {
+    value[i] = i;
+}
+client.echo(value, function(result) {
+    console.log(result.length);
+});
+```
+
+然后分别启动服务器和客户端，就会看到如下输出：
+
+**服务器输出**
+>
+```
+Compressed input size: 127233
+Non compressed input size: 688893
+It takes 109 ms.
+It takes 279 ms.
+Non compressed output size: 688881
+Compressed output size: 127217
+It takes 428 ms.
+```
+>
+
+**客户端输出**
+>
+```
+Non compressed output size: 688893
+Compressed output size: 127233
+It takes 186 ms.
+It takes 643 ms.
+Compressed input size: 127217
+Non compressed input size: 688881
+It takes 740 ms.
+100000
+```
+>
+
+在这里，我们可以看到客户端和服务器端分别输出了三段用时。
+
+服务器端输出：
+
+第一个 `109 ms` 是解压缩输入数据的时间。
+
+第二个 `279 ms` 是第一个阶段用时 + 反序列化 + 调用 + 序列化的总时间。
+
+第三个 `428 ms` 是前两个阶段用时 + 压缩输出数据的时间。
+
+客户端输出：
+
+第一个 `186 ms` 是压缩输出数据的时间。
+
+第二个 `643 ms` 是第一个阶段用时 + 从客户端调用发出到服务器端返回数据的总时间。
+
+第三个 `740 ms` 是前两个阶段用时 + 解压缩输入数据的时间。
