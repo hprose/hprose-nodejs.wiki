@@ -80,7 +80,7 @@ function(name, args, byref, result, context) { ... }
 
 如果在该事件中抛出异常、返回错误对象、或者返回一个失败（`rejected`）状态的 `promise` 对象。则不再返回结果 `result`，而是将错误信息返回给客户端。
 
-# onSendError (sendError) 事件
+## onSendError (sendError) 事件
 
 该事件在服务端发生错误时触发，该事件的处理函数形式为：
 
