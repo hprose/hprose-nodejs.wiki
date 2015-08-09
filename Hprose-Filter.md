@@ -110,3 +110,97 @@ Rs12"Hello world!"z
 Hello world!
 ```
 >
+
+# 压缩传输
+
+上面的例子，我们只使用了一个 Filter。在本例中，我们展示多个 Filter 组合使用的效果。
+
+**CompressFilter.js**
+```javascript
+var hprose = require('hprose');
+var compressjs = require('compressjs');
+function CompressFilter(algorithmName) {
+    this.algorithm = compressjs[algorithmName];
+}
+CompressFilter.prototype.inputFilter = function(data) {
+    return this.algorithm.decompressFile(data);
+};
+CompressFilter.prototype.outputFilter = function(data) {
+    return this.algorithm.compressFile(data);
+};
+module.exports = CompressFilter;
+```
+
+**SizeFilter.js**
+```javascript
+var hprose = require('hprose');
+function SizeFilter(message) {
+    this.message = message;
+}
+SizeFilter.prototype.inputFilter = function(data) {
+    console.log(this.message + ' input size: ' + data.length);
+    return data;
+};
+SizeFilter.prototype.outputFilter = function(data) {
+    console.log(this.message + ' output size: ' + data.length);
+    return data;
+};
+module.exports = SizeFilter;
+```
+
+**server.js**
+```javascript
+var hprose = require("hprose");
+var CompressFilter = require("./CompressFilter.js");
+var SizeFilter = require("./SizeFilter.js");
+function echo(value) {
+    return value;
+}
+var server = hprose.Server.create("http://0.0.0.0:8080");
+server.addFunction(echo);
+server.addFilter(new SizeFilter('Non compressed'));
+server.addFilter(new CompressFilter('Lzp3'));
+server.addFilter(new SizeFilter('Compressed'));
+server.start();
+```
+
+**client.js**
+```javascript
+var hprose = require("hprose");
+var CompressFilter = require("./CompressFilter.js");
+var SizeFilter = require("./SizeFilter.js");
+var client = hprose.Client.create("http://127.0.0.1:8080/", ['echo']);
+client.addFilter(new SizeFilter('Non compressed'));
+client.addFilter(new CompressFilter('Lzp3'));
+client.addFilter(new SizeFilter('Compressed'));
+var value = [];
+for (var i = 0; i < 100000; i++) {
+    value[i] = i;
+}
+client.echo(value, function(result) {
+    console.log(result.length);
+});
+```
+
+然后分别启动服务器和客户端，就会看到如下输出：
+
+**服务器输出**
+>
+```
+Compressed input size: 127233
+Non compressed input size: 688893
+Non compressed output size: 688881
+Compressed output size: 127217
+```
+>
+
+**客户端输出**
+>
+```
+Non compressed output size: 688893
+Compressed output size: 127233
+Compressed input size: 127217
+Non compressed input size: 688881
+100000
+```
+>
