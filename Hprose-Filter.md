@@ -91,3 +91,22 @@ client.hello("world", function(result) {
     console.log(result);
 });
 ```
+
+然后分别启动服务器和客户端，就会看到如下输出：
+
+**服务器输出**
+>
+```
+Cs5"hello"a1{s5"world"}z
+Rs12"Hello world!"z
+```
+>
+
+**客户端输出**
+>
+```
+Cs5"hello"a1{s5"world"}z
+Rs12"Hello world!"z
+Hello world!
+```
+>
