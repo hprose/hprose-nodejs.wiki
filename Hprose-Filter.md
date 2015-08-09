@@ -50,3 +50,21 @@ outputFilter(data, context)
 +--------+       | filterN <----... <---- filter2 <---- filter1 |
                  +----------------------------------------------+
 ```
+
+# 跟踪调试
+
+有时候我们在调试过程中，可能会需要查看输入输出数据。用抓包工具抓取数据当然是一个办法，但是使用 Filter 可以更方便更直接的显示出输入输出数据。
+
+**logfilter.js**
+```javascript
+var hprose = require('hprose');
+function log(data) {
+    console.log(hprose.BytesIO.toString(data));
+    return data;
+}
+module.exports = {
+    inputFilter: log,
+    outputFilter: log
+};
+```
+
