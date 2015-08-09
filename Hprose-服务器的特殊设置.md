@@ -39,11 +39,58 @@ server.on('beforeInvoke', function(name, args, byref, context) {
 
 但这两种方式也是有区别的。
 
-1. 属性只能被赋值一个事件处理函数，而 on 方法则可以添加多个事件处理函数。
-2. 对于 `onBeforeInvoke`，`onAfterInvoke` 和 `onSendError` 这三个事件属性的事件处理函数允许有返回值。而 on 方法的事件处理函数没有返回值。
-3. `onBeforeInvoke` 和 `onAfterInvoke` 可以返回一个 `promise` 对象，当该 `promise` 对象被拒绝时，将会返回拒绝原因作为返回给客户端的错误信息。`onBeforeInvoke`，`onAfterInvoke` 和 `onSendError` 都可以直接返回一个 `Error` 实例对象来作为返回给客户端的错误信息。而在 'beforeInvoke', 'afterInvoke' 和 'sendError' 事件中，则只能通过抛出异常的方式来返回错误信息，当然通过抛出异常来返回错误信息给客户端的这种方式，`onBeforeInvoke`，`onAfterInvoke` 和 `onSendError` 事件属性也支持。
+属性只能被赋值一个事件处理函数，而 on 方法则可以添加多个事件处理函数。
 
-但是对于 `onSendHeader` (`sendHeader`)，`onAccept` (`accept`) 和 `onClose` (`close`) 这些事件中，都不可以抛出异常。
+对于 `onBeforeInvoke`，`onAfterInvoke` 和 `onSendError` 这三个事件属性的事件处理函数允许有返回值。而 on 方法的事件处理函数没有返回值。
+
+`onBeforeInvoke` 和 `onAfterInvoke` 可以返回一个 `promise` 对象，当该 `promise` 对象变为失败（`rejected`）状态时，将会返回失败原因作为返回给客户端的错误信息。
+
+`onBeforeInvoke`，`onAfterInvoke` 和 `onSendError` 都可以直接返回一个 `Error` 实例对象来作为返回给客户端的错误信息。
+
+而在 'beforeInvoke', 'afterInvoke' 和 'sendError' 事件中，则只能通过抛出异常的方式来返回错误信息，当然通过抛出异常来返回错误信息给客户端的这种方式，`onBeforeInvoke`，`onAfterInvoke` 和 `onSendError` 事件属性也支持。
+
+## onBeforeInvoke (beforeInvoke) 事件
+
+该事件在调用执行前触发，该事件的处理函数形式为：
+
+```javascript
+function(name, args, byref, context) { ... }
+```
+
+参数 `name` 是服务函数/方法名。
+参数 `args` 是调用的参数数组。
+参数 `byref` 表示是否是引用参数传递。
+参数 `context` 是该调用的上下文参数。
+
+如果在该事件中抛出异常、返回错误对象、或者返回一个失败（`rejected`）状态的 `promise` 对象。则不再执行服务函数/方法。
+
+## onAfterInvoke (afterInvoke) 事件
+
+该事件在调用执行后触发，该事件的处理函数形式为：
+
+```javascript
+function(name, args, byref, result, context) { ... }
+```
+
+参数 `name` 是服务函数/方法名。
+参数 `args` 是调用的参数数组。
+参数 `byref` 表示是否是引用参数传递。
+参数 `result` 是调用执行的结果。
+参数 `context` 是该调用的上下文参数。
+
+如果在该事件中抛出异常、返回错误对象、或者返回一个失败（`rejected`）状态的 `promise` 对象。则不再返回结果 `result`，而是将错误信息返回给客户端。
+
+# onSendError (sendError) 事件
+
+该事件在服务端发生错误时触发，该事件的处理函数形式为：
+
+```javascript
+function(error, context) { ... }
+```
+
+如果在该事件中抛出异常、返回错误对象、或者返回一个失败（`rejected`）状态的 `promise` 对象。则该错误会替代原来的错误信息返回给客户端。
+
+当服务器与客户端之间发生网络中断性的错误时，仍然会触发该事件，但是不会有错误信息发送给客户端。
 
 # Hprose 的 HTTP 服务器特殊设置
 
