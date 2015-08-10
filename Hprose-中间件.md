@@ -233,8 +233,8 @@ var hprose = require("hprose");
 var loghandler = require("./loghandler.js");
 var cachehandler = require("./cachehandler.js");
 var client = hprose.Client.create("http://127.0.0.1:8080/", ['hello']);
-client.use(cachehandler);
-client.use(loghandler);
+client.use(cachehandler)
+      .use(loghandler);
 client.hello("cache world", function(result) {
     console.log(result);
 }, { userdata: { cache: true } });
@@ -283,6 +283,8 @@ Hello no cache world!
 
 在这个例子中，我们用到了 `userdata` 设置项和 `context.userdata`，通过 `userdata` 配合 Hprose 中间件，我们就可以实现自定义选项功能了。
 
+另外，我们在这个例子中可以看到，`use` 方法可以链式调用。
+
 # 批处理调用中间件
 
 上面的调用中间件对于批处理调用是不起作用的，因为批处理调用是单独处理的。
@@ -311,4 +313,127 @@ function(batches, context, next) {
 `next` 表示下一个中间件。通过调用 `next` 将各个中间件串联起来。
 
 在调用 `next` 之前的操作在批处理调用发生前执行，在调用 `next` 之后的操作在批处理调用发生后执行，如果你不想修改返回结果，你应该将 `next` 的返回值作为该中间件的返回值返回。
+
+## 批处理跟踪调试
+
+**batchloghandler.js**
+```javascript
+module.exports = function(batches, context, next) {
+    console.log("before invoke:", batches);
+    var result = next(batches, context);
+    console.log("after invoke:", batches, result);
+    return result;
+};
+```
+
+**client.js**
+```javascript
+var hprose = require("hprose");
+var batchloghandler = require("./batchloghandler.js");
+var log = hprose.Future.wrap(console.log, console);
+var client = hprose.Client.create("http://127.0.0.1:8080/", ['hello']);
+client.batch.use(batchloghandler);
+client.batch.begin();
+var r1 = client.hello("world 1");
+var r2 = client.hello("world 2");
+var r3 = client.hello("world 3");
+client.batch.end();
+log(r1, r2, r3);
+```
+
+服务器端我们不修改，还用上面那个例子中的服务器。启动客户端之后，我们会看到客户端输出如下内容：
+
+>
+```
+before invoke: [ { args: [ 'world 1' ],
+    name: 'hello',
+    context: 
+     { mode: 0,
+       byref: false,
+       simple: false,
+       onsuccess: undefined,
+       onerror: undefined,
+       useHarmonyMap: false,
+       client: [Object],
+       userdata: {} },
+    resolve: [Function],
+    reject: [Function] },
+  { args: [ 'world 2' ],
+    name: 'hello',
+    context: 
+     { mode: 0,
+       byref: false,
+       simple: false,
+       onsuccess: undefined,
+       onerror: undefined,
+       useHarmonyMap: false,
+       client: [Object],
+       userdata: {} },
+    resolve: [Function],
+    reject: [Function] },
+  { args: [ 'world 3' ],
+    name: 'hello',
+    context: 
+     { mode: 0,
+       byref: false,
+       simple: false,
+       onsuccess: undefined,
+       onerror: undefined,
+       useHarmonyMap: false,
+       client: [Object],
+       userdata: {} },
+    resolve: [Function],
+    reject: [Function] } ]
+after invoke: [ { args: [ 'world 1' ],
+    name: 'hello',
+    context: 
+     { mode: 0,
+       byref: false,
+       simple: false,
+       onsuccess: undefined,
+       onerror: undefined,
+       useHarmonyMap: false,
+       client: [Object],
+       userdata: {} },
+    resolve: [Function],
+    reject: [Function] },
+  { args: [ 'world 2' ],
+    name: 'hello',
+    context: 
+     { mode: 0,
+       byref: false,
+       simple: false,
+       onsuccess: undefined,
+       onerror: undefined,
+       useHarmonyMap: false,
+       client: [Object],
+       userdata: {} },
+    resolve: [Function],
+    reject: [Function] },
+  { args: [ 'world 3' ],
+    name: 'hello',
+    context: 
+     { mode: 0,
+       byref: false,
+       simple: false,
+       onsuccess: undefined,
+       onerror: undefined,
+       useHarmonyMap: false,
+       client: [Object],
+       userdata: {} },
+    resolve: [Function],
+    reject: [Function] } ] { state: 'pending' }
+Hello world 1! Hello world 2! Hello world 3!
+```
+>
+
+这段输出比较长，这里就不需要解释了。
+
+这里有一点要注意，那就是批处理调用中间件使用：`client.batch.use` 方法来添加，该方法也支持链式调用，链式调用方式为：
+
+```javascript
+client.batch.use(handler1)
+            .use(handler2)
+            .use(handler3);
+```
 
