@@ -126,11 +126,11 @@ function(context) { ... }
 
 ## `crossDomain` 属性
 
-该属性用于设置是否允许浏览器客户端跨域调用本服务。默认值为 `false`。当设置为 `true` 时，自动开启 CORS 跨域支持。当配合 `addAccessControlAllowOrigin` 和 `removeAccessControlAllowOrigin` 这两个方法时，还可以做细粒度的跨域设置。
+该属性用于设置是否允许浏览器客户端跨域调用本服务。默认值为 `true`。当设置为 `true` 时，自动开启 CORS 跨域支持。当配合 `addAccessControlAllowOrigin` 和 `removeAccessControlAllowOrigin` 这两个方法时，还可以做细粒度的跨域设置。
 
 ## `p3p` 属性
 
-该属性用于设置是否允许 IE 浏览器跨域设置 Cookie。默认为 `false`。如果你需要跨域设置 Cookie 的功能。可以把该属性设置为 `true`。
+该属性用于设置是否允许 IE 浏览器跨域设置 Cookie。默认为 `true`。
 
 ## `get` 属性
 
