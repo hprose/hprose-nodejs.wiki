@@ -533,7 +533,7 @@ Hello world!
 
 但是我们发现，这里使用 Hprose 中间件要写的代码比起 Hprose Filter 来要多一些。主要原因是在 Hprose 中间件中，对于响应值要判断是否是 `promise` 对象，并要针对不同的情况做不同的处理。而 Hprose Filter 则不需要。
 
-另外，因为这个例子中，我们没有使用 Filter 功能，我们使用 `beforeFilter.use` 方法或者 `afterFilter.use` 方法添加中间件处理器效果都是一样的。
+另外，因为这个例子中，我们没有使用 Filter 功能，因此使用 `beforeFilter.use` 方法或者 `afterFilter.use` 方法添加中间件处理器效果都是一样的。
 
 但如果我们使用了 Filter 的话，那么 `beforeFilter.use` 添加的中间件处理器的 `request` 数据是未经过 Filter 处理的。Filter 的处理操作在 `next` 的最后一环中执行。`next` 返回的响应 `response` 是经过 Filter 处理的。
 
