@@ -114,3 +114,83 @@ Hprose 中间件的顺序执行是按照添加的前后顺序执行的，假设�
 |    +--------------------+                                        |
 +------------------------------------------------------------------+
 ```
+
+# 调用中间件
+
+调用中间件的形式为：
+
+```javascript
+function(name, args, context, next) {
+    ...
+    var result = next(name, args, context);
+    ...
+    return result;
+}
+```
+
+`name` 是调用的远程函数/方法名。
+
+`args` 是调用参数。
+
+`context` 是调用上下文对象。
+
+`next` 表示下一个中间件。通过调用 `next` 将各个中间件串联起来。
+
+在调用 `next` 之前的操作在调用发生前执行，在调用 `next` 之后的操作在调用发生后执行，如果你不想修改返回结果，你应该将 `next` 的返回值作为该中间件的返回值返回。
+
+我们来看一个例子：
+
+**loghandler.js**
+```javascript
+module.exports = function(name, args, context, next) {
+    console.log("before invoke:", name, args);
+    var result = next(name, args, context);
+    console.log("after invoke:", name, args, result);
+    return result;
+};
+```
+
+**client.js**
+```javascript
+var hprose = require("hprose");
+var loghandler = require("./loghandler.js");
+var client = hprose.Client.create("http://127.0.0.1:8080/", ['hello']);
+client.use(loghandler);
+client.hello("world", function(result) {
+    console.log(result);
+});
+```
+
+**server.js**
+```javascript
+var hprose = require("hprose");
+var loghandler = require("./loghandler.js");
+function hello(name) {
+    return "Hello " + name + "!";
+}
+var server = hprose.Server.create("http://0.0.0.0:8080");
+server.use(loghandler);
+server.add(hello);
+server.start();
+```
+
+然后分别启动服务器和客户端，就会看到如下输出：
+
+**服务器输出**
+
+>
+```
+before invoke: hello [ 'world' ]
+after invoke: hello [ 'world' ] Hello world!
+```
+>
+
+**客户端输出**
+
+>
+```
+before invoke: hello [ 'world' ]
+after invoke: hello [ 'world' ] { state: 'pending' }
+Hello world!
+```
+>
