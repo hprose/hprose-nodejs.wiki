@@ -284,7 +284,7 @@ require('hprose');
 
 因此，推荐使用该方法来代替 ECMAScript 6 的 `Promise` 构造器方式。
 
-### 通过 hprose 上的方法来创建 promise 对象
+## 通过 hprose 上的方法来创建 promise 对象
 
 [Promises/A+ Compliance Test Suite](https://github.com/promises-aplus/promises-tests) 上提供了一套用于测试是否符合 Promises/A+ 规范的最小适配器接口。hprose 对象上已经实现了这套接口，即：
 
