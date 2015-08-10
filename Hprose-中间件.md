@@ -437,3 +437,262 @@ client.batch.use(handler1)
             .use(handler3);
 ```
 
+# 输入输出中间件
+
+输入输出中间件可以完全代替 Hprose Filter。使用输入输出中间件还是使用 Hprose Filter 完全看开发者喜好。
+
+输入输出中间件的形式为：
+
+```javascript
+function(request, context, next) {
+    ...
+    var response = next(request, context);
+    ...
+    return response;
+}
+```
+
+`request` 是原始请求数据，对于客户端来说它是输出数据，对于服务器端来说，它是输入数据。该数据的类型为 `Uint8Array` 类型对象。
+
+`context` 是调用上下文对象。
+
+`next` 表示下一个中间件。通过调用 `next` 将各个中间件串联起来。
+
+`next` 的返回值 `response` 是返回的响应数据。
+
+对于客户端来说，它是输入数据。这个 `response` 必须为 `promise` 对象，该 `promise` 对象的成功值必须为 `Uint8Array` 类型的对象，如果是失败值，则失败原因可以是任意类型，但最好是 Error 类型（或子类型）的对象。
+
+对于服务器端来说，它是输出数据。它可以是 `Uint8Array` 类型的数据，也可以是成功值为 `Uint8Array` 类型的 `promise` 对象，但是该 `promise` 对象不可以为失败状态，否则该请求永远不会返回响应。
+
+## 跟踪调试
+
+下面我们来看一下 Hprose Filter 中的跟踪调试的例子在这里如何实现。
+
+**loghandler.js**
+```javascript
+var hprose = require('hprose');
+module.exports = function(request, context, next) {
+    console.log(hprose.BytesIO.toString(request));
+    var response = next(request, context);
+    if (hprose.Future.isPromise(response)) {
+        response.then(function(data) {
+            console.log(hprose.BytesIO.toString(data));
+        });
+    }
+    else {
+        console.log(hprose.BytesIO.toString(response));
+    }
+    return response;
+};
+```
+
+**server.js**
+```javascript
+var hprose = require("hprose");
+var loghandler = require("./loghandler.js");
+function hello(name) {
+    return "Hello " + name + "!";
+}
+var server = hprose.Server.create("http://0.0.0.0:8080");
+server.beforeFilter.use(loghandler);
+server.add(hello);
+server.start();
+```
+
+**client.js**
+```javascript
+var hprose = require("hprose");
+var loghandler = require("./loghandler.js");
+var client = hprose.Client.create("http://127.0.0.1:8080/", ['hello']);
+client.beforeFilter.use(loghandler);
+client.hello("world", function(result) {
+    console.log(result);
+});
+```
+
+然后分别启动服务器和客户端，就会看到如下输出：
+
+**服务器输出**
+>
+```
+Cs5"hello"a1{s5"world"}z
+Rs12"Hello world!"z
+```
+>
+
+**客户端输出**
+>
+```
+Cs5"hello"a1{s5"world"}z
+Rs12"Hello world!"z
+Hello world!
+```
+>
+
+这个结果跟使用 Hprose Filter 的例子的结果一模一样。
+
+但是我们发现，这里使用 Hprose 中间件要写的代码比起 Hprose Filter 来要多一些。主要原因是在 Hprose 中间件中，对于响应值要判断是否是 `promise` 对象，并要针对不同的情况做不同的处理。而 Hprose Filter 则不需要。
+
+另外，因为这个例子中，我们没有使用 Filter 功能，我们使用 `beforeFilter.use` 方法或者 `afterFilter.use` 方法添加中间件处理器效果都是一样的。
+
+但如果我们使用了 Filter 的话，那么 `beforeFilter.use` 添加的中间件处理器的 `request` 数据是未经过 Filter 处理的。Filter 的处理操作在 `next` 的最后一环中执行。`next` 返回的响应 `response` 是经过 Filter 处理的。
+
+如果某个通过 `beforeFilter.use` 添加的中间件处理器跳过了 `next` 而直接返回了结果的话，则返回的 `response` 也是未经过 Filter 处理的。而且如果某个 `beforeFilter.use` 添加的中间件处理器跳过了 `next`，不但 Filter 不会执行，而且在它之后使用 `beforeFilter.use` 所添加的中间件处理器也不会执行，`afterFilter.use` 方法所添加的所有中间件处理器也都不会执行。
+
+而 `afterFilter.use` 添加的处理器所收到的 `request` 都是经过 Filter 处理以后的，但它当中使用 `next` 方法返回的  `response` 是未经过 Filter 处理的。
+
+下面，我们在来看一个结合了压缩 Filter 和输入输出缓存中间件的例子。
+
+# 压缩、缓存、计时
+
+**CompressFilter.js**
+```javascript
+var hprose = require('hprose');
+var compressjs = require('compressjs');
+function CompressFilter(algorithmName) {
+    this.algorithm = compressjs[algorithmName];
+}
+CompressFilter.prototype.inputFilter = function(data) {
+    return this.algorithm.decompressFile(data);
+};
+CompressFilter.prototype.outputFilter = function(data) {
+    return this.algorithm.compressFile(data);
+};
+module.exports = CompressFilter;
+```
+
+上面的代码跟 Hprose Filter 一章的压缩代码完全相同。
+
+**sizehandler.js**
+```javascript
+var hprose = require('hprose');
+module.exports = function(message) {
+    return function(request, context, next) {
+        console.log(message + ' request size: ' + request.length);
+        var response = next(request, context);
+        if (hprose.Future.isPromise(response)) {
+            response.then(function(data) {
+                console.log(message + ' response size: ' + data.length);
+            });
+        }
+        else {
+            console.log(message + ' response size: ' + response.length);
+        }
+        return response;
+    };
+};
+```
+
+**stathandler.js**
+```javascript
+module.exports = function(message) {
+    return function(request, context, next) {
+        var start = Date.now();
+        function showstat() {
+            var end = Date.now();
+            console.log(message + ': It takes ' + (end - start) + ' ms.');
+        }
+        var response = next(request, context);
+        if (hprose.Future.isPromise(response)) {
+            response.then(showstat);
+        }
+        else {
+            showstat();
+        }
+        return response;
+    };
+};
+```
+
+**cachehandler.js**
+```javascript
+var cache = {};
+module.exports = function(request, context, next) {
+    if (context.userdata.cache) {
+        if (request in cache) {
+            return cache[request];
+        }
+        var response = next(request, context);
+        cache[request] = response;
+        return response;
+    }
+    return next(request, context);
+};
+```
+
+**server.js**
+```javascript
+var hprose = require("hprose");
+var CompressFilter = require("./CompressFilter.js");
+var sizehandler = require("./sizehandler.js");
+var stathandler = require("./stathandler.js");
+function echo(value) {
+    return value;
+}
+var server = hprose.Server.create("http://0.0.0.0:8080");
+server.beforeFilter.use(stathandler('BeforeFilter'))
+                   .use(sizehandler('Non compressed'));
+server.addFilter(new CompressFilter('Lzp3'));
+server.afterFilter.use(stathandler('AfterFilter'))
+                  .use(sizehandler('compressed'));
+server.add(echo);
+server.start();
+```
+
+**client.js**
+```javascript
+var hprose = require("hprose");
+var CompressFilter = require("./CompressFilter.js");
+var cachehandler = require("./cachehandler.js");
+var sizehandler = require("./sizehandler.js");
+var stathandler = require("./stathandler.js");
+var client = hprose.Client.create("http://127.0.0.1:8080/", ['echo']);
+client.beforeFilter.use(cachehandler)
+                   .use(stathandler('BeforeFilter'))
+                   .use(sizehandler('Non compressed'));
+client.addFilter(new CompressFilter('Lzp3'));
+client.afterFilter.use(stathandler('AfterFilter'))
+                  .use(sizehandler('compressed'));
+var value = [];
+for (var i = 0; i < 100000; i++) {
+    value[i] = i;
+}
+client.echo(value, function(result) {
+    console.log(result.length);
+}, { userdata: { cache: true } });
+client.echo(value, function(result) {
+    console.log(result.length);
+}, { userdata: { cache: true } });
+```
+
+分别启动服务器和客户端，就会看到如下输出：
+
+**服务器输出**
+>
+```
+Non compressed request size: 127233
+compressed request size: 688893
+compressed response size: 688881
+AfterFilter: It takes 170 ms.
+Non compressed response size: 127217
+BeforeFilter: It takes 427 ms.
+```
+>
+
+**客户端输出**
+>
+```
+Non compressed request size: 688893
+compressed request size: 127233
+compressed response size: 127217
+AfterFilter: It takes 482 ms.
+Non compressed response size: 688881
+BeforeFilter: It takes 764 ms.
+100000
+100000
+```
+>
+
+我们可以看到两次的执行结果都出来了，但是中间件的输出内容只有一次。原因就是第二次执行时，`cachehandler` 将缓存的结果直接返回了。因此后面所有的步骤就都略过了。
+
+通过这个例子，我们可以看出，将 Hprose 中间件和 Hprose Filter 结合，可以实现非常强大的扩展功能。如果你有什么特殊的需求，直接使用 Hprose 无法实现的话，就考虑一下是否可以添加几个 Hprose 中间件和 Hprose Filter 吧。
