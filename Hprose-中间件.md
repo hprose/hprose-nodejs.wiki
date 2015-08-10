@@ -543,7 +543,7 @@ Hello world!
 
 下面，我们在来看一个结合了压缩 Filter 和输入输出缓存中间件的例子。
 
-# 压缩、缓存、计时
+## 压缩、缓存、计时
 
 **CompressFilter.js**
 ```javascript
