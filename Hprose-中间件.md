@@ -282,3 +282,33 @@ Hello no cache world!
 我们看到输出结果中 `'cache world'` 的日志只被打印了一次，而 `'no cache world'` 的日志被打印了两次。这说明 `'cache world'` 确实被缓存了。
 
 在这个例子中，我们用到了 `userdata` 设置项和 `context.userdata`，通过 `userdata` 配合 Hprose 中间件，我们就可以实现自定义选项功能了。
+
+# 批处理调用中间件
+
+上面的调用中间件对于批处理调用是不起作用的，因为批处理调用是单独处理的。
+
+批处理调用中间件的形式为：
+
+```javascript
+function(batches, context, next) {
+    ...
+    var result = next(batches, context);
+    ...
+    return result;
+}
+```
+
+`batches` 是个数组。它的每个元素都是一个对象，该对象表示一个单独的调用，它包含有以下属性：
+
+* `name` 是调用的远程函数/方法名。
+* `args` 是调用的参数。
+* `context` 是调用的上下文对象。
+* `resolve` 用于返回成功结果的回调函数。
+* `reject` 用于返回失败结果（异常）的回调函数。
+
+`context` 是批处理调用的上下文对象。
+
+`next` 表示下一个中间件。通过调用 `next` 将各个中间件串联起来。
+
+在调用 `next` 之前的操作在批处理调用发生前执行，在调用 `next` 之后的操作在批处理调用发生后执行，如果你不想修改返回结果，你应该将 `next` 的返回值作为该中间件的返回值返回。
+
