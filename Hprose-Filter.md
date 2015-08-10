@@ -389,7 +389,6 @@ server.start();
 **JSONRPC 客户端**
 ```javascript
 var hprose = require("hprose");
-var logfilter = require("./logfilter.js");
 var client = hprose.Client.create("http://127.0.0.1:8080/", ['hello']);
 client.filter = new hprose.JSONRPCClientFilter();
 client.hello("world", function(result) {
