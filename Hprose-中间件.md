@@ -138,6 +138,8 @@ function(name, args, context, next) {
 
 在调用 `next` 之前的操作在调用发生前执行，在调用 `next` 之后的操作在调用发生后执行，如果你不想修改返回结果，你应该将 `next` 的返回值作为该中间件的返回值返回。
 
+## 跟踪调试
+
 我们来看一个例子：
 
 **loghandler.js**
@@ -199,3 +201,84 @@ Hello world!
 
 因此，对于客户端的调用中间件，返回值必须是一个 `promise` 对象。而服务器端的调用中间件，返回值可以是任意值。这是客户端和服务器端调用中间件的一个区别。
 
+## 缓存调用
+
+我们再来看一个实现缓存调用的例子，在这个例子中我们也使用了上面的日志中间件，用来观察我们的缓存是否真的有效。
+
+**cachehandler.js**
+```javascript
+var cache = {};
+module.exports = function(name, args, context, next) {
+    if (context.userdata.cache) {
+        var key = JSON.stringify(args);
+        if (name in cache) {
+            if (key in cache[name]) {
+                return cache[name][key];
+            }
+        }
+        else {
+            cache[name] = {};
+        }
+        var result = next(name, args, context);
+        cache[name][key] = result;
+        return result;
+    }
+    return next(name, args, context);
+};
+```
+
+**client.js**
+```javascript
+var hprose = require("hprose");
+var loghandler = require("./loghandler.js");
+var cachehandler = require("./cachehandler.js");
+var client = hprose.Client.create("http://127.0.0.1:8080/", ['hello']);
+client.use(cachehandler);
+client.use(loghandler);
+client.hello("cache world", function(result) {
+    console.log(result);
+}, { userdata: { cache: true } });
+client.hello("cache world", function(result) {
+    console.log(result);
+}, { userdata: { cache: true } });
+client.hello("no cache world", function(result) {
+    console.log(result);
+});
+client.hello("no cache world", function(result) {
+    console.log(result);
+});
+```
+
+我们的服务器仍然使用上面例子中的服务器。在确保服务器已启动的情况下，我们运行客户端，可以看到它们分别输出以下结果：
+
+**服务器输出**
+>
+```
+before invoke: hello [ 'cache world' ]
+after invoke: hello [ 'cache world' ] Hello cache world!
+before invoke: hello [ 'no cache world' ]
+after invoke: hello [ 'no cache world' ] Hello no cache world!
+before invoke: hello [ 'no cache world' ]
+after invoke: hello [ 'no cache world' ] Hello no cache world!
+```
+>
+
+**客户端输出**
+>
+```
+before invoke: hello [ 'cache world' ]
+after invoke: hello [ 'cache world' ] { state: 'pending' }
+before invoke: hello [ 'no cache world' ]
+after invoke: hello [ 'no cache world' ] { state: 'pending' }
+before invoke: hello [ 'no cache world' ]
+after invoke: hello [ 'no cache world' ] { state: 'pending' }
+Hello cache world!
+Hello cache world!
+Hello no cache world!
+Hello no cache world!
+```
+>
+
+我们看到输出结果中 `'cache world'` 的日志只被打印了一次，而 `'no cache world'` 的日志被打印了两次。这说明 `'cache world'` 确实被缓存了。
+
+在这个例子中，我们用到了 `userdata` 设置项和 `context.userdata`，通过 `userdata` 配合 Hprose 中间件，我们就可以实现自定义选项功能了。
