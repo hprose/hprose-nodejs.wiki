@@ -258,3 +258,21 @@
   * [[单播|Hprose 服务器#单播]]
   * [[idlist 方法|Hprose 服务器#idlist 方法]]
   * [[exist 方法|Hprose 服务器#exist 方法]]
+
+**[[Hprose 服务器的特殊设置]]**
+* [[Hprose 服务器事件|Hprose 服务器的特殊设置#hprose 服务器事件]]
+  * [[onBeforeInvoke (beforeInvoke) 事件|Hprose 服务器的特殊设置#onbeforeinvoke beforeinvoke 事件]]
+  * [[onAfterInvoke (afterInvoke) 事件|Hprose 服务器的特殊设置#onafterinvoke afterinvoke 事件]]
+  * [[onSendError (sendError) 事件|Hprose 服务器的特殊设置#onsenderror senderror 事件]]
+  * [[onSendHeader (sendHeader) 事件|Hprose 服务器的特殊设置#onsendheader sendheader 事件]]
+  * [[onAccept (accept) 事件|Hprose 服务器的特殊设置#onaccept accept 事件]]
+  * [[onClose (close) 事件|Hprose 服务器的特殊设置#onclose close 事件]]
+* [[Hprose 的 HTTP 服务器特殊设置|Hprose 服务器的特殊设置#hprose 的 http 服务器特殊设置]]
+  * [[crossDomain 属性|Hprose 服务器#crossdomain 属性]]
+  * [[p3p 属性|Hprose 服务器#p3p 属性]]
+  * [[get 属性|Hprose 服务器#get 属性]]
+  * [[crossDomainXmlFile 属性|Hprose 服务器#crossdomainxmlfile 属性]]
+  * [[crossDomainXmlContent 属性|Hprose 服务器#crossdomainxmlcontent 属性]]
+  * [[clientAccessPolicyXmlFile 属性|Hprose 服务器#clientaccesspolicyxmlfile 属性]]
+  * [[clientAccessPolicyXmlContent 属性|Hprose 服务器#clientaccesspolicyxmlcontent 属性]]
+
