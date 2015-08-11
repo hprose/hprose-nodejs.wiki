@@ -105,7 +105,8 @@
   * [[map 方法|异步编程——Future（Promise）#map 方法 1]]
   * [[reduce 方法|异步编程——Future（Promise）#reduce 方法 1]]
   * [[reduceRight 方法|异步编程——Future（Promise）#reduceright 方法]]
-[[二进制数据的输入输出——BytesIO]]
+
+**[[二进制数据的输入输出——BytesIO]]**
 * [[概述|二进制数据的输入输出——BytesIO#概述]]
 * [[创建 BytesIO 对象|二进制数据的输入输出——BytesIO#概述#创建 bytesio 对象]]
 * [[方法|二进制数据的输入输出——BytesIO#方法]]
@@ -142,7 +143,8 @@
   * [[toString 方法|二进制数据的输入输出——BytesIO#tostring 方法 1]]
   * [[clone 方法|二进制数据的输入输出——BytesIO#clone 方法]]
   * [[trunc 方法|二进制数据的输入输出——BytesIO#trunc 方法]]
-[[Hprose 客户端]]
+
+**[[Hprose 客户端]]**
 * [[概述|Hprose 客户端#概述]]
 * [[创建客户端|Hprose 客户端#创建客户端]]
   * [[使用构造器函数创建客户端|Hprose 客户端#使用构造器函数创建客户端]]
