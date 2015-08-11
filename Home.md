@@ -1,3 +1,5 @@
+# Hprose for Node.js 用户手册
+
 **HPROSE** 是 *High Performance Remote Object Service Engine* 的缩写，翻译成中文就是“高性能远程对象服务引擎”。
 
 它是一个先进的轻量级的跨语言跨平台面向对象的高性能远程动态通讯中间件。它不仅简单易用，而且功能强大。你只需要稍许的时间去学习，就能用它轻松构建跨语言跨平台的分布式应用系统了。
