@@ -171,6 +171,34 @@ bytesIO.writeUInt32BE(uint32);
 
 无返回值。
 
+## writeInt32LE 方法
+
+```javascript
+bytesIO.writeInt32LE(int32);
+```
+
+往 `bytesIO` 对象的末尾按照 LittleEndian 方式写入一个32位有符号整数（4个字节）。
+
+`int32` 的范围是从 -2147483648 到 2147483647，超出范围会抛出 `TypeError('value is out of bounds')` 的异常。
+
+执行成功后，`bytesIO` 对象的 `length` 属性将会相应加 4。如果容量不足，将会自动扩容。
+
+无返回值。
+
+## writeUInt32LE 方法
+
+```javascript
+bytesIO.writeUInt32LE(uint32);
+```
+
+往 `bytesIO` 对象的末尾按照 LittleEndian 方式写入一个32位无符号整数（4个字节）。
+
+`uint32` 的范围是从 0 到 4294967295，超出范围会抛出 `TypeError('value is out of bounds')` 的异常。
+
+执行成功后，`bytesIO` 对象的 `length` 属性将会相应加 4。如果容量不足，将会自动扩容。
+
+无返回值。
+
 ## write 方法
 
 ```javascript
@@ -242,6 +270,30 @@ bytesIO.readUInt32BE();
 ```
 
 从 `bytesIO` 对象的当前位置读取 4 个字节，按照 BigEndian 编码方式转换为一个 32 位无符号整型数，并返回。
+
+执行成功后，`bytesIO` 对象的 `position` 属性将会相应加 4。
+
+如果当前位置到结尾不足 4 个字节，则抛出 `Error('EOF')` 异常。
+
+## readInt32LE 方法
+
+```javascript
+bytesIO.readInt32LE();
+```
+
+从 `bytesIO` 对象的当前位置读取 4 个字节，按照 LittleEndian 编码方式转换为一个 32 位有符号整型数，并返回。
+
+执行成功后，`bytesIO` 对象的 `position` 属性将会相应加 4。
+
+如果当前位置到结尾不足 4 个字节，则抛出 `Error('EOF')` 异常。
+
+## readUInt32LE 方法
+
+```javascript
+bytesIO.readUInt32LE();
+```
+
+从 `bytesIO` 对象的当前位置读取 4 个字节，按照 LittleEndian 编码方式转换为一个 32 位无符号整型数，并返回。
 
 执行成功后，`bytesIO` 对象的 `position` 属性将会相应加 4。
 
