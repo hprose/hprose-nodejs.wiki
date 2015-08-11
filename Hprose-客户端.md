@@ -368,7 +368,7 @@ proxy.hello("World", function(result) { console.log(result); });
 
 ## invoke 方法
 
-### 直接使用远程方法名调用
+### 使用远程方法名调用
 
 ```javascript
 client[name]([arg1, arg2, ... argn[, onsuccess[, onerror[, settings]]]]);
@@ -609,7 +609,7 @@ client.swapKeyAndValue(weeks);
 
 运行结果是一样的。这里就不在重复了。
 
-### invoke 方法的链式调用
+### 链式调用
 
 因为 invoke 方法的返回值是一个 `promise` 对象，因此它可以进行链式调用，例如：
 
@@ -636,7 +636,7 @@ client.sum(1, 2)
 ```
 >
 
-### 比链式调用更简单的顺序调用
+### 更简单的顺序调用
 
 前面我们讲过，当使用方法名调用时，远程调用的参数本身也可以是 `promise` 对象。
 
