@@ -566,7 +566,7 @@ client.swapKeyAndValue(weeks, onsuccess, { byref: true });
 
 ### onsuccess
 
-该设置表示调用成功时的回调函数，跟 `invoke` 方法的 `onsuccess` 参数是一个意思。它通常不会在 `settings` 参数中设置，因为在没有 `onsuccess` 参数的情况下，无法传递 `settings` 参数。但是如果在 `settings` 参数中也设置了该属性，那么它将会覆盖 `invoke` 方法的 `onsuccess` 参数的设置。
+该设置表示调用成功时的回调函数，跟 `invoke` 方法的 `onsuccess` 参数是一个意思。它通常不会在 `settings` 参数中设置，因为再通过方法名调用时，在没有 `onsuccess` 参数的情况下，无法传递 `settings` 参数。但是如果在 `settings` 参数中也设置了该属性，那么它将会覆盖 `invoke` 方法的 `onsuccess` 参数的设置。
 
 ### onerror
 
