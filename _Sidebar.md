@@ -1,6 +1,4 @@
-**Hprose for Node.js 用户手册**
-
-**[[概述|Home]]**
+**[[Hprose for Node.js 用户手册|Home]]**
 
 **[[2.0 新特征]]**
 
@@ -38,6 +36,7 @@
   * [[checkTags 方法|Hprose 序列化#checktags 方法]]
   * [[unserialize 方法|Hprose 序列化#unserialize 方法]]
   * [[readInteger 方法|Hprose 序列化#readinteger 方法]]
+  * [[readLong 方法|Hprose 序列化#readlong 方法]]
   * [[readDouble 方法|Hprose 序列化#readdouble 方法]]
   * [[readBoolean 方法|Hprose 序列化#readboolean 方法]]
   * [[readDate 方法|Hprose 序列化#readdate 方法]]
