@@ -485,7 +485,15 @@ Future.isPromise(obj)
 
 注意，该方法对其它符合 Promise/A+ 规范实现的 `thenable` 对象进行判断的返回值是 `false`。
 
-如果你需要一个 `promise` 对象，保险的做法是用 `Future.value()` 方法包装一下。
+如果你需要一个 `promise` 对象，保险的做法是用 `Future.toPromise()` 方法包装一下。
+
+## toPromise 方法
+
+```javascript
+Future.toPromise(obj)
+```
+
+如果 `obj` 是一个 `Promise` 对象，那么直接返回 `obj`，否则返回 `Future.value(obj)`。
 
 ## all 方法
 
@@ -928,6 +936,39 @@ log(Future.reduceRight(array, concat, Future.value([6, 7])));
 ```
 [ 4, 5, 2, 3, 0, 1 ]
 [ 6, 7, 4, 5, 2, 3, 0, 1 ]
+```
+>
+
+## indexOf 方法
+
+```javascript
+Future.indexOf(array, searchElement[, fromIndex])
+```
+
+该方法你可以认为是 `Array.indexOf` 的 `promise` 版本，其中参数 `array` 可以是一个包含了 `promise` 元素的数组，也可以是一个包含了数组的 `promise` 对象。返回值是一个 `promise` 对象。如果参数数组中的 `promise` 对象为失败（rejected）状态，则该方法返回的 `promise` 对象被设置为失败（rejected）状态，且设为相同失败原因。
+
+`searchElement` 的值也可以是一个 `promise` 对象。
+
+```javascript
+var hprose = require('hprose');
+var Future = hprose.Future;
+
+var log = Future.wrap(console.log, console);
+
+var array = [1, Future.value(2), Future.value(3)];
+
+log(Future.indexOf(array, 2));
+log(Future.indexOf(array, Future.value(3), 1));
+log(Future.indexOf(array, 1, 1));
+```
+
+输出结果为：
+
+>
+```
+1
+2
+-1
 ```
 >
 
