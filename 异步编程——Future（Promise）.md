@@ -1005,6 +1005,39 @@ log(Future.lastIndexOf(array, 1, 1));
 ```
 >
 
+## includes 方法
+
+```javascript
+Future.includes(array, searchElement[, fromIndex])
+```
+
+该方法你可以认为是 `Array.includes` 的 `promise` 版本，其中参数 `array` 可以是一个包含了 `promise` 元素的数组，也可以是一个包含了数组的 `promise` 对象。返回值是一个 `promise` 对象。如果参数数组中的 `promise` 对象为失败（rejected）状态，则该方法返回的 `promise` 对象被设置为失败（rejected）状态，且设为相同失败原因。
+
+`searchElement` 的值也可以是一个 `promise` 对象。
+
+```javascript
+var hprose = require('hprose');
+var Future = hprose.Future;
+
+var log = Future.wrap(console.log, console);
+
+var array = [1, Future.value(2), Future.value(3)];
+
+log(Future.includes(array, 2));
+log(Future.includes(array, Future.value(3), 1));
+log(Future.includes(array, 1, 1));
+```
+
+输出结果为：
+
+>
+```
+true
+true
+false
+```
+>
+
 # Future.prototype 上的辅助方法
 
 ## timeout 方法
