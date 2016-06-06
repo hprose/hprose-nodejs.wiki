@@ -336,12 +336,20 @@ promisesAplusTests(hprose, function (err) {
 
 具体使用方法可参见：[MDN: Promise.prototype.then()](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise/then)
 
+
+## done 方法
+
+跟 then 方法类似，但 done 方法没有返回值，不支持链式调用，因此在 done 方法的回调函数中，通常不会返回值。如果在 done 方法的回调中发生异常，会直接抛出，并且无法被捕获。
+
 ## catch 方法
 
 该方法是 `then(null, onRejected)` 的简化写法。
 
 具体使用方法可参见：[MDN: Promise.prototype.catch()](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise/catch)
 
+## fail 方法
+
+该方法是 `done(null, onRejected)` 的简化方法。
 
 ## catchError 方法
 
@@ -444,6 +452,18 @@ reject thrift
 reject protobuf
 ```
 >
+
+## complete 方法
+
+该方法的回调函数 `oncomplete` 在不论成功还是失败的情况下都会执行，并且支持链式调用。相当于：`then(oncomplete, oncomplete)` 的简化写法。
+
+## always 方法
+
+该方法的回调函数 `oncomplete` 在不论成功还是失败的情况下都会执行，但不支持链式调用。相当于：`done(oncomplete, oncomplete)` 的简化写法。
+
+## fill 方法
+
+将当前 `promise` 对象的值充填到参数所表示的 `promise` 对象中。
 
 # Future 上的辅助方法
 
