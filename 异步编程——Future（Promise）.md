@@ -1038,6 +1038,86 @@ false
 ```
 >
 
+## find 方法
+
+```javascript
+Future.find(array, predicate[, thisArg])
+```
+
+该方法你可以认为是 `Array.find` 的 `promise` 版本，其中参数 `array` 可以是一个包含了 `promise` 元素的数组，也可以是一个包含了数组的 `promise` 对象。返回值是一个 `promise` 对象。如果参数数组中的 `promise` 对象为失败（rejected）状态，则该方法返回的 `promise` 对象被设置为失败（rejected）状态，且设为相同失败原因。`predicate` 是一个回调方法。
+
+```javascript
+var hprose = require('hprose');
+var Future = hprose.Future;
+
+var log = Future.wrap(console.log, console);
+
+function isPrime(element, index, array) {
+  var start = 2;
+  while (start <= Math.sqrt(element)) {
+    if (element % start++ < 1) {
+      return false;
+    }
+  }
+  return element > 1;
+}
+
+var array1 = [4, Future.value(6), 8, Future.value(12)];
+var array2 = [4, Future.value(5), 7, Future.value(12)];
+
+log(Future.find(array1, isPrime));
+log(Future.find(array2, isPrime));
+```
+
+输出结果为：
+
+>
+```
+undefined
+5
+```
+>
+
+## findIndex 方法
+
+```javascript
+Future.findIndex(array, predicate[, thisArg])
+```
+
+该方法你可以认为是 `Array.findIndex` 的 `promise` 版本，其中参数 `array` 可以是一个包含了 `promise` 元素的数组，也可以是一个包含了数组的 `promise` 对象。返回值是一个 `promise` 对象。如果参数数组中的 `promise` 对象为失败（rejected）状态，则该方法返回的 `promise` 对象被设置为失败（rejected）状态，且设为相同失败原因。`predicate` 是一个回调方法。
+
+```javascript
+var hprose = require('hprose');
+var Future = hprose.Future;
+
+var log = Future.wrap(console.log, console);
+
+function isPrime(element, index, array) {
+  var start = 2;
+  while (start <= Math.sqrt(element)) {
+    if (element % start++ < 1) {
+      return false;
+    }
+  }
+  return element > 1;
+}
+
+var array1 = [4, Future.value(6), 8, Future.value(12)];
+var array2 = [4, Future.value(5), 7, Future.value(12)];
+
+log(Future.findIndex(array1, isPrime));
+log(Future.findIndex(array2, isPrime));
+```
+
+输出结果为：
+
+>
+```
+-1
+1
+```
+>
+
 # Future.prototype 上的辅助方法
 
 ## timeout 方法
