@@ -1667,3 +1667,177 @@ log(p.reduceRight(concat, Future.value([6, 7])));
 [ 6, 7, 4, 5, 2, 3, 0, 1 ]
 ```
 >
+
+## indexOf 方法
+
+```javascript
+Future.prototype.indexOf(searchElement[, fromIndex])
+```
+
+该方法是 `Array.prototype.indexOf` 的 `promise` 版本。它与 `Array.prototype.indexOf` 的区别跟 `Future.indexOf` 和 `Array.indexOf` 的区别相同。
+
+```javascript
+var hprose = require('hprose');
+var Future = hprose.Future;
+
+var log = Future.wrap(console.log, console);
+
+var array = Future.value([1, Future.value(2), Future.value(3)]);
+
+log(array.indexOf(2));
+log(array.indexOf(Future.value(3), 1));
+log(array.indexOf(1, 1));
+```
+
+输出结果为：
+
+>
+```
+1
+2
+-1
+```
+>
+
+## lastIndexOf 方法
+
+```javascript
+Future.prototype.lastIndexOf(searchElement[, fromIndex])
+```
+
+该方法是 `Array.prototype.lastIndexOf` 的 `promise` 版本。它与 `Array.prototype.lastIndexOf` 的区别跟 `Future.lastIndexOf` 和 `Array.lastIndexOf` 的区别相同。
+
+```javascript
+var hprose = require('hprose');
+var Future = hprose.Future;
+
+var log = Future.wrap(console.log, console);
+
+var array = Future.value([1, Future.value(2), Future.value(3)]);
+
+log(array.lastIndexOf(2));
+log(array.lastIndexOf(Future.value(3), 1));
+log(array.lastIndexOf(1, 1));
+```
+
+输出结果为：
+
+>
+```
+1
+-1
+0
+```
+>
+
+## includes 方法
+
+```javascript
+Future.prototype.includes(searchElement[, fromIndex])
+```
+
+该方法是 `Array.prototype.includes` 的 `promise` 版本。它与 `Array.prototype.includes` 的区别跟 `Future.includes` 和 `Array.includes` 的区别相同。
+
+```javascript
+var hprose = require('hprose');
+var Future = hprose.Future;
+
+var log = Future.wrap(console.log, console);
+
+var array = Future.value([1, Future.value(2), Future.value(3)]);
+
+log(array.includes(2));
+log(array.includes(Future.value(3), 1));
+log(array.includes(1, 1));
+```
+
+输出结果为：
+
+>
+```
+true
+true
+false
+```
+>
+
+## find 方法
+
+```javascript
+Future.prototype.find(predicate[, thisArg])
+```
+
+该方法是 `Array.prototype.find` 的 `promise` 版本。它与 `Array.prototype.find` 的区别跟 `Future.find` 和 `Array.find` 的区别相同。
+
+```javascript
+var hprose = require('hprose');
+var Future = hprose.Future;
+
+var log = Future.wrap(console.log, console);
+
+function isPrime(element, index, array) {
+  var start = 2;
+  while (start <= Math.sqrt(element)) {
+    if (element % start++ < 1) {
+      return false;
+    }
+  }
+  return element > 1;
+}
+
+var array1 = Future.value([4, Future.value(6), 8, Future.value(12)]);
+var array2 = Future.value([4, Future.value(5), 7, Future.value(12)]);
+
+log(array1.find(isPrime));
+log(array2.find(isPrime));
+```
+
+输出结果为：
+
+>
+```
+undefined
+5
+```
+>
+
+## findIndex 方法
+
+```javascript
+Future.prototype.findIndex(predicate[, thisArg])
+```
+
+该方法是 `Array.prototype.findIndex` 的 `promise` 版本。它与 `Array.prototype.findIndex` 的区别跟 `Future.findIndex` 和 `Array.findIndex` 的区别相同。
+
+```javascript
+var hprose = require('hprose');
+var Future = hprose.Future;
+
+var log = Future.wrap(console.log, console);
+
+function isPrime(element, index, array) {
+  var start = 2;
+  while (start <= Math.sqrt(element)) {
+    if (element % start++ < 1) {
+      return false;
+    }
+  }
+  return element > 1;
+}
+
+var array1 = Future.value([4, Future.value(6), 8, Future.value(12)]);
+var array2 = Future.value([4, Future.value(5), 7, Future.value(12)]);
+
+log(array1.findIndex(isPrime));
+log(array2.findIndex(isPrime));
+```
+
+输出结果为：
+
+>
+```
+-1
+1
+```
+>
+
