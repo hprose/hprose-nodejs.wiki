@@ -336,7 +336,6 @@ promisesAplusTests(hprose, function (err) {
 
 具体使用方法可参见：[MDN: Promise.prototype.then()](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise/then)
 
-
 ## done 方法
 
 跟 then 方法类似，但 done 方法没有返回值，不支持链式调用，因此在 done 方法的回调函数中，通常不会返回值。如果在 done 方法的回调中发生异常，会直接抛出，并且无法被捕获。
