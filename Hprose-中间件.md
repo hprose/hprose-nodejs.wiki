@@ -147,7 +147,9 @@ function(name, args, context, next) {
 module.exports = function(name, args, context, next) {
     console.log("before invoke:", name, args);
     var result = next(name, args, context);
-    console.log("after invoke:", name, args, result);
+    result.then(function(result) {
+        console.log("after invoke:", name, args, result);
+    });
     return result;
 };
 ```
@@ -192,14 +194,12 @@ after invoke: hello [ 'world' ] Hello world!
 >
 ```
 before invoke: hello [ 'world' ]
-after invoke: hello [ 'world' ] { state: 'pending' }
+after invoke: hello [ 'world' ] Hello world!
 Hello world!
 ```
 >
 
-服务器端的输出是预料之中的，客户端的输出我们会发现结果是个 `promise` 对象，而且在我们输出的时候，这个结果还没准备好。原因是 hprose 的 Node.js 客户端是异步的，因此，结果用 `promise` 对象表示。虽然这里服务器端的 result 是一个字符串，但是我们知道服务端的服务方法也可以返回 `promise` 对象（发布异步服务时，实际上也是返回一个 `promise` 对象）。
-
-因此，对于客户端的调用中间件，返回值必须是一个 `promise` 对象。而服务器端的调用中间件，返回值可以是任意值。这是客户端和服务器端调用中间件的一个区别。
+通过上面的输出，我们会发现结果 `result` 是个 `promise` 对象。但参数值 `args` 在 `loghandler` 里并不包含 `Promise` 的值，原因是 Hprose 内部已经对参数值处理过了。这样对于中间件编写就方便了很多，只需要处理异步结果就可以了。
 
 ## 缓存调用
 
@@ -257,8 +257,8 @@ client.hello("no cache world", function(result) {
 before invoke: hello [ 'cache world' ]
 after invoke: hello [ 'cache world' ] Hello cache world!
 before invoke: hello [ 'no cache world' ]
-after invoke: hello [ 'no cache world' ] Hello no cache world!
 before invoke: hello [ 'no cache world' ]
+after invoke: hello [ 'no cache world' ] Hello no cache world!
 after invoke: hello [ 'no cache world' ] Hello no cache world!
 ```
 >
@@ -267,11 +267,11 @@ after invoke: hello [ 'no cache world' ] Hello no cache world!
 >
 ```
 before invoke: hello [ 'cache world' ]
-after invoke: hello [ 'cache world' ] { state: 'pending' }
 before invoke: hello [ 'no cache world' ]
-after invoke: hello [ 'no cache world' ] { state: 'pending' }
 before invoke: hello [ 'no cache world' ]
-after invoke: hello [ 'no cache world' ] { state: 'pending' }
+after invoke: hello [ 'cache world' ] Hello cache world!
+after invoke: hello [ 'no cache world' ] Hello no cache world!
+after invoke: hello [ 'no cache world' ] Hello no cache world!
 Hello cache world!
 Hello cache world!
 Hello no cache world!
@@ -321,7 +321,9 @@ function(batches, context, next) {
 module.exports = function(batches, context, next) {
     console.log("before invoke:", batches);
     var result = next(batches, context);
-    console.log("after invoke:", batches, result);
+    result.then(function(result) {
+        console.log("after invoke:", batches, result);
+    });
     return result;
 };
 ```
@@ -341,8 +343,21 @@ client.batch.end();
 log(r1, r2, r3);
 ```
 
-服务器端我们不修改，还用上面那个例子中的服务器。启动客户端之后，我们会看到客户端输出如下内容：
+服务器端我们不修改，还用上面那个例子中的服务器。先后启动服务器和客户端之后，我们会看到
 
+**服务器输出**
+>
+```
+before invoke: hello [ 'world 1' ]
+before invoke: hello [ 'world 2' ]
+before invoke: hello [ 'world 3' ]
+after invoke: hello [ 'world 1' ] Hello world 1!
+after invoke: hello [ 'world 2' ] Hello world 2!
+after invoke: hello [ 'world 3' ] Hello world 3!
+```
+>
+
+**客户端输出**
 >
 ```
 before invoke: [ { args: [ 'world 1' ],
@@ -356,8 +371,8 @@ before invoke: [ { args: [ 'world 1' ],
        useHarmonyMap: false,
        client: [Object],
        userdata: {} },
-    resolve: [Function],
-    reject: [Function] },
+    resolve: [Function: bound ],
+    reject: [Function: bound ] },
   { args: [ 'world 2' ],
     name: 'hello',
     context: 
@@ -369,8 +384,8 @@ before invoke: [ { args: [ 'world 1' ],
        useHarmonyMap: false,
        client: [Object],
        userdata: {} },
-    resolve: [Function],
-    reject: [Function] },
+    resolve: [Function: bound ],
+    reject: [Function: bound ] },
   { args: [ 'world 3' ],
     name: 'hello',
     context: 
@@ -382,8 +397,8 @@ before invoke: [ { args: [ 'world 1' ],
        useHarmonyMap: false,
        client: [Object],
        userdata: {} },
-    resolve: [Function],
-    reject: [Function] } ]
+    resolve: [Function: bound ],
+    reject: [Function: bound ] } ]
 after invoke: [ { args: [ 'world 1' ],
     name: 'hello',
     context: 
@@ -395,8 +410,10 @@ after invoke: [ { args: [ 'world 1' ],
        useHarmonyMap: false,
        client: [Object],
        userdata: {} },
-    resolve: [Function],
-    reject: [Function] },
+    resolve: [Function: bound ],
+    reject: [Function: bound ],
+    result: 'Hello world 1!',
+    error: null },
   { args: [ 'world 2' ],
     name: 'hello',
     context: 
@@ -408,8 +425,10 @@ after invoke: [ { args: [ 'world 1' ],
        useHarmonyMap: false,
        client: [Object],
        userdata: {} },
-    resolve: [Function],
-    reject: [Function] },
+    resolve: [Function: bound ],
+    reject: [Function: bound ],
+    result: 'Hello world 2!',
+    error: null },
   { args: [ 'world 3' ],
     name: 'hello',
     context: 
@@ -421,8 +440,54 @@ after invoke: [ { args: [ 'world 1' ],
        useHarmonyMap: false,
        client: [Object],
        userdata: {} },
-    resolve: [Function],
-    reject: [Function] } ] { state: 'pending' }
+    resolve: [Function: bound ],
+    reject: [Function: bound ],
+    result: 'Hello world 3!',
+    error: null } ] [ { args: [ 'world 1' ],
+    name: 'hello',
+    context: 
+     { mode: 0,
+       byref: false,
+       simple: false,
+       onsuccess: undefined,
+       onerror: undefined,
+       useHarmonyMap: false,
+       client: [Object],
+       userdata: {} },
+    resolve: [Function: bound ],
+    reject: [Function: bound ],
+    result: 'Hello world 1!',
+    error: null },
+  { args: [ 'world 2' ],
+    name: 'hello',
+    context: 
+     { mode: 0,
+       byref: false,
+       simple: false,
+       onsuccess: undefined,
+       onerror: undefined,
+       useHarmonyMap: false,
+       client: [Object],
+       userdata: {} },
+    resolve: [Function: bound ],
+    reject: [Function: bound ],
+    result: 'Hello world 2!',
+    error: null },
+  { args: [ 'world 3' ],
+    name: 'hello',
+    context: 
+     { mode: 0,
+       byref: false,
+       simple: false,
+       onsuccess: undefined,
+       onerror: undefined,
+       useHarmonyMap: false,
+       client: [Object],
+       userdata: {} },
+    resolve: [Function: bound ],
+    reject: [Function: bound ],
+    result: 'Hello world 3!',
+    error: null } ]
 Hello world 1! Hello world 2! Hello world 3!
 ```
 >
@@ -458,11 +523,7 @@ function(request, context, next) {
 
 `next` 表示下一个中间件。通过调用 `next` 将各个中间件串联起来。
 
-`next` 的返回值 `response` 是返回的响应数据。
-
-对于客户端来说，它是输入数据。这个 `response` 必须为 `promise` 对象，该 `promise` 对象的成功值必须为 `Uint8Array` 类型的对象，如果是失败值，则失败原因可以是任意类型，但最好是 Error 类型（或子类型）的对象。
-
-对于服务器端来说，它是输出数据。它可以是 `Uint8Array` 类型的数据，也可以是成功值为 `Uint8Array` 类型的 `promise` 对象，但是该 `promise` 对象不可以为失败状态，否则该请求永远不会返回响应。
+`next` 的返回值 `response` 是返回的响应数据。对于客户端来说，它是输入数据。对于服务器端来说，它是输出数据。这个 `response` 必须为 `promise` 对象，且 `promise` 对象的成功值必须为 `Uint8Array` 类型的对象。
 
 ## 跟踪调试
 
@@ -474,14 +535,9 @@ var hprose = require('hprose');
 module.exports = function(request, context, next) {
     console.log(hprose.BytesIO.toString(request));
     var response = next(request, context);
-    if (hprose.Future.isPromise(response)) {
-        response.then(function(data) {
-            console.log(hprose.BytesIO.toString(data));
-        });
-    }
-    else {
-        console.log(hprose.BytesIO.toString(response));
-    }
+    response.then(function(data) {
+        console.log(hprose.BytesIO.toString(data));
+    });
     return response;
 };
 ```
@@ -531,7 +587,7 @@ Hello world!
 
 这个结果跟使用 Hprose 过滤器的例子的结果一模一样。
 
-但是我们发现，这里使用 Hprose 中间件要写的代码比起 Hprose 过滤器来要多一些。主要原因是在 Hprose 中间件中，对于响应值要判断是否是 `promise` 对象，并要针对不同的情况做不同的处理。而 Hprose 过滤器则不需要。
+但是我们发现，这里使用 Hprose 中间件要写的代码比起 Hprose 过滤器来要多一些。主要原因是在 Hprose 中间件中，`next` 的返回值为 `Promise` 对象，需要异步处理，而 Hprose 过滤器只需要同步处理就可以了。
 
 另外，因为这个例子中，我们没有使用过滤器功能，因此使用 `beforeFilter.use` 方法或者 `afterFilter.use` 方法添加中间件处理器效果都是一样的。
 
@@ -570,14 +626,9 @@ module.exports = function(message) {
     return function(request, context, next) {
         console.log(message + ' request size: ' + request.length);
         var response = next(request, context);
-        if (hprose.Future.isPromise(response)) {
-            response.then(function(data) {
-                console.log(message + ' response size: ' + data.length);
-            });
-        }
-        else {
-            console.log(message + ' response size: ' + response.length);
-        }
+        response.then(function(data) {
+            console.log(message + ' response size: ' + data.length);
+        });
         return response;
     };
 };
@@ -588,17 +639,11 @@ module.exports = function(message) {
 module.exports = function(message) {
     return function(request, context, next) {
         var start = Date.now();
-        function showstat() {
+        var response = next(request, context);
+        response.then(function() {
             var end = Date.now();
             console.log(message + ': It takes ' + (end - start) + ' ms.');
-        }
-        var response = next(request, context);
-        if (hprose.Future.isPromise(response)) {
-            response.then(showstat);
-        }
-        else {
-            showstat();
-        }
+        });
         return response;
     };
 };
@@ -631,10 +676,10 @@ function echo(value) {
 }
 var server = hprose.Server.create("http://0.0.0.0:8080");
 server.beforeFilter.use(stathandler('BeforeFilter'))
-                   .use(sizehandler('Non compressed'));
+                   .use(sizehandler('compressed'));
 server.addFilter(new CompressFilter('Lzp3'));
 server.afterFilter.use(stathandler('AfterFilter'))
-                  .use(sizehandler('compressed'));
+                  .use(sizehandler('Non compressed'));
 server.add(echo);
 server.start();
 ```
@@ -670,12 +715,12 @@ client.echo(value, function(result) {
 **服务器输出**
 >
 ```
-Non compressed request size: 127233
-compressed request size: 688893
-compressed response size: 688881
-AfterFilter: It takes 170 ms.
-Non compressed response size: 127217
-BeforeFilter: It takes 427 ms.
+compressed request size: 127233
+Non compressed request size: 688893
+Non compressed response size: 688881
+AfterFilter: It takes 250 ms.
+compressed response size: 127217
+BeforeFilter: It takes 434 ms.
 ```
 >
 
@@ -685,9 +730,9 @@ BeforeFilter: It takes 427 ms.
 Non compressed request size: 688893
 compressed request size: 127233
 compressed response size: 127217
-AfterFilter: It takes 482 ms.
+AfterFilter: It takes 537 ms.
 Non compressed response size: 688881
-BeforeFilter: It takes 764 ms.
+BeforeFilter: It takes 726 ms.
 100000
 100000
 ```
