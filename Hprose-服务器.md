@@ -533,9 +533,9 @@ server.addInstanceMethods(user, 'user');
 的方式来发布 `user` 对象上的这四个方法后，等同于这样的发布：
 
 ```javascript
-server.addMethods([`add`，`del`，`update`，`query`],
+server.addMethods(['add'，'del'，'update'，'query'],
                    user,
-                  [`user_add`，`user_del`，`user_update`，`user_query`]);
+                  ['user_add'，'user_del'，'user_update'，'user_query']);
 ```
 
 即在每个发布的方法名之前都添加了一个 `user_` 的前缀。注意这里前缀和方法名之间是使用 `_` 分隔的。
