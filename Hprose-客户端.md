@@ -764,8 +764,8 @@ log(r1, r2, r3);
 ## subscribe 方法
 
 ```javascript
-client.subscribe(topic, callback[, timeout]);
-client.subscribe(topic, id, callback[, timeout]);
+client.subscribe(topic, callback[, timeout[, failswitch]]);
+client.subscribe(topic, id, callback[, timeout[, failswitch]]);
 ```
 
 `subscribe` 方法的用处是订阅服务器端的推送服务。该方法有两种方式，一种是自动获取设置客户端 `id`，另一种是手动设置客户端 `id`。
@@ -779,6 +779,8 @@ client.subscribe(topic, id, callback[, timeout]);
 参数 `callback` 是用来处理推送消息的回调函数，该参数不能省略。
 
 参数 `timeout` 是等待推送消息的超时时间，单位是毫秒（ms），可以省略，默认值与 timeout 属性值相同。超时之后并不会产生异常，而是重新发起对 `topic` 方法的调用。因此，如果用户要在服务器端自己实现推送方法，应当注意处理好同一个客户端对同一个推送方法可能会进行重复调用的问题。如果使用 hprose 2.0 提供的推送 API，则不需要关心这一点。
+
+参数 `failswitch` 表示当客户端与服务器端通讯中发生网络故障，是否自动切换服务器。默认值是 `false`，表示不切换。
 
 对于同一个推送主题，`subscribe` 方法允许被多次调用，这样可以对同一个推送主题指定多个不同的回调方法。但通常没有必要也不推荐这样做。
 
