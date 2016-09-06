@@ -305,7 +305,7 @@ bytesIO.readUInt32LE();
 bytesIO.read(n);
 ```
 
-从 `bytesIO` 对象的当前位置读取 `n` 个字节，并返回。返回结果是一个 UintArray 类型的共享视图。
+从 `bytesIO` 对象的当前位置读取 `n` 个字节，并返回。返回结果是一个 Uint8Array 类型的共享视图。
 
 执行成功后，`bytesIO` 对象的 `position` 属性将会相应加 `n`。
 
