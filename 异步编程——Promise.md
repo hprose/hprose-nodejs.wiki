@@ -456,6 +456,8 @@ reject protobuf
 
 该方法的回调函数 `oncomplete` 在不论成功还是失败的情况下都会执行，并且支持链式调用。相当于：`then(oncomplete, oncomplete)` 的简化写法。
 
+该方法的最新版本支持不带参数调用，当不带参数调用时，返回一个新的 promise 对象，该对象会将源 promise 对象的失败（rejected）值转换为成功（fulfilled）值，这样在后面可以直接使用 `then` 的第一个回调参数统一处理。它的主要作用是当配合协程一起使用时，可以避免使用 `try` `catch` 来捕获异常。
+
 ## always 方法
 
 该方法的回调函数 `oncomplete` 在不论成功还是失败的情况下都会执行，但不支持链式调用。相当于：`done(oncomplete, oncomplete)` 的简化写法。
