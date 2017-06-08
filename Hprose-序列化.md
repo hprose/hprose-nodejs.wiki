@@ -95,7 +95,7 @@ var User = hprose.ClassManager.getClass('my_package_User');
 ## 构造器方法
 
 ```javascript
-var writer = new Writer(stream[, simple]);
+var writer = new hprose.Writer(stream[, simple]);
 ```
 
 第一个参数 `stream` 是一个 `BytesIO` 的实例对象，序列化数据将会写入到该对象中。
@@ -267,7 +267,7 @@ writer.reset();
 ## 构造器方法
 
 ```javascript
-var reader = new Reader(stream[, simple[, useHarmonyMap]]);
+var reader = new hprose.Reader(stream[, simple[, useHarmonyMap]]);
 ```
 
 第一个参数 `stream` 是一个 `BytesIO` 的实例对象，反序列化数据将会从该对象中读取。
