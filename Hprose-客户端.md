@@ -129,6 +129,8 @@ client.ready(function(proxy) {
 
 在省略函数名列表的情况下，使用 `--harmony-proxies` 参数启动还有另外一个好处：不加 `--harmony-proxies`，对于 `user_add` 这样的方法是不能使用 `user.add` 的方式调用的。而如果使用了 `--harmony-proxies`，就可以使用 `user.add`，`order.today.add` 这种方式来调用了。
 
+另外，从 hprose-nodejs v2.0.46 版本之后，在省略函数名列表，省略 `--harmony-proxies` 参数的情况下，也可以使用 `user.add` 这种方式了。
+
 ## 通过工厂方法 `create` 创建客户端
 
 ```javascript
