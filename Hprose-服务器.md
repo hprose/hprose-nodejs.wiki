@@ -176,6 +176,25 @@ var app = express()
    .listen(8080);
 ```
 
+## 使用 HttpService 跟 koa 结合
+
+```javascript
+const hprose = require("hprose");
+const Koa = require('koa');
+
+function hello(name) {
+    return "Hello " + name + "!";
+}
+const service = new hprose.HttpService();
+service.add(hello);
+
+const app = new Koa();
+app.use(async ctx => {
+    service.handle(ctx.request, ctx.response);
+});
+app.listen(3000);
+```
+
 ## 其它方式
 
 另外，`HttpServer`、`SocketServer`、`WebSocketServer` 都有单独的构造器函数，但是参数跟 `Server` 的构造器参数不太一样，相对来说，这些构造器函数的参数更接近底层，所以我们通常不需要直接使用这些构造器。
