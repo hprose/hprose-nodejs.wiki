@@ -190,7 +190,7 @@ service.add(hello);
 
 const app = new Koa();
 app.use(async ctx => {
-    service.handle(ctx.req, ctx.res);
+    await service.handle(ctx.req, ctx.res);
 });
 app.listen(8080);
 ```
